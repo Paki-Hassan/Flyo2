@@ -18,6 +18,7 @@ import {
 import { Flyo2Blueprint } from './flyo2-blueprint'
 import { Flyo2Contact } from './flyo2-contact'
 import { Flyo2Logo } from './flyo2-logo'
+import { Flyo2YieldChart } from './flyo2-yield-chart'
 
 const solutionMedia: Partial<
   Record<
@@ -221,21 +222,27 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
             ref={heroRef}
             className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden bg-[#05070A]"
           >
-            {/* Parallax Architectural Terminal Backdrop */}
+            {/* Parallax Architectural Terminal Backdrop with Cinema Camera Drift */}
             <motion.div
               style={{ y: heroBgY, scale: heroBgScale }}
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
             >
-              <Image
-                src={cinematicHeroImg}
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                referrerPolicy="no-referrer"
-                className="object-cover object-center"
-              />
+              <motion.div
+                animate={{ scale: [1, 1.055, 1], x: [0, -10, 0] }}
+                transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative h-full w-full"
+              >
+                <Image
+                  src={cinematicHeroImg}
+                  alt=""
+                  fill
+                  priority
+                  sizes="100vw"
+                  referrerPolicy="no-referrer"
+                  className="object-cover object-center"
+                />
+              </motion.div>
             </motion.div>
 
             {/* Measured Cinema Scrims */}
@@ -263,12 +270,12 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
               <div className="border-e border-white/[0.05]" />
             </div>
 
-            {/* Subtle Orbital Flight-Corridor Vector Overlay */}
+            {/* Kinetic Orbital Flight-Corridor Vector Overlay */}
             <svg
               aria-hidden="true"
               viewBox="0 0 1440 720"
               fill="none"
-              className={`pointer-events-none absolute inset-0 h-full w-full opacity-35 ${
+              className={`pointer-events-none absolute inset-0 h-full w-full opacity-45 ${
                 isAr ? '-scale-x-100' : ''
               }`}
               preserveAspectRatio="xMidYMid slice"
@@ -278,11 +285,31 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
                 stroke="url(#flyo2-arc-1)"
                 strokeWidth="1"
               />
+              <motion.path
+                d="M-60 610 C 380 410, 880 280, 1520 120"
+                stroke="#7DD3FC"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeDasharray="120 1650"
+                initial={{ strokeDashoffset: 1770 }}
+                animate={{ strokeDashoffset: 0 }}
+                transition={{ duration: 7.5, repeat: Infinity, ease: 'linear' }}
+              />
               <path
                 d="M120 690 C 520 490, 960 360, 1500 220"
                 stroke="url(#flyo2-arc-2)"
                 strokeWidth="0.75"
                 strokeDasharray="4 6"
+              />
+              <motion.path
+                d="M120 690 C 520 490, 960 360, 1500 220"
+                stroke="#BAE6FD"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+                strokeDasharray="70 1550"
+                initial={{ strokeDashoffset: 1620 }}
+                animate={{ strokeDashoffset: 0 }}
+                transition={{ duration: 10, delay: 2.5, repeat: Infinity, ease: 'linear' }}
               />
               <defs>
                 <linearGradient id="flyo2-arc-1" x1="0" y1="610" x2="1440" y2="120" gradientUnits="userSpaceOnUse">
@@ -476,22 +503,39 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
               >
                 {solutionMedia[focusedSolution.id] && (
                   <div
-                    className={`relative min-h-[260px] lg:col-span-5 lg:min-h-[420px] ${
+                    className={`relative min-h-[260px] overflow-hidden lg:col-span-5 lg:min-h-[420px] ${
                       solutionMedia[focusedSolution.id]!.bgClass ?? 'bg-[#05070A]'
                     }`}
                   >
-                    <Image
-                      src={solutionMedia[focusedSolution.id]!.src}
-                      alt={
-                        isAr
-                          ? solutionMedia[focusedSolution.id]!.altAr
-                          : solutionMedia[focusedSolution.id]!.altEn
-                      }
-                      fill
-                      sizes="(min-width: 1024px) 42vw, 100vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover object-center"
-                    />
+                    <motion.div
+                      animate={{ scale: [1, 1.045, 1] }}
+                      transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+                      className="relative h-full w-full"
+                    >
+                      <Image
+                        src={solutionMedia[focusedSolution.id]!.src}
+                        alt={
+                          isAr
+                            ? solutionMedia[focusedSolution.id]!.altAr
+                            : solutionMedia[focusedSolution.id]!.altEn
+                        }
+                        fill
+                        sizes="(min-width: 1024px) 42vw, 100vw"
+                        referrerPolicy="no-referrer"
+                        className="object-cover object-center"
+                      />
+                    </motion.div>
+                    {focusedSolution.id === 'gds-workflow' && (
+                      <motion.div
+                        aria-hidden="true"
+                        initial={{ y: '-20%', opacity: 0 }}
+                        animate={{ y: ['-10%', '115%'], opacity: [0, 0.85, 0.85, 0] }}
+                        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1.5 }}
+                        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-sky-400/20 to-sky-400/60"
+                      >
+                        <div className="absolute inset-x-0 bottom-0 h-[1.5px] bg-sky-300 shadow-[0_0_16px_rgba(56,189,248,0.8)]" />
+                      </motion.div>
+                    )}
                   </div>
                 )}
                 <div
@@ -575,15 +619,27 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
                   className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.09] bg-[#0A0E14] transition-colors hover:border-sky-400/35 lg:col-span-7"
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#05070A]">
-                    <Image
-                      src={cinematicOtaImg}
-                      alt={
-                        isAr ? solutionMedia['custom-ota']!.altAr : solutionMedia['custom-ota']!.altEn
-                      }
-                      fill
-                      sizes="(min-width: 1024px) 58vw, 100vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    <motion.div
+                      animate={{ scale: [1, 1.045, 1], x: [0, 6, 0] }}
+                      transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+                      className="relative h-full w-full"
+                    >
+                      <Image
+                        src={cinematicOtaImg}
+                        alt={
+                          isAr ? solutionMedia['custom-ota']!.altAr : solutionMedia['custom-ota']!.altEn
+                        }
+                        fill
+                        sizes="(min-width: 1024px) 58vw, 100vw"
+                        referrerPolicy="no-referrer"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    </motion.div>
+                    <motion.div
+                      aria-hidden="true"
+                      animate={{ x: ['-120%', '180%'] }}
+                      transition={{ duration: 7.5, repeat: Infinity, repeatDelay: 3.5, ease: 'easeInOut' }}
+                      className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-sky-300/[0.08] to-transparent"
                     />
                     <div
                       aria-hidden="true"
@@ -657,35 +713,12 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
                       {incentives.description}
                     </p>
 
-                    {/* Minimalist Segment Yield Curve */}
-                    <div className="mt-7 overflow-hidden rounded-lg border border-white/[0.08] bg-[#05070A] p-4">
-                      <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
-                        <span>{content.systems.yieldTitle}</span>
-                        <span className="text-sky-300">{content.systems.yieldTag}</span>
-                      </div>
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 320 76"
-                        fill="none"
-                        className="mt-3 h-16 w-full"
-                      >
-                        <path
-                          d="M4 66 C 84 62, 148 44, 212 26 C 254 14, 286 10, 316 8"
-                          stroke="#38BDF8"
-                          strokeWidth="2"
-                        />
-                        <path
-                          d="M4 66 C 84 62, 148 44, 212 26 C 254 14, 286 10, 316 8 L 316 74 L 4 74 Z"
-                          fill="url(#flyo2-yield-fill)"
-                        />
-                        <defs>
-                          <linearGradient id="flyo2-yield-fill" x1="160" y1="8" x2="160" y2="74" gradientUnits="userSpaceOnUse">
-                            <stop stopColor="#38BDF8" stopOpacity="0.24" />
-                            <stop offset="1" stopColor="#38BDF8" stopOpacity="0" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                    </div>
+                    {/* Interactive Kinetic Segment Yield Curve */}
+                    <Flyo2YieldChart
+                      locale={locale}
+                      title={content.systems.yieldTitle}
+                      tag={content.systems.yieldTag}
+                    />
 
                     <div className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
                       {incentives.specs.map((spec) => (
@@ -737,18 +770,33 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
                   className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.09] bg-[#0A0E14] transition-colors hover:border-sky-400/35 lg:col-span-6"
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#05070A]">
-                    <Image
-                      src={solutionMedia['gds-workflow']!.src}
-                      alt={
-                        isAr
-                          ? solutionMedia['gds-workflow']!.altAr
-                          : solutionMedia['gds-workflow']!.altEn
-                      }
-                      fill
-                      sizes="(min-width: 1024px) 48vw, 100vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
+                    <motion.div
+                      animate={{ scale: [1, 1.04, 1] }}
+                      transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+                      className="relative h-full w-full"
+                    >
+                      <Image
+                        src={solutionMedia['gds-workflow']!.src}
+                        alt={
+                          isAr
+                            ? solutionMedia['gds-workflow']!.altAr
+                            : solutionMedia['gds-workflow']!.altEn
+                        }
+                        fill
+                        sizes="(min-width: 1024px) 48vw, 100vw"
+                        referrerPolicy="no-referrer"
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    </motion.div>
+                    <motion.div
+                      aria-hidden="true"
+                      initial={{ y: '-20%', opacity: 0 }}
+                      animate={{ y: ['-10%', '120%'], opacity: [0, 0.85, 0.85, 0] }}
+                      transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1.5 }}
+                      className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-sky-400/15 to-sky-400/50"
+                    >
+                      <div className="absolute inset-x-0 bottom-0 h-[1.5px] bg-sky-300 shadow-[0_0_16px_rgba(56,189,248,0.85)]" />
+                    </motion.div>
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0A0E14] via-[#0A0E14]/30 to-transparent"
@@ -809,17 +857,29 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
                   className="group flex flex-col overflow-hidden rounded-xl border border-white/[0.09] bg-[#0A0E14] transition-colors hover:border-sky-400/35 lg:col-span-6"
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#05070A]">
-                    <Image
-                      src={solutionMedia['iata-easypay']!.src}
-                      alt={
-                        isAr
-                          ? solutionMedia['iata-easypay']!.altAr
-                          : solutionMedia['iata-easypay']!.altEn
-                      }
-                      fill
-                      sizes="(min-width: 1024px) 48vw, 100vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    <motion.div
+                      animate={{ scale: [1, 1.04, 1] }}
+                      transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+                      className="relative h-full w-full"
+                    >
+                      <Image
+                        src={solutionMedia['iata-easypay']!.src}
+                        alt={
+                          isAr
+                            ? solutionMedia['iata-easypay']!.altAr
+                            : solutionMedia['iata-easypay']!.altEn
+                        }
+                        fill
+                        sizes="(min-width: 1024px) 48vw, 100vw"
+                        referrerPolicy="no-referrer"
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    </motion.div>
+                    <motion.div
+                      aria-hidden="true"
+                      animate={{ opacity: [0.16, 0.42, 0.16] }}
+                      transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(56,189,248,0.22),transparent_65%)]"
                     />
                     <div
                       aria-hidden="true"

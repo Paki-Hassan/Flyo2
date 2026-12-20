@@ -39,18 +39,23 @@ export function Flyo2Blueprint({
       aria-labelledby="flyo2-arch-heading"
       className="relative overflow-hidden border-y border-white/[0.08] bg-[#05070A] py-24 lg:py-32"
     >
-      {/* Stratosphere Horizon Backdrop */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {/* Stratosphere Horizon Backdrop with Subtle Orbital Drift */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ scale: [1.02, 1.07, 1.02], y: [-6, 6, -6] }}
+        transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute inset-0"
+      >
         <Image
           src={cinematicHorizonImg}
           alt=""
           fill
           sizes="100vw"
           referrerPolicy="no-referrer"
-          className="object-cover object-center opacity-35"
+          className="object-cover object-center opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#05070A] via-[#05070A]/80 to-[#05070A]" />
-      </div>
+      </motion.div>
 
       {/* Architectural Grid Lines */}
       <div
@@ -205,7 +210,19 @@ export function Flyo2Blueprint({
                   </button>
                 </div>
                 <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-sky-100/90">
-                  <code>{activeLayer.protocolLines.join('\n')}</code>
+                  <code>
+                    {activeLayer.protocolLines.map((line, i) => (
+                      <motion.span
+                        key={line}
+                        initial={{ opacity: 0, x: -6 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.22, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                        className="block"
+                      >
+                        {line}
+                      </motion.span>
+                    ))}
+                  </code>
                 </pre>
               </div>
             </div>
