@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'motion/react'
@@ -10,10 +10,8 @@ import cinematicOtaImg from '@/src/assets/images/flyo2_cinematic_ota_17977696684
 import gdsWorkflowObsidianImg from '@/src/assets/images/gds_workflow_obsidian_1797770258120.jpg'
 import iataEasypayObsidianImg from '@/src/assets/images/iata_easypay_obsidian_1797770258396.jpg'
 import {
-  flyo2Ecosystem,
-  flyo2Faqs,
-  flyo2Metrics,
-  flyo2Solutions,
+  getFlyo2Content,
+  type Flyo2Locale,
   type Flyo2Solution,
   type Flyo2SolutionId,
 } from './flyo2-data'
@@ -21,67 +19,57 @@ import { Flyo2Blueprint } from './flyo2-blueprint'
 import { Flyo2Contact } from './flyo2-contact'
 import { Flyo2Logo } from './flyo2-logo'
 
-const navLinks = [
-  { href: '#solutions', label: 'Systems' },
-  { href: '#architecture', label: 'Architecture' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#contact', label: 'Contact' },
-]
-
-const filterOptions: Array<{ id: 'all' | Flyo2SolutionId; label: string }> = [
-  { id: 'all', label: 'All Systems' },
-  { id: 'custom-ota', label: 'OTA Platform' },
-  { id: 'gds-incentives', label: 'GDS Commercials' },
-  { id: 'gds-workflow', label: 'Automation & APIs' },
-  { id: 'iata-easypay', label: 'IATA EasyPay' },
-]
-
-const thesisPillars = [
-  {
-    index: '01',
-    title: 'Owned Domain Storefronts',
-    detail: 'Direct multi-currency flight, stay, and transfer ticketing running natively under your agency brand.',
-  },
-  {
-    index: '02',
-    title: 'Protected GDS Yield',
-    detail: 'Amadeus and Sabre segment contracts structured with clean clawback safeguards and quarterly reviews.',
-  },
-  {
-    index: '03',
-    title: 'Pre-Funded BSP Liquidity',
-    detail: 'Guided IATA EasyPay onboarding that unlocks daily BSP ticketing without freezing working capital.',
-  },
-]
-
 const solutionMedia: Partial<
   Record<
     Flyo2SolutionId,
-    { src: StaticImageData | string; alt: string; contain?: boolean; bgClass?: string }
+    { src: StaticImageData | string; altEn: string; altAr: string; bgClass?: string }
   >
 > = {
   'custom-ota': {
     src: cinematicOtaImg,
-    alt: 'Matte silver laptop on dark basalt showing a glowing global flight route interface',
+    altEn: 'Matte silver laptop on dark basalt showing a glowing global flight route interface',
+    altAr: 'حاسب محمول على سطح داكن يعرض واجهة حجوزات طيران عالمية',
   },
   'gds-workflow': {
     src: gdsWorkflowObsidianImg,
-    alt: 'Passport scanner connected to dark Travel Pro interface with Amadeus and Sabre GDS integration',
+    altEn: 'Passport scanner connected to dark Travel Pro interface with Amadeus and Sabre GDS integration',
+    altAr: 'ماسح جواز سفر متصل بواجهة Travel Pro وتكامل أنظمة أماديوس وسيبر',
     bgClass: 'bg-[#0A0E14]',
   },
   'iata-easypay': {
     src: iataEasypayObsidianImg,
-    alt: 'IATA EasyPay brand lockup on dark obsidian studio backdrop',
+    altEn: 'IATA EasyPay brand lockup on dark obsidian studio backdrop',
+    altAr: 'شعار نظام أياتا إيزي باي على خلفية داكنة',
     bgClass: 'bg-[#05070A]',
   },
 }
 
-export function Flyo2Site() {
+export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Locale }) {
+  const [locale, setLocale] = useState<Flyo2Locale>(initialLocale)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeFilter, setActiveFilter] = useState<'all' | Flyo2SolutionId>('all')
   const [openFaq, setOpenFaq] = useState<number>(0)
   const [selectedSolution, setSelectedSolution] = useState<Flyo2SolutionId>('custom-ota')
   const [prefilledMessage, setPrefilledMessage] = useState('')
+
+  const isAr = locale === 'ar'
+  const content = getFlyo2Content(locale)
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
+  }, [locale])
+
+  function handleSwitchLocale(next: Flyo2Locale) {
+    setLocale(next)
+    setMobileMenuOpen(false)
+    if (typeof window !== 'undefined') {
+      const targetUrl = next === 'ar' ? '/ar' : '/'
+      if (window.location.pathname !== targetUrl) {
+        window.history.replaceState(null, '', targetUrl)
+      }
+    }
+  }
 
   const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress: pageProgress } = useScroll()
@@ -104,24 +92,30 @@ export function Flyo2Site() {
     }
   }
 
-  const ota = flyo2Solutions[0]
-  const incentives = flyo2Solutions[1]
-  const workflow = flyo2Solutions[2]
-  const easypay = flyo2Solutions[3]
+  const ota = content.solutions[0]
+  const incentives = content.solutions[1]
+  const workflow = content.solutions[2]
+  const easypay = content.solutions[3]
   const focusedSolution: Flyo2Solution | undefined =
-    activeFilter === 'all' ? undefined : flyo2Solutions.find((s) => s.id === activeFilter)
+    activeFilter === 'all' ? undefined : content.solutions.find((s) => s.id === activeFilter)
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#05070A] text-[#F8FAFC]">
+      <div
+        dir={isAr ? 'rtl' : 'ltr'}
+        lang={locale}
+        className="min-h-screen bg-[#05070A] text-[#F8FAFC]"
+      >
         {/* Architectural Scroll Progress Hairline */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX }}
-          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[1.5px] origin-left bg-sky-400"
+          className={`pointer-events-none fixed inset-x-0 top-0 z-50 h-[1.5px] bg-sky-400 ${
+            isAr ? 'origin-right' : 'origin-left'
+          }`}
         />
 
-        {/* Top Bar Contract: Brand wordmark — 4 single-line links — 1 primary action */}
+        {/* Top Bar Contract: Brand wordmark — 4 single-line links — Language + Primary action */}
         <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#05070A]/85 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-5 lg:px-8">
             <a
@@ -133,7 +127,7 @@ export function Flyo2Site() {
             </a>
 
             <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
-              {navLinks.map((link) => (
+              {content.nav.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
@@ -145,18 +139,46 @@ export function Flyo2Site() {
             </nav>
 
             <div className="flex shrink-0 items-center gap-3">
+              {/* Language Switcher */}
+              <div
+                role="group"
+                aria-label="Language"
+                className="flex shrink-0 items-center rounded-lg border border-white/10 bg-white/[0.03] p-0.5 text-xs font-medium"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleSwitchLocale('en')}
+                  aria-pressed={!isAr}
+                  className={`h-7 whitespace-nowrap rounded-md px-2.5 transition-colors ${
+                    !isAr ? 'bg-white text-[#05070A]' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSwitchLocale('ar')}
+                  aria-pressed={isAr}
+                  className={`h-7 whitespace-nowrap rounded-md px-2.5 transition-colors ${
+                    isAr ? 'bg-white text-[#05070A]' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  العربية
+                </button>
+              </div>
+
               <button
                 type="button"
                 onClick={() => jumpToInquiry('custom-ota')}
                 className="hidden h-9 items-center whitespace-nowrap shrink-0 rounded-lg bg-white px-4 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 md:inline-flex"
               >
-                Request Briefing
+                {content.requestBriefing}
               </button>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-expanded={mobileMenuOpen}
-                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-label={mobileMenuOpen ? content.closeMenuLabel : content.openMenuLabel}
                 className="inline-flex size-10 items-center justify-center rounded-lg border border-white/15 text-slate-100 transition-colors hover:bg-white/10 md:hidden"
               >
                 {mobileMenuOpen ? (
@@ -171,7 +193,7 @@ export function Flyo2Site() {
           {mobileMenuOpen && (
             <div className="border-t border-white/[0.08] bg-[#070A0F] px-5 py-4 md:hidden">
               <nav aria-label="Mobile" className="flex flex-col gap-1">
-                {navLinks.map((link) => (
+                {content.nav.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
@@ -186,7 +208,7 @@ export function Flyo2Site() {
                   onClick={() => jumpToInquiry('custom-ota')}
                   className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-white px-5 text-sm font-semibold text-[#05070A] hover:bg-sky-100"
                 >
-                  Request Briefing
+                  {content.requestBriefing}
                 </button>
               </nav>
             </div>
@@ -219,7 +241,11 @@ export function Flyo2Site() {
             {/* Measured Cinema Scrims */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05070A]/95 via-[#05070A]/75 to-[#05070A]/30"
+              className={`pointer-events-none absolute inset-0 ${
+                isAr
+                  ? 'bg-gradient-to-l from-[#05070A]/95 via-[#05070A]/75 to-[#05070A]/30'
+                  : 'bg-gradient-to-r from-[#05070A]/95 via-[#05070A]/75 to-[#05070A]/30'
+              }`}
             />
             <div
               aria-hidden="true"
@@ -232,9 +258,9 @@ export function Flyo2Site() {
               className="pointer-events-none absolute inset-0 mx-auto grid max-w-[1280px] grid-cols-4 px-5 lg:px-8"
             >
               <div className="border-x border-white/[0.05]" />
-              <div className="border-r border-white/[0.05]" />
-              <div className="border-r border-white/[0.05]" />
-              <div className="border-r border-white/[0.05]" />
+              <div className="border-e border-white/[0.05]" />
+              <div className="border-e border-white/[0.05]" />
+              <div className="border-e border-white/[0.05]" />
             </div>
 
             {/* Subtle Orbital Flight-Corridor Vector Overlay */}
@@ -242,7 +268,9 @@ export function Flyo2Site() {
               aria-hidden="true"
               viewBox="0 0 1440 720"
               fill="none"
-              className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
+              className={`pointer-events-none absolute inset-0 h-full w-full opacity-35 ${
+                isAr ? '-scale-x-100' : ''
+              }`}
               preserveAspectRatio="xMidYMid slice"
             >
               <path
@@ -273,6 +301,7 @@ export function Flyo2Site() {
             {/* Asymmetric Bottom-Weighted Editorial Lockup */}
             <div className="relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-end px-5 pb-14 pt-24 lg:px-8 lg:pb-16 lg:pt-28">
               <motion.div
+                key={`hero-${locale}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
@@ -280,36 +309,35 @@ export function Flyo2Site() {
               >
                 <div className="lg:col-span-8">
                   <p className="font-mono text-xs font-medium tracking-wide text-sky-400">
-                    flyo2.com · Aviation Commerce Infrastructure
+                    {content.hero.eyebrow}
                   </p>
-                  <h1 className="mt-5 text-balance text-[clamp(2.85rem,6vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.04em] text-white">
-                    Autonomous infrastructure for modern travel desks
+                  <h1
+                    className={`mt-5 text-balance font-bold text-white ${
+                      isAr
+                        ? 'text-[clamp(2.5rem,5.2vw,4.6rem)] leading-[1.14]'
+                        : 'text-[clamp(2.85rem,6vw,5.4rem)] leading-[0.98] tracking-[-0.04em]'
+                    }`}
+                  >
+                    {content.hero.headline}
                   </h1>
                 </div>
 
                 <div className="lg:col-span-4 lg:pb-1">
                   <p className="text-sm leading-relaxed text-slate-300 sm:text-[15px]">
-                    Custom OTA storefronts, Amadeus &amp; Sabre incentive contracts, automated GDS
-                    workflows, and pre-paid IATA EasyPay settlement — unified into one operating
-                    stack.
+                    {content.hero.lead}
                   </p>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-5">
+                  <div className="mt-7">
                     <a
                       href="#solutions"
                       className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white px-5 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
                     >
-                      <span>Explore Travel Systems</span>
-                      <ArrowRight className="size-4" aria-hidden="true" />
+                      <span>{content.hero.primaryCta}</span>
+                      <ArrowRight
+                        className={`size-4 ${isAr ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
+                      />
                     </a>
-                    <button
-                      type="button"
-                      onClick={() => jumpToInquiry('custom-ota')}
-                      className="inline-flex h-11 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-slate-200 transition-colors hover:text-white hover:underline hover:underline-offset-4"
-                    >
-                      <span>Request Briefing</span>
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </button>
                   </div>
                 </div>
               </motion.div>
@@ -317,10 +345,15 @@ export function Flyo2Site() {
 
             {/* Bottom-Anchored Hairline Metric Strip */}
             <div className="relative border-t border-white/[0.08] bg-[#05070A]/80 backdrop-blur-md">
-              <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-6 gap-y-6 px-5 py-7 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/[0.08] lg:px-8">
-                {flyo2Metrics.map((metric, idx) => (
+              <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-6 gap-y-6 px-5 py-7 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/[0.08] lg:px-8 rtl:lg:divide-x-reverse">
+                {content.metrics.map((metric, idx) => (
                   <div key={metric.label} className={idx === 0 ? 'lg:pe-8' : 'lg:px-8'}>
-                    <p className="font-mono text-2xl font-medium tracking-tight text-white tabular-nums sm:text-3xl">
+                    <p
+                      dir="ltr"
+                      className={`font-mono text-2xl font-medium tracking-tight text-white tabular-nums sm:text-3xl ${
+                        isAr ? 'text-right' : ''
+                      }`}
+                    >
                       {metric.value}
                     </p>
                     <p className="mt-1 text-sm font-medium text-slate-200">{metric.label}</p>
@@ -340,26 +373,26 @@ export function Flyo2Site() {
               <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
                 <div className="lg:col-span-4">
                   <p className="font-mono text-xs font-medium tracking-wide text-sky-400">
-                    01 · Infrastructure Thesis
+                    {content.thesis.eyebrow}
                   </p>
                   <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">
-                    Built for travel agencies, consolidators, and corporate desks operating across
-                    the Gulf and global BSP markets.
+                    {content.thesis.aside}
                   </p>
                 </div>
                 <div className="lg:col-span-8">
                   <h2
                     id="flyo2-thesis-heading"
-                    className="text-balance text-2xl font-semibold leading-[1.16] tracking-tight text-white sm:text-3xl lg:text-[40px]"
+                    className={`text-balance text-2xl font-semibold text-white sm:text-3xl lg:text-[40px] ${
+                      isAr ? 'leading-[1.28]' : 'leading-[1.16] tracking-tight'
+                    }`}
                   >
-                    Modern travel agencies should never lose margin to manual terminal entry,
-                    fragmented storefronts, or locked bank guarantees.
+                    {content.thesis.headline}
                   </h2>
                 </div>
               </div>
 
-              <div className="mt-14 grid divide-y divide-white/[0.08] border-t border-white/[0.08] md:grid-cols-3 md:divide-x md:divide-y-0">
-                {thesisPillars.map((item, idx) => (
+              <div className="mt-14 grid divide-y divide-white/[0.08] border-t border-white/[0.08] md:grid-cols-3 md:divide-x md:divide-y-0 rtl:md:divide-x-reverse">
+                {content.thesis.pillars.map((item, idx) => (
                   <div
                     key={item.index}
                     className={`pt-7 md:pt-8 ${
@@ -388,23 +421,23 @@ export function Flyo2Site() {
             <div className="flex flex-col gap-8 border-b border-white/[0.08] pb-10 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
                 <p className="font-mono text-xs font-medium tracking-wide text-sky-400">
-                  02 · Core Systems
+                  {content.systems.eyebrow}
                 </p>
                 <h2
                   id="flyo2-solutions-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[46px] lg:leading-[1.06]"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[46px] lg:leading-[1.12]"
                 >
-                  Four commercial and technical pillars built to scale volume
+                  {content.systems.heading}
                 </h2>
               </div>
 
               {/* Interactive Segmented Filter Control */}
               <div
                 role="tablist"
-                aria-label="Filter travel systems"
+                aria-label={content.systems.filterAriaLabel}
                 className="flex w-full gap-1 overflow-x-auto rounded-lg border border-white/10 bg-white/[0.03] p-1 lg:w-fit"
               >
-                {filterOptions.map((option) => {
+                {content.systems.filterOptions.map((option) => {
                   const isActive = activeFilter === option.id
                   return (
                     <button
@@ -435,7 +468,7 @@ export function Flyo2Site() {
             {focusedSolution ? (
               /* Expanded Widescreen Spotlight Stage */
               <motion.article
-                key={focusedSolution.id}
+                key={`${locale}-${focusedSolution.id}`}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
@@ -449,7 +482,11 @@ export function Flyo2Site() {
                   >
                     <Image
                       src={solutionMedia[focusedSolution.id]!.src}
-                      alt={solutionMedia[focusedSolution.id]!.alt}
+                      alt={
+                        isAr
+                          ? solutionMedia[focusedSolution.id]!.altAr
+                          : solutionMedia[focusedSolution.id]!.altEn
+                      }
                       fill
                       sizes="(min-width: 1024px) 42vw, 100vw"
                       referrerPolicy="no-referrer"
@@ -503,19 +540,25 @@ export function Flyo2Site() {
                     <button
                       type="button"
                       onClick={() =>
-                        jumpToInquiry(focusedSolution.id, `Inquiry: ${focusedSolution.title}`)
+                        jumpToInquiry(
+                          focusedSolution.id,
+                          `${content.contact.inquiryPrefix}: ${focusedSolution.title}`,
+                        )
                       }
                       className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-5 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100"
                     >
                       <span>{focusedSolution.cta}</span>
-                      <ArrowRight className="size-4" aria-hidden="true" />
+                      <ArrowRight
+                        className={`size-4 ${isAr ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
+                      />
                     </button>
                     <button
                       type="button"
                       onClick={() => setActiveFilter('all')}
                       className="ms-auto text-xs font-medium text-slate-400 transition-colors hover:text-white hover:underline hover:underline-offset-4"
                     >
-                      View all 4 systems
+                      {content.systems.viewAllLabel}
                     </button>
                   </div>
                 </div>
@@ -534,7 +577,9 @@ export function Flyo2Site() {
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#05070A]">
                     <Image
                       src={cinematicOtaImg}
-                      alt={solutionMedia['custom-ota']!.alt}
+                      alt={
+                        isAr ? solutionMedia['custom-ota']!.altAr : solutionMedia['custom-ota']!.altEn
+                      }
                       fill
                       sizes="(min-width: 1024px) 58vw, 100vw"
                       referrerPolicy="no-referrer"
@@ -573,11 +618,16 @@ export function Flyo2Site() {
                     <div className="mt-7">
                       <button
                         type="button"
-                        onClick={() => jumpToInquiry(ota.id, `Inquiry: ${ota.title}`)}
+                        onClick={() =>
+                          jumpToInquiry(ota.id, `${content.contact.inquiryPrefix}: ${ota.title}`)
+                        }
                         className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-4 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100"
                       >
                         <span>{ota.cta}</span>
-                        <ArrowRight className="size-4" aria-hidden="true" />
+                        <ArrowRight
+                          className={`size-4 ${isAr ? 'rotate-180' : ''}`}
+                          aria-hidden="true"
+                        />
                       </button>
                     </div>
                   </div>
@@ -610,8 +660,8 @@ export function Flyo2Site() {
                     {/* Minimalist Segment Yield Curve */}
                     <div className="mt-7 overflow-hidden rounded-lg border border-white/[0.08] bg-[#05070A] p-4">
                       <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
-                        <span>Segment Yield Progression</span>
-                        <span className="text-sky-300">Tiered Rebate Curve</span>
+                        <span>{content.systems.yieldTitle}</span>
+                        <span className="text-sky-300">{content.systems.yieldTag}</span>
                       </div>
                       <svg
                         aria-hidden="true"
@@ -661,11 +711,19 @@ export function Flyo2Site() {
                   <div className="mt-8">
                     <button
                       type="button"
-                      onClick={() => jumpToInquiry(incentives.id, `Inquiry: ${incentives.title}`)}
+                      onClick={() =>
+                        jumpToInquiry(
+                          incentives.id,
+                          `${content.contact.inquiryPrefix}: ${incentives.title}`,
+                        )
+                      }
                       className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border border-white/20 bg-white/[0.06] px-4 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#05070A]"
                     >
                       <span>{incentives.cta}</span>
-                      <ArrowRight className="size-4" aria-hidden="true" />
+                      <ArrowRight
+                        className={`size-4 ${isAr ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
+                      />
                     </button>
                   </div>
                 </motion.article>
@@ -681,7 +739,11 @@ export function Flyo2Site() {
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#05070A]">
                     <Image
                       src={solutionMedia['gds-workflow']!.src}
-                      alt={solutionMedia['gds-workflow']!.alt}
+                      alt={
+                        isAr
+                          ? solutionMedia['gds-workflow']!.altAr
+                          : solutionMedia['gds-workflow']!.altEn
+                      }
                       fill
                       sizes="(min-width: 1024px) 48vw, 100vw"
                       referrerPolicy="no-referrer"
@@ -720,11 +782,19 @@ export function Flyo2Site() {
                     <div className="mt-7">
                       <button
                         type="button"
-                        onClick={() => jumpToInquiry(workflow.id, `Inquiry: ${workflow.title}`)}
+                        onClick={() =>
+                          jumpToInquiry(
+                            workflow.id,
+                            `${content.contact.inquiryPrefix}: ${workflow.title}`,
+                          )
+                        }
                         className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-4 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100"
                       >
                         <span>{workflow.cta}</span>
-                        <ArrowRight className="size-4" aria-hidden="true" />
+                        <ArrowRight
+                          className={`size-4 ${isAr ? 'rotate-180' : ''}`}
+                          aria-hidden="true"
+                        />
                       </button>
                     </div>
                   </div>
@@ -741,7 +811,11 @@ export function Flyo2Site() {
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#05070A]">
                     <Image
                       src={solutionMedia['iata-easypay']!.src}
-                      alt={solutionMedia['iata-easypay']!.alt}
+                      alt={
+                        isAr
+                          ? solutionMedia['iata-easypay']!.altAr
+                          : solutionMedia['iata-easypay']!.altEn
+                      }
                       fill
                       sizes="(min-width: 1024px) 48vw, 100vw"
                       referrerPolicy="no-referrer"
@@ -780,11 +854,19 @@ export function Flyo2Site() {
                     <div className="mt-7">
                       <button
                         type="button"
-                        onClick={() => jumpToInquiry(easypay.id, `Inquiry: ${easypay.title}`)}
+                        onClick={() =>
+                          jumpToInquiry(
+                            easypay.id,
+                            `${content.contact.inquiryPrefix}: ${easypay.title}`,
+                          )
+                        }
                         className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-4 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100"
                       >
                         <span>{easypay.cta}</span>
-                        <ArrowRight className="size-4" aria-hidden="true" />
+                        <ArrowRight
+                          className={`size-4 ${isAr ? 'rotate-180' : ''}`}
+                          aria-hidden="true"
+                        />
                       </button>
                     </div>
                   </div>
@@ -794,9 +876,9 @@ export function Flyo2Site() {
 
             {/* Connected Rails Architectural Bar */}
             <div className="mt-16 flex flex-col gap-4 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-mono text-xs text-slate-400">Connected networks &amp; rails</p>
+              <p className="font-mono text-xs text-slate-400">{content.systems.ecosystemLabel}</p>
               <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm font-semibold tracking-wide text-slate-200">
-                {flyo2Ecosystem.map((partner) => (
+                {content.systems.ecosystem.map((partner) => (
                   <span key={partner} className="whitespace-nowrap">
                     {partner}
                   </span>
@@ -806,7 +888,7 @@ export function Flyo2Site() {
           </section>
 
           {/* Act IV: Interactive System Architecture Explorer */}
-          <Flyo2Blueprint onRequestLayer={jumpToInquiry} />
+          <Flyo2Blueprint locale={locale} onRequestLayer={jumpToInquiry} />
 
           {/* Act V: Executive FAQ */}
           <section
@@ -817,22 +899,21 @@ export function Flyo2Site() {
             <div className="mx-auto grid max-w-[1280px] gap-10 px-5 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16 lg:px-8">
               <div>
                 <p className="font-mono text-xs font-medium tracking-wide text-sky-400">
-                  04 · Common questions
+                  {content.faq.eyebrow}
                 </p>
                 <h2
                   id="flyo2-faq-heading"
                   className="mt-4 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl"
                 >
-                  Answers before you commit
+                  {content.faq.heading}
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-[15px]">
-                  Direct details on launch windows, GDS compatibility, EasyPay funding, and desk
-                  integration.
+                  {content.faq.lead}
                 </p>
               </div>
 
               <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-                {flyo2Faqs.map((faq, index) => {
+                {content.faq.items.map((faq, index) => {
                   const isOpen = openFaq === index
                   return (
                     <div key={faq.question}>
@@ -851,7 +932,7 @@ export function Flyo2Site() {
                         />
                       </button>
                       {isOpen && (
-                        <p className="pb-6 pr-8 text-sm leading-relaxed text-slate-300">
+                        <p className="pb-6 pe-8 text-sm leading-relaxed text-slate-300">
                           {faq.answer}
                         </p>
                       )}
@@ -864,6 +945,7 @@ export function Flyo2Site() {
 
           {/* Act VI: Consultation Lead Capture */}
           <Flyo2Contact
+            locale={locale}
             selectedSolution={selectedSolution}
             prefilledMessage={prefilledMessage}
             onSolutionChange={setSelectedSolution}
@@ -873,25 +955,17 @@ export function Flyo2Site() {
         {/* Quiet Obsidian Footer with Architectural Wordmark Centerpiece */}
         <footer className="border-t border-white/[0.08] bg-[#020305] text-slate-300">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-10 px-5 py-14 lg:flex-row lg:items-start lg:justify-between lg:px-8">
-            <div className="max-w-sm">
-              <a
-                href="#top"
-                aria-label="FlyO2.com Home"
-                className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
-              >
-                <Flyo2Logo variant="dark" size="lg" showTagline />
-              </a>
-              <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                Aviation commerce infrastructure, GDS commercial advisory, and IATA EasyPay
-                onboarding at <span className="text-slate-200">flyo2.com</span>.
+            <div className="max-w-md">
+              <p className="text-sm leading-relaxed text-slate-400">
+                {content.footer.description}
               </p>
             </div>
 
             <div className="flex flex-wrap gap-10 text-sm sm:gap-16">
               <div>
-                <p className="font-semibold text-white">Platform</p>
+                <p className="font-semibold text-white">{content.footer.platformHeading}</p>
                 <ul className="mt-3.5 space-y-2.5">
-                  {navLinks.map((link) => (
+                  {content.nav.map((link) => (
                     <li key={link.href}>
                       <a
                         href={link.href}
@@ -904,12 +978,13 @@ export function Flyo2Site() {
                 </ul>
               </div>
               <div>
-                <p className="font-semibold text-white">Contact</p>
+                <p className="font-semibold text-white">{content.footer.contactHeading}</p>
                 <ul className="mt-3.5 space-y-2.5">
                   <li>
                     <a
+                      dir="ltr"
                       href="mailto:support@flyo2.com"
-                      className="font-mono text-slate-400 transition-colors hover:text-white"
+                      className="inline-block font-mono text-slate-400 transition-colors hover:text-white"
                     >
                       support@flyo2.com
                     </a>
@@ -920,7 +995,7 @@ export function Flyo2Site() {
                       onClick={() => jumpToInquiry('custom-ota')}
                       className="text-slate-400 transition-colors hover:text-white"
                     >
-                      Request briefing
+                      {content.footer.requestBriefing}
                     </button>
                   </li>
                 </ul>
@@ -928,22 +1003,21 @@ export function Flyo2Site() {
             </div>
           </div>
 
-          {/* Oversized Architectural Wordmark Band */}
+          {/* Single Architectural Brand Logo & Tagline Centerpiece */}
           <div className="border-t border-white/[0.06]">
-            <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-5 py-8 sm:flex-row sm:items-end lg:px-8">
-              <p
-                aria-hidden="true"
-                className="font-display select-none text-[clamp(3rem,10vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.045em] text-white"
+            <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-6 px-5 py-10 sm:flex-row sm:items-end lg:px-8">
+              <a
+                href="#top"
+                aria-label="FlyO2.com Home"
+                className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
               >
-                Fly<span className="text-sky-400">O</span>
-                <span className="text-[0.62em]">2</span>
-                <span className="text-[0.42em] font-medium text-slate-500">.com</span>
-              </p>
+                <Flyo2Logo variant="dark" size="hero" showTagline />
+              </a>
               <a
                 href="#top"
                 className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400 transition-colors hover:text-sky-300"
               >
-                <span>Back to top</span>
+                <span>{content.footer.backToTop}</span>
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -951,15 +1025,16 @@ export function Flyo2Site() {
 
           <div className="border-t border-white/[0.08]">
             <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-              <p>© {new Date().getFullYear()} Flyo2.com. All rights reserved.</p>
+              <p>
+                © {new Date().getFullYear()} Flyo2.com. {content.footer.rights}
+              </p>
               <div className="flex flex-wrap items-center gap-6">
                 <Link
-                  href="/privacy"
+                  href={isAr ? '/ar/privacy' : '/privacy'}
                   className="text-slate-400 transition-colors hover:text-white hover:underline hover:underline-offset-4"
                 >
-                  Privacy Policy
+                  {content.footer.privacyPolicy}
                 </Link>
-                <p>Riyadh · English &amp; Arabic Advisory Desk</p>
               </div>
             </div>
           </div>

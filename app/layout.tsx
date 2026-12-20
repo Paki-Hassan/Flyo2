@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#030712',
+  themeColor: '#05070A',
 }
 
 export default function RootLayout({
@@ -68,7 +68,7 @@ export default function RootLayout({
       dir="ltr"
       className={`${outfit.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable} ${notoSansArabic.variable}`}
     >
-      <body className="min-h-dvh bg-[#030712] font-sans text-[#F8FAFC] antialiased">
+      <body className="min-h-dvh bg-[#05070A] font-sans text-[#F8FAFC] antialiased">
         {children}
       </body>
     </html>

@@ -68,7 +68,10 @@
     font-family: var(--font-flyo2-display), var(--font-flyo2-sans), ui-sans-serif, system-ui, sans-serif;
   }
 
-  [dir='rtl'] {
+  [dir='rtl'],
+  [dir='rtl'] h1,
+  [dir='rtl'] h2,
+  [dir='rtl'] h3 {
     font-family: var(--font-flyo2-arabic), var(--font-flyo2-sans), ui-sans-serif, system-ui, sans-serif;
   }
 }

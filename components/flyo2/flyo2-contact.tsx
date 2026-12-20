@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { CheckCircle2, Loader2, Mail } from 'lucide-react'
-import { flyo2SolutionLabels, type Flyo2SolutionId } from './flyo2-data'
+import { getFlyo2Content, type Flyo2Locale, type Flyo2SolutionId } from './flyo2-data'
 
 interface SubmissionReceipt {
   reference: string
@@ -13,14 +13,19 @@ interface SubmissionReceipt {
 }
 
 export function Flyo2Contact({
+  locale,
   selectedSolution,
   prefilledMessage,
   onSolutionChange,
 }: {
+  locale: Flyo2Locale
   selectedSolution: Flyo2SolutionId
   prefilledMessage: string
   onSolutionChange: (value: Flyo2SolutionId) => void
 }) {
+  const isAr = locale === 'ar'
+  const copy = getFlyo2Content(locale).contact
+
   const [name, setName] = useState('')
   const [company, setCompany] = useState('')
   const [email, setEmail] = useState('')
@@ -43,19 +48,19 @@ export function Flyo2Contact({
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (name.trim().length < 2) {
-      setError('Please enter your full name.')
+      setError(copy.errors.name)
       return
     }
     if (company.trim().length < 2) {
-      setError('Please enter your agency or company name.')
+      setError(copy.errors.company)
       return
     }
     if (!emailRegex.test(email.trim())) {
-      setError('Please enter a valid work email address.')
+      setError(copy.errors.email)
       return
     }
     if (phone.trim().length < 6) {
-      setError('Please enter a valid phone number.')
+      setError(copy.errors.phone)
       return
     }
 
@@ -75,7 +80,7 @@ export function Flyo2Contact({
       })
       const data = await response.json()
       if (!response.ok) {
-        throw new Error(data.error || 'Could not submit your request. Please try again.')
+        throw new Error(data.error || copy.errors.fallback)
       }
       setReceipt({
         reference: data.reference,
@@ -90,11 +95,7 @@ export function Flyo2Contact({
       setPhone('')
       setMessage('')
     } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : 'Could not submit your request. Please try again.',
-      )
+      setError(cause instanceof Error ? cause.message : copy.errors.fallback)
     } finally {
       setSubmitting(false)
     }
@@ -110,33 +111,31 @@ export function Flyo2Contact({
         <div className="flex flex-col justify-between gap-10">
           <div>
             <p className="font-mono text-xs font-medium tracking-wide text-sky-400">
-              05 · Consultation &amp; onboarding
+              {copy.eyebrow}
             </p>
             <h2
               id="flyo2-contact-heading"
-              className="mt-4 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.1]"
+              className="mt-4 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.14]"
             >
-              Initiate a scoped briefing for your agency
+              {copy.heading}
             </h2>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-slate-300">
-              Share your GDS provider, target domain launch date, or EasyPay requirements. Our
-              Riyadh advisory desk replies within one business day.
-            </p>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-slate-300">{copy.lead}</p>
           </div>
 
-          <div className="space-y-4 border-t border-white/10 pt-6">
+          <div className="space-y-4 border-t border-white/[0.08] pt-6">
             <a
               href="mailto:support@flyo2.com"
               className="group flex w-fit items-center gap-3 text-sm font-medium text-slate-200 transition-colors hover:text-sky-300"
             >
-              <Mail className="size-4 text-sky-400" aria-hidden="true" />
-              <span className="font-mono group-hover:underline group-hover:underline-offset-4">
+              <Mail className="size-4 shrink-0 text-sky-400" aria-hidden="true" />
+              <span
+                dir="ltr"
+                className="font-mono group-hover:underline group-hover:underline-offset-4"
+              >
                 support@flyo2.com
               </span>
             </a>
-            <p className="font-mono text-xs text-slate-500">
-              Riyadh · GCC · Global Travel Agencies
-            </p>
+            <p className="font-mono text-xs text-slate-500">{copy.regionNote}</p>
           </div>
         </div>
 
@@ -146,18 +145,20 @@ export function Flyo2Contact({
               <CheckCircle2 className="size-9 text-sky-400" aria-hidden="true" />
               <div>
                 <h3 className="text-2xl font-semibold tracking-tight text-white">
-                  Briefing request received
+                  {copy.receiptTitle}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                  Thank you, {receipt.name}. Your inquiry for{' '}
-                  <span className="font-semibold text-white">{receipt.company}</span> regarding{' '}
-                  <span className="font-semibold text-white">
-                    {flyo2SolutionLabels[receipt.solution]}
-                  </span>{' '}
-                  has been logged.
+                  {copy.receiptThanks(
+                    receipt.name,
+                    receipt.company,
+                    copy.solutionLabels[receipt.solution],
+                  )}
                 </p>
                 <p className="mt-4 font-mono text-xs font-medium text-sky-300 tabular-nums">
-                  Reference: {receipt.reference}
+                  {copy.receiptRefPrefix}{' '}
+                  <span dir="ltr" className="inline-block">
+                    {receipt.reference}
+                  </span>
                 </p>
               </div>
               <div className="mt-2 flex flex-wrap gap-3">
@@ -165,17 +166,17 @@ export function Flyo2Contact({
                   href={`mailto:support@flyo2.com?subject=${encodeURIComponent(
                     `Inquiry ${receipt.reference} — ${receipt.company}`,
                   )}`}
-                  className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-5 text-sm font-semibold text-[#030712] transition-colors hover:bg-sky-100"
+                  className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-5 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100"
                 >
                   <Mail className="size-4" aria-hidden="true" />
-                  <span>Email support@flyo2.com</span>
+                  <span>{copy.receiptEmailCta}</span>
                 </a>
                 <button
                   type="button"
                   onClick={() => setReceipt(null)}
                   className="inline-flex h-11 items-center whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/10"
                 >
-                  Submit another request
+                  {copy.receiptResetCta}
                 </button>
               </div>
             </div>
@@ -184,7 +185,7 @@ export function Flyo2Contact({
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="flyo2-name" className="mb-1.5 block text-xs font-medium text-slate-300">
-                    Full name
+                    {copy.labels.name}
                   </label>
                   <input
                     id="flyo2-name"
@@ -192,13 +193,13 @@ export function Flyo2Contact({
                     required
                     value={name}
                     onChange={(event) => setName(event.target.value)}
-                    placeholder="Tariq Al-Mansoor"
+                    placeholder={copy.placeholders.name}
                     className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                   />
                 </div>
                 <div>
                   <label htmlFor="flyo2-company" className="mb-1.5 block text-xs font-medium text-slate-300">
-                    Agency or company
+                    {copy.labels.company}
                   </label>
                   <input
                     id="flyo2-company"
@@ -206,7 +207,7 @@ export function Flyo2Contact({
                     required
                     value={company}
                     onChange={(event) => setCompany(event.target.value)}
-                    placeholder="Horizon Travel Group"
+                    placeholder={copy.placeholders.company}
                     className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                   />
                 </div>
@@ -215,37 +216,43 @@ export function Flyo2Contact({
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="flyo2-email" className="mb-1.5 block text-xs font-medium text-slate-300">
-                    Work email
+                    {copy.labels.email}
                   </label>
                   <input
                     id="flyo2-email"
                     type="email"
+                    dir="ltr"
                     required
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    placeholder="you@agency.com"
-                    className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                    placeholder={copy.placeholders.email}
+                    className={`h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20 ${
+                      isAr ? 'text-right' : ''
+                    }`}
                   />
                 </div>
                 <div>
                   <label htmlFor="flyo2-phone" className="mb-1.5 block text-xs font-medium text-slate-300">
-                    Phone number
+                    {copy.labels.phone}
                   </label>
                   <input
                     id="flyo2-phone"
                     type="tel"
+                    dir="ltr"
                     required
                     value={phone}
                     onChange={(event) => setPhone(event.target.value)}
-                    placeholder="+966 5X XXX XXXX"
-                    className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                    placeholder={copy.placeholders.phone}
+                    className={`h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20 ${
+                      isAr ? 'text-right' : ''
+                    }`}
                   />
                 </div>
               </div>
 
               <div>
                 <label htmlFor="flyo2-solution" className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Solution focus
+                  {copy.labels.solution}
                 </label>
                 <select
                   id="flyo2-solution"
@@ -253,9 +260,9 @@ export function Flyo2Contact({
                   onChange={(event) => onSolutionChange(event.target.value as Flyo2SolutionId)}
                   className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                 >
-                  {(Object.keys(flyo2SolutionLabels) as Flyo2SolutionId[]).map((id) => (
-                    <option key={id} value={id} className="bg-[#081020] text-white">
-                      {flyo2SolutionLabels[id]}
+                  {(Object.keys(copy.solutionLabels) as Flyo2SolutionId[]).map((id) => (
+                    <option key={id} value={id} className="bg-[#0A0E14] text-white">
+                      {copy.solutionLabels[id]}
                     </option>
                   ))}
                 </select>
@@ -263,7 +270,7 @@ export function Flyo2Contact({
 
               <div>
                 <label htmlFor="flyo2-message" className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Project brief or monthly volume
+                  {copy.labels.message}
                 </label>
                 <textarea
                   id="flyo2-message"
@@ -271,7 +278,7 @@ export function Flyo2Contact({
                   value={message}
                   maxLength={1200}
                   onChange={(event) => setMessage(event.target.value)}
-                  placeholder="Share your current GDS provider, target launch date, or questions about IATA EasyPay."
+                  placeholder={copy.placeholders.message}
                   className="w-full rounded-lg border border-white/15 bg-[#05070A] p-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                 />
               </div>
@@ -288,10 +295,10 @@ export function Flyo2Contact({
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white px-6 text-sm font-semibold text-[#030712] transition-colors hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 disabled:opacity-60 sm:w-auto"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white px-6 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 disabled:opacity-60 sm:w-auto"
               >
                 {submitting && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-                <span>{submitting ? 'Submitting briefing…' : 'Request Discovery Call'}</span>
+                <span>{submitting ? copy.submitBusy : copy.submitIdle}</span>
               </button>
             </form>
           )}

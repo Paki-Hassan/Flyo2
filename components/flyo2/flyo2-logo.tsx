@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 interface Flyo2LogoProps {
   variant?: 'light' | 'dark'
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg' | 'hero'
   showTagline?: boolean
 }
 
@@ -11,16 +11,25 @@ const sizeTokens = {
     word: 'text-[22px]',
     svg: 'h-[24px] w-[27px]',
     oMargin: '-ml-[1px] -mr-[2px]',
+    tagline: 'mt-1.5 text-[9.5px] tracking-[0.26em]',
   },
   md: {
     word: 'text-[26px]',
     svg: 'h-[29px] w-[32px]',
     oMargin: '-ml-[1px] -mr-[3px]',
+    tagline: 'mt-1.5 text-[9.5px] tracking-[0.26em]',
   },
   lg: {
     word: 'text-[32px]',
     svg: 'h-[36px] w-[40px]',
     oMargin: '-ml-[1px] -mr-[4px]',
+    tagline: 'mt-1.5 text-[10px] tracking-[0.26em]',
+  },
+  hero: {
+    word: 'text-[clamp(2.85rem,8vw,6.25rem)]',
+    svg: 'h-[1.08em] w-[1.2em]',
+    oMargin: '-ml-[0.02em] -mr-[0.08em]',
+    tagline: 'mt-3 text-[11px] sm:text-xs tracking-[0.28em]',
   },
 } as const
 
@@ -42,7 +51,7 @@ export function Flyo2Logo({
   const tokens = sizeTokens[size]
 
   return (
-    <span className="inline-flex shrink-0 select-none flex-col items-start" aria-hidden="true">
+    <span dir="ltr" className="inline-flex shrink-0 select-none flex-col items-start" aria-hidden="true">
       <span
         className={`font-display inline-flex items-baseline whitespace-nowrap leading-none tracking-[-0.04em] ${tokens.word}`}
       >
@@ -103,7 +112,7 @@ export function Flyo2Logo({
 
       {showTagline && (
         <span
-          className={`mt-1.5 text-[9.5px] font-medium uppercase tracking-[0.26em] leading-none ${taglineColor}`}
+          className={`font-medium uppercase leading-none ${tokens.tagline} ${taglineColor}`}
         >
           Travel Tech · Flights &amp; More
         </span>

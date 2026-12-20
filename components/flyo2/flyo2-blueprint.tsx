@@ -5,18 +5,23 @@ import Image from 'next/image'
 import { motion } from 'motion/react'
 import { ArrowRight, Check, Copy, Terminal } from 'lucide-react'
 import cinematicHorizonImg from '@/src/assets/images/flyo2_cinematic_horizon_1797769668612.jpg'
-import { flyo2BlueprintLayers, type Flyo2SolutionId } from './flyo2-data'
+import { getFlyo2Content, type Flyo2Locale, type Flyo2SolutionId } from './flyo2-data'
 
 export function Flyo2Blueprint({
+  locale,
   onRequestLayer,
 }: {
+  locale: Flyo2Locale
   onRequestLayer: (solutionId: Flyo2SolutionId, message: string) => void
 }) {
-  const [activeId, setActiveId] = useState<string>(flyo2BlueprintLayers[2].id)
+  const content = getFlyo2Content(locale)
+  const arch = content.architecture
+  const isAr = locale === 'ar'
+
+  const [activeId, setActiveId] = useState<string>(arch.layers[2].id)
   const [copied, setCopied] = useState(false)
 
-  const activeLayer =
-    flyo2BlueprintLayers.find((layer) => layer.id === activeId) ?? flyo2BlueprintLayers[0]
+  const activeLayer = arch.layers.find((layer) => layer.id === activeId) ?? arch.layers[0]
 
   async function handleCopyProtocol() {
     try {
@@ -53,38 +58,35 @@ export function Flyo2Blueprint({
         className="pointer-events-none absolute inset-0 mx-auto grid max-w-[1280px] grid-cols-4 px-5 lg:px-8"
       >
         <div className="border-x border-white/[0.04]" />
-        <div className="border-r border-white/[0.04]" />
-        <div className="border-r border-white/[0.04]" />
-        <div className="border-r border-white/[0.04]" />
+        <div className="border-e border-white/[0.04]" />
+        <div className="border-e border-white/[0.04]" />
+        <div className="border-e border-white/[0.04]" />
       </div>
 
       <div className="relative mx-auto max-w-[1280px] px-5 lg:px-8">
         <div className="grid gap-8 border-b border-white/[0.08] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs font-medium tracking-wide text-sky-400">
-              03 · System Architecture
+              {arch.eyebrow}
             </p>
             <h2
               id="flyo2-arch-heading"
-              className="mt-4 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[46px] lg:leading-[1.06]"
+              className="mt-4 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[46px] lg:leading-[1.12]"
             >
-              Inspect the operating layer beneath every booking
+              {arch.heading}
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-slate-300 lg:col-span-5">
-            Select a stack layer to compare legacy agency friction against FlyO2 execution and
-            review the underlying protocol specifications.
-          </p>
+          <p className="text-sm leading-relaxed text-slate-300 lg:col-span-5">{arch.lead}</p>
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Interactive Layer Selector Rail */}
           <div
             role="tablist"
-            aria-label="Architecture layers"
+            aria-label={arch.tabsAriaLabel}
             className="flex flex-col divide-y divide-white/[0.08] overflow-hidden rounded-xl border border-white/[0.09] bg-[#0A0E14]/90 backdrop-blur-md lg:col-span-5"
           >
-            {flyo2BlueprintLayers.map((layer) => {
+            {arch.layers.map((layer) => {
               const isSelected = layer.id === activeLayer.id
               return (
                 <button
@@ -118,9 +120,11 @@ export function Flyo2Blueprint({
                     </span>
                     <ArrowRight
                       className={`size-4 transition-transform duration-200 ${
+                        isAr ? 'rotate-180' : ''
+                      } ${
                         isSelected
                           ? 'translate-x-0 text-sky-400'
-                          : '-translate-x-1 text-slate-600 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                          : 'text-slate-600 opacity-0 group-hover:opacity-100'
                       }`}
                       aria-hidden="true"
                     />
@@ -139,7 +143,7 @@ export function Flyo2Blueprint({
 
           {/* Active Architectural Inspection Console */}
           <motion.div
-            key={activeLayer.id}
+            key={`${locale}-${activeLayer.id}`}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
@@ -149,7 +153,7 @@ export function Flyo2Blueprint({
             <div>
               <div className="border-b border-white/[0.08] pb-5">
                 <p className="font-mono text-xs text-sky-400">
-                  Layer {activeLayer.index} · {activeLayer.layer}
+                  {arch.layerWord} {activeLayer.index} · {activeLayer.layer}
                 </p>
                 <h3 className="mt-1.5 text-2xl font-semibold tracking-tight text-white">
                   {activeLayer.headline}
@@ -159,21 +163,24 @@ export function Flyo2Blueprint({
               {/* Legacy vs FlyO2 Operational Delta */}
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 <div>
-                  <p className="font-mono text-xs text-slate-500">Legacy bottleneck</p>
+                  <p className="font-mono text-xs text-slate-500">{arch.legacyLabel}</p>
                   <p className="mt-2 text-sm leading-relaxed text-slate-400">
                     {activeLayer.legacy}
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-xs text-sky-400">FlyO2 execution</p>
+                  <p className="font-mono text-xs text-sky-400">{arch.executionLabel}</p>
                   <p className="mt-2 text-sm font-medium leading-relaxed text-white">
                     {activeLayer.flyo2}
                   </p>
                 </div>
               </div>
 
-              {/* Protocol / Spec Terminal Block */}
-              <div className="mt-7 overflow-hidden rounded-lg border border-white/[0.08] bg-[#05070A]">
+              {/* Protocol / Spec Terminal Block (Always LTR for technical syntax) */}
+              <div
+                dir="ltr"
+                className="mt-7 overflow-hidden rounded-lg border border-white/[0.08] bg-[#05070A] text-left"
+              >
                 <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-2.5">
                   <div className="flex items-center gap-2 font-mono text-xs text-slate-300">
                     <Terminal className="size-3.5 text-sky-400" aria-hidden="true" />
@@ -187,12 +194,12 @@ export function Flyo2Blueprint({
                     {copied ? (
                       <>
                         <Check className="size-3 text-sky-400" aria-hidden="true" />
-                        <span className="text-sky-300">Copied</span>
+                        <span className="text-sky-300">{arch.copiedLabel}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="size-3" aria-hidden="true" />
-                        <span>Copy spec</span>
+                        <span>{arch.copyLabel}</span>
                       </>
                     )}
                   </button>
@@ -220,13 +227,16 @@ export function Flyo2Blueprint({
                 onClick={() =>
                   onRequestLayer(
                     activeLayer.solutionId,
-                    `Architecture inquiry (${activeLayer.layer}): ${activeLayer.headline}`,
+                    `${content.contact.layerPrefix} (${activeLayer.layer}): ${activeLayer.headline}`,
                   )
                 }
                 className="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white px-4 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100"
               >
-                <span>Deploy this layer</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <span>{arch.deployLabel}</span>
+                <ArrowRight
+                  className={`size-4 ${isAr ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </motion.div>
