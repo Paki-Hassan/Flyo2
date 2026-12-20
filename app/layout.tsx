@@ -32,16 +32,16 @@ const notoSansArabic = Noto_Sans_Arabic({
 
 export const metadata: Metadata = {
   title: {
-    default: 'FlyO2 | Next-Generation Aviation Commerce & GDS Infrastructure',
-    template: '%s | FlyO2',
+    default: 'FlyO2.com — Smart Automation Infrastructure for Modern Travel',
+    template: '%s | FlyO2.com',
   },
   description:
-    'Flyo2.com engineers custom OTA platforms, Amadeus & Sabre incentive strategies, GDS workflow automation, and pre-paid IATA EasyPay onboarding.',
+    'From GDS contracts to live OTAs—smart automation infrastructure built for modern travel solutions: custom OTAs, Amadeus & Sabre incentives, GDS Pro, and IATA EasyPay setup.',
   openGraph: {
-    title: 'FlyO2 | Next-Generation Aviation Commerce & GDS Infrastructure',
+    title: 'FlyO2.com — Smart Automation Infrastructure for Modern Travel',
     description:
-      'Custom OTA platforms, GDS commercial advisory, workflow automation, and IATA EasyPay onboarding for modern travel enterprises.',
-    siteName: 'Flyo2.com',
+      'From GDS contracts to live OTAs—smart automation infrastructure built for modern travel solutions.',
+    siteName: 'FlyO2.com',
   },
   icons: {
     icon: [
