@@ -1,0 +1,8 @@
+{
+  "name": "Fly o2",
+  "description": "Flyo2.com — Travel solutions, custom OTA platforms, Amadeus & Sabre incentive strategies, GDS workflow automation, and IATA EasyPay onboarding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
