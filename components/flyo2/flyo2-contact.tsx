@@ -104,13 +104,13 @@ export function Flyo2Contact({
     <section
       id="contact"
       aria-labelledby="flyo2-contact-heading"
-      className="border-t border-white/10 bg-[#030712] py-24 lg:py-32"
+      className="border-t border-white/[0.08] bg-[#05070A] py-24 lg:py-32"
     >
       <div className="mx-auto grid max-w-[1280px] gap-12 px-5 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16 lg:px-8">
         <div className="flex flex-col justify-between gap-10">
           <div>
             <p className="font-mono text-xs font-medium tracking-wide text-sky-400">
-              Consultation &amp; onboarding
+              05 · Consultation &amp; onboarding
             </p>
             <h2
               id="flyo2-contact-heading"
@@ -140,7 +140,7 @@ export function Flyo2Contact({
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#081020] p-6 sm:p-8 lg:p-10">
+        <div className="rounded-xl border border-white/[0.09] bg-[#0A0E14] p-6 sm:p-8 lg:p-10">
           {receipt ? (
             <div role="status" className="flex flex-col items-start gap-5 py-4">
               <CheckCircle2 className="size-9 text-sky-400" aria-hidden="true" />
@@ -193,7 +193,7 @@ export function Flyo2Contact({
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     placeholder="Tariq Al-Mansoor"
-                    className="h-11 w-full rounded-lg border border-white/15 bg-[#040812] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                    className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                   />
                 </div>
                 <div>
@@ -207,7 +207,7 @@ export function Flyo2Contact({
                     value={company}
                     onChange={(event) => setCompany(event.target.value)}
                     placeholder="Horizon Travel Group"
-                    className="h-11 w-full rounded-lg border border-white/15 bg-[#040812] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                    className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                   />
                 </div>
               </div>
@@ -224,7 +224,7 @@ export function Flyo2Contact({
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="you@agency.com"
-                    className="h-11 w-full rounded-lg border border-white/15 bg-[#040812] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                    className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                   />
                 </div>
                 <div>
@@ -238,7 +238,7 @@ export function Flyo2Contact({
                     value={phone}
                     onChange={(event) => setPhone(event.target.value)}
                     placeholder="+966 5X XXX XXXX"
-                    className="h-11 w-full rounded-lg border border-white/15 bg-[#040812] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                    className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                   />
                 </div>
               </div>
@@ -251,7 +251,7 @@ export function Flyo2Contact({
                   id="flyo2-solution"
                   value={selectedSolution}
                   onChange={(event) => onSolutionChange(event.target.value as Flyo2SolutionId)}
-                  className="h-11 w-full rounded-lg border border-white/15 bg-[#040812] px-3.5 text-sm text-white transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                  className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                 >
                   {(Object.keys(flyo2SolutionLabels) as Flyo2SolutionId[]).map((id) => (
                     <option key={id} value={id} className="bg-[#081020] text-white">
@@ -272,7 +272,7 @@ export function Flyo2Contact({
                   maxLength={1200}
                   onChange={(event) => setMessage(event.target.value)}
                   placeholder="Share your current GDS provider, target launch date, or questions about IATA EasyPay."
-                  className="w-full rounded-lg border border-white/15 bg-[#040812] p-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                  className="w-full rounded-lg border border-white/15 bg-[#05070A] p-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                 />
               </div>
 

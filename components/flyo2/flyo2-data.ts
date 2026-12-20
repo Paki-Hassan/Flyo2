@@ -18,11 +18,24 @@ export interface Flyo2Solution {
   cta: string
 }
 
+export interface Flyo2BlueprintLayer {
+  id: string
+  solutionId: Flyo2SolutionId
+  index: string
+  layer: string
+  headline: string
+  legacy: string
+  flyo2: string
+  protocolTitle: string
+  protocolLines: string[]
+  metrics: Array<{ label: string; value: string }>
+}
+
 export const flyo2Metrics = [
-  { value: '03', label: 'Global GDS rails', detail: 'Amadeus, Sabre & Travelport' },
-  { value: '48h', label: 'EasyPay onboarding', detail: 'Typical document verification' },
-  { value: '3–5w', label: 'Domain launch', detail: 'Custom OTA to live ticketing' },
-  { value: '24/7', label: 'Advisory desk', detail: 'English & Arabic · Riyadh' },
+  { value: '03', label: 'Global GDS Cores', detail: 'Amadeus, Sabre & Travelport' },
+  { value: '7–12w', label: 'EasyPay Activation', detail: 'Guided IATA portal verification' },
+  { value: '3–5w', label: 'Domain Deployment', detail: 'Custom OTA to live ticketing' },
+  { value: '24/7', label: 'Advisory Coverage', detail: 'English & Arabic desk · Riyadh' },
 ]
 
 export const flyo2Ecosystem = [
@@ -33,26 +46,90 @@ export const flyo2Ecosystem = [
   'Mada & Apple Pay',
 ]
 
-export const flyo2Architecture = [
+export const flyo2BlueprintLayers: Flyo2BlueprintLayer[] = [
   {
-    layer: 'Storefront',
-    legacy: 'Static templates and manual quote emails',
-    flyo2: 'Branded multi-currency OTA on your own domain with automated ticketing',
+    id: 'storefront',
+    solutionId: 'custom-ota',
+    index: '01',
+    layer: 'Storefront Engine',
+    headline: 'Custom multi-currency OTA running natively on your domain',
+    legacy: 'Static brochure sites, fragmented supplier logins, and manual email quotations',
+    flyo2: 'Unified air, stay, and ground booking storefront with Mada, Visa, and Apple Pay checkout',
+    protocolTitle: 'Unified Commerce Dispatch',
+    protocolLines: [
+      'DOMAIN     agency-portal.com · TLS 1.3',
+      'INVENTORY  Amadeus · Sabre · Travelport · Direct APIs',
+      'CURRENCY   SAR / USD / AED / EUR real-time conversion',
+      'CHECKOUT   Mada · Visa · Mastercard · Apple Pay',
+    ],
+    metrics: [
+      { label: 'Launch window', value: '3–5 weeks' },
+      { label: 'Languages', value: 'EN / AR (RTL)' },
+      { label: 'Ownership', value: '100% branded domain' },
+    ],
   },
   {
-    layer: 'GDS Commercials',
-    legacy: 'Default segment contracts left unreviewed',
-    flyo2: 'Negotiated Amadeus & Sabre incentive agreements with quarterly tier oversight',
+    id: 'yield',
+    solutionId: 'gds-incentives',
+    index: '02',
+    layer: 'Yield Intelligence',
+    headline: 'Structured GDS segment rebates built around real booking volume',
+    legacy: 'Default GDS agreements with unmonitored productivity tiers and clawback exposure',
+    flyo2: 'Negotiated Amadeus & Sabre incentive contracts backed by quarterly tier audits',
+    protocolTitle: 'Commercial Tier Architecture',
+    protocolLines: [
+      'NETWORKS   Amadeus & Sabre commercial schedules',
+      'AUDIT      Historical segment yield & carrier mix baseline',
+      'PROTECTION Upfront clawback & shortfall clause review',
+      'CADENCE    Quarterly volume forecasting & payout checks',
+    ],
+    metrics: [
+      { label: 'GDS scope', value: 'Amadeus · Sabre' },
+      { label: 'Review cycle', value: 'Quarterly' },
+      { label: 'Objective', value: 'Protected segment yield' },
+    ],
   },
   {
-    layer: 'Desk Operations',
-    legacy: 'Manual passport transcription across PNR screens',
-    flyo2: 'Instant Passport-to-GDS (SR DOCS) automation and custom mid-office API bridges',
+    id: 'bridge',
+    solutionId: 'gds-workflow',
+    index: '03',
+    layer: 'GDS Neural Bridge',
+    headline: 'Convert passport images and segment text into formatted GDS entries and visual itineraries',
+    legacy: 'Agents manually transcribing passport fields line-by-line into terminal screens',
+    flyo2: 'GDS Pro converts passport scans and flight text locally into Amadeus/Sabre SR DOCS entries and shareable visual itinerary cards',
+    protocolTitle: 'GDS Pro · Formatted Entry & Card Pipeline',
+    protocolLines: [
+      'CAPTURE    Optical passport image & flight segment text parsed locally',
+      'AMADEUS    SR DOCS YY HK1-P-SAU-XXXXXXXXX-SAU-DDMMMYY-M-DDMMMYY/P1',
+      'SABRE      3DOCS/P/SAU/XXXXXXXXX/SAU/DDMMMYY/M/DDMMMYY/SURNAME/NAME-1.1',
+      'ITINERARY  Shareable agency-branded visual itinerary card export',
+    ],
+    metrics: [
+      { label: 'Rollout time', value: '1–2 weeks' },
+      { label: 'Protocols', value: 'REST · XML · SOAP' },
+      { label: 'Keying errors', value: 'Eliminated at scan' },
+    ],
   },
   {
-    layer: 'BSP Settlement',
-    legacy: 'Working capital locked in heavy bank guarantees',
-    flyo2: 'Pre-funded IATA EasyPay wallet for immediate pay-as-you-go BSP issuance',
+    id: 'liquidity',
+    solutionId: 'iata-easypay',
+    index: '04',
+    layer: 'BSP Liquidity',
+    headline: 'Instant IATA BSP ticketing without locking capital in bank guarantees',
+    legacy: 'Working capital immobilized inside multi-month bank guarantee collateral',
+    flyo2: 'Pre-funded IATA EasyPay pay-as-you-go settlement with rapid daily controls',
+    protocolTitle: 'Pre-Paid EasyPay Settlement Rail',
+    protocolLines: [
+      'MODEL      Pay-as-you-go pre-funded IATA BSP account',
+      'COLLATERAL No heavy bank guarantee lockup required',
+      'CONTROLS   Daily issuance caps & finance reconciliation feed',
+      'STATUS     Immediate BSP ticketing upon wallet funding',
+    ],
+    metrics: [
+      { label: 'Verification', value: '7–12 weeks' },
+      { label: 'Settlement', value: 'IATA BSP Wallet' },
+      { label: 'Capital drag', value: 'Zero guarantee lock' },
+    ],
   },
 ]
 
@@ -63,9 +140,9 @@ export const flyo2Solutions: Flyo2Solution[] = [
     category: 'OTA Platform',
     timeline: 'Launch in 3–5 weeks',
     title: 'Custom OTA Websites',
-    summary: 'Flagship booking storefront under your agency domain.',
+    summary: 'Flagship booking engine tailored to your agency domain.',
     description:
-      'Deploy a high-speed online travel portal engineered around your brand—connected directly to live flight, stay, and transfer inventory with multi-currency checkout and automated ticketing.',
+      'Deploy a high-speed online travel portal engineered around your brand—unifying live flight, hotel, and transfer inventory with multi-currency checkout and automated ticketing.',
     specs: [
       { label: 'Inventory', value: 'GDS · NDC · Supplier APIs' },
       { label: 'Payments', value: 'Mada · Visa · Apple Pay' },
@@ -84,7 +161,7 @@ export const flyo2Solutions: Flyo2Solution[] = [
     category: 'GDS Commercials',
     timeline: 'Annual & tiered agreements',
     title: 'Amadeus & Sabre Incentive Contracts',
-    summary: 'Structured segment rebates and productivity tier planning.',
+    summary: 'Structured segment rebates and productivity tier governance.',
     description:
       'Structure competitive segment-incentive agreements with realistic productivity tiers, upfront review of clawback clauses, and disciplined quarterly commercial reporting.',
     specs: [
@@ -105,18 +182,18 @@ export const flyo2Solutions: Flyo2Solution[] = [
     category: 'Automation & APIs',
     timeline: '1–2 week rollout',
     title: 'GDS & Agency Workflow Integration',
-    summary: 'API bridges and automated SR DOCS passport entry.',
+    summary: 'GDS Pro passport-to-GDS conversion, visual itinerary cards, and API bridges.',
     description:
-      'Bridge Amadeus, Sabre, and Travelport APIs into your daily desk—eliminating manual keying errors with instant Passport-to-GDS (SR DOCS) automation.',
+      'Power daily agency desks with GDS Pro—converting passport images and flight segment text into formatted GDS booking entries and shareable visual itinerary cards—paired with clean REST and XML API bridges.',
     specs: [
-      { label: 'Desk tool', value: 'Passport-to-GDS (SR DOCS)' },
+      { label: 'Desk tool', value: 'GDS Pro · SR DOCS & Cards' },
       { label: 'Interfaces', value: 'REST · XML · SOAP' },
       { label: 'Rollout', value: '1–2 weeks' },
     ],
     deliverables: [
-      'Automated Passport-to-GDS (SR DOCS) capture for booking desks',
+      'GDS Pro local conversion of passport scans and flight text into formatted GDS booking entries',
+      'Instant export of shareable, agency-branded visual itinerary cards',
       'Custom REST and XML connector layers for existing mid-office systems',
-      'Agent onboarding documentation and workflow handover',
     ],
     cta: 'Explore integration',
   },
@@ -131,7 +208,7 @@ export const flyo2Solutions: Flyo2Solution[] = [
       'Complete onboarding and configuration for IATA EasyPay accounts, allowing accredited agencies to issue BSP tickets from a pre-funded wallet instead of tying up bank guarantees.',
     specs: [
       { label: 'Model', value: 'Pre-funded pay-as-you-go' },
-      { label: 'Verification', value: '48 hrs typical' },
+      { label: 'Verification', value: '7–12 weeks' },
       { label: 'Settlement', value: 'IATA BSP wallet' },
     ],
     deliverables: [

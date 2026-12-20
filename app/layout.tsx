@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { IBM_Plex_Mono, Noto_Sans_Arabic, Plus_Jakarta_Sans } from 'next/font/google'
+import { IBM_Plex_Mono, Noto_Sans_Arabic, Outfit, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-flyo2-display',
+  display: 'swap',
+})
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -25,15 +32,15 @@ const notoSansArabic = Noto_Sans_Arabic({
 
 export const metadata: Metadata = {
   title: {
-    default: 'FlyO2 | Next-Generation Travel Solutions & GDS Infrastructure',
+    default: 'FlyO2 | Next-Generation Aviation Commerce & GDS Infrastructure',
     template: '%s | FlyO2',
   },
   description:
-    'Flyo2.com builds custom OTA platforms, Amadeus & Sabre incentive strategies, GDS workflow automation, and pre-paid IATA EasyPay onboarding.',
+    'Flyo2.com engineers custom OTA platforms, Amadeus & Sabre incentive strategies, GDS workflow automation, and pre-paid IATA EasyPay onboarding.',
   openGraph: {
-    title: 'FlyO2 | Next-Generation Travel Solutions & GDS Infrastructure',
+    title: 'FlyO2 | Next-Generation Aviation Commerce & GDS Infrastructure',
     description:
-      'Custom OTA platforms, GDS commercial advisory, workflow automation, and IATA EasyPay onboarding for modern travel agencies.',
+      'Custom OTA platforms, GDS commercial advisory, workflow automation, and IATA EasyPay onboarding for modern travel enterprises.',
     siteName: 'Flyo2.com',
   },
   icons: {
@@ -59,7 +66,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} ${notoSansArabic.variable}`}
+      className={`${outfit.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable} ${notoSansArabic.variable}`}
     >
       <body className="min-h-dvh bg-[#030712] font-sans text-[#F8FAFC] antialiased">
         {children}

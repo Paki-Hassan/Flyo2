@@ -4,23 +4,40 @@ import { ArrowLeft, Mail } from 'lucide-react'
 import { Flyo2Logo } from '@/components/flyo2/flyo2-logo'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
+  title: 'Privacy Policy — GDS Pro & FlyO2.com',
   description:
-    'How Flyo2.com collects, uses, stores, and protects personal and agency information submitted through our travel solutions platform.',
+    'Privacy Policy for GDS Pro (FlyO2.com) local browser processing and the FlyO2.com travel infrastructure platform.',
 }
+
+const gdsProCommitments = [
+  {
+    label: 'No External Data Transmission',
+    detail:
+      'GDS Pro does not upload, transmit, or store passport photos, MRZ data, or PNR details on any external server.',
+  },
+  {
+    label: 'Local Preferences Only',
+    detail:
+      'Only your non-sensitive preferences (such as theme selection, saved agency AP text, and your uploaded agency logo) are stored locally via chrome.storage.local.',
+  },
+  {
+    label: 'No Third-Party Tracking',
+    detail: 'GDS Pro does not use analytics, ads, or third-party tracking scripts.',
+  },
+]
 
 const sections = [
   {
     id: 'overview',
-    title: '01. Overview',
+    title: '02. FlyO2.com Platform Overview',
     body: [
-      'Flyo2.com ("Flyo2", "we", "our", or "us") provides travel technology, custom OTA platform development, GDS commercial advisory, workflow integration, and IATA EasyPay onboarding assistance. This Privacy Policy explains how we handle information when you visit flyo2.com or submit a consultation request.',
+      'Flyo2.com ("Flyo2", "we", "our", or "us") provides travel technology, custom OTA platform development, GDS commercial advisory, workflow integration, and IATA EasyPay onboarding assistance. Beyond GDS Pro’s 100% local browser execution, this policy also explains how we handle consultation inquiries submitted directly on flyo2.com.',
       'We do not sell, rent, or trade your personal information to third-party advertisers or data brokers.',
     ],
   },
   {
     id: 'information-collected',
-    title: '02. Information We Collect',
+    title: '03. Information We Collect on FlyO2.com',
     body: [
       'Information you provide directly: When you submit a consultation or discovery-call inquiry, we collect your full name, agency or company name, work email address, phone number, selected solution focus, and any project brief or monthly volume details you choose to share.',
       'Technical and usage data: Like most websites, standard server logs may record browser type, device type, referring page, approximate region, IP address, and request timestamps strictly for security, reliability, and diagnostics.',
@@ -28,7 +45,7 @@ const sections = [
   },
   {
     id: 'how-we-use',
-    title: '03. How We Use Information',
+    title: '04. How We Use Information',
     body: [
       'Respond to consultation requests and prepare scoped commercial or technical proposals for your travel agency.',
       'Coordinate GDS integration assessments, OTA platform setup, and IATA EasyPay onboarding discussions.',
@@ -37,7 +54,7 @@ const sections = [
   },
   {
     id: 'third-party-services',
-    title: '04. Service Providers & External Links',
+    title: '05. Service Providers & External Links',
     body: [
       'We may rely on trusted cloud hosting providers to operate our website securely under strict confidentiality and security controls.',
       'Any integration with external travel networks such as Amadeus, Sabre, Travelport, or IATA EasyPay is conducted strictly under separate agency agreements authorized by your business.',
@@ -46,7 +63,7 @@ const sections = [
   },
   {
     id: 'storage-security',
-    title: '05. Data Retention & Security',
+    title: '06. Data Retention & Security',
     body: [
       'We apply reasonable administrative, technical, and transport-level safeguards (including HTTPS encryption and security headers) to protect submitted information from unauthorized access, alteration, or disclosure.',
       'Consultation inquiries are retained only as long as necessary to respond to your request, maintain active advisory records, or satisfy applicable legal, accounting, and audit requirements.',
@@ -54,7 +71,7 @@ const sections = [
   },
   {
     id: 'your-rights',
-    title: '06. Your Privacy Rights',
+    title: '07. Your Privacy Rights',
     body: [
       'Depending on your jurisdiction—including under Saudi Arabia’s Personal Data Protection Law (PDPL) and comparable regional frameworks—you may have the right to request access to, correction of, or deletion of personal information you have submitted to us, or to object to certain forms of processing.',
       'To exercise any of these rights or request deletion of a consultation inquiry, email support@flyo2.com or use the inquiry form on our homepage and reference your inquiry code (for example, FLY-XXXXX) if available.',
@@ -62,24 +79,24 @@ const sections = [
   },
   {
     id: 'cookies',
-    title: '07. Cookies & Local Preferences',
+    title: '08. Cookies & Browser Storage',
     body: [
       'Flyo2.com keeps cookie usage minimal and does not run cross-site advertising trackers. Essential browser state may be used solely to support core site functionality.',
     ],
   },
   {
     id: 'changes',
-    title: '08. Policy Updates',
+    title: '09. Policy Updates',
     body: [
-      'We may revise this Privacy Policy from time to time to reflect updates to our travel solutions platform, advisory services, or legal requirements. Any updates will be published on this page with a revised effective date.',
+      'We may revise this Privacy Policy from time to time to reflect updates to GDS Pro, our travel solutions platform, advisory services, or legal requirements. Any updates will be published on this page with a revised Last Updated date.',
     ],
   },
 ]
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#030712] text-[#F8FAFC]">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#030712]/80 backdrop-blur-md">
+    <div className="min-h-screen bg-[#05070A] text-[#F8FAFC]">
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#05070A]/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-5 lg:px-8">
           <Link
             href="/"
@@ -94,7 +111,7 @@ export default function PrivacyPage() {
               href="/#solutions"
               className="whitespace-nowrap shrink-0 text-sm font-medium text-slate-300 transition-colors hover:text-white hover:underline hover:underline-offset-4"
             >
-              Solutions
+              Systems
             </Link>
             <Link
               href="/#architecture"
@@ -119,7 +136,7 @@ export default function PrivacyPage() {
           <div className="flex shrink-0 items-center">
             <Link
               href="/#contact"
-              className="inline-flex h-9 items-center whitespace-nowrap shrink-0 rounded-lg bg-white px-4 text-sm font-semibold text-[#030712] transition-colors hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+              className="inline-flex h-9 items-center whitespace-nowrap shrink-0 rounded-lg bg-white px-4 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
             >
               Request Briefing
             </Link>
@@ -136,23 +153,29 @@ export default function PrivacyPage() {
           <span>Back to Flyo2.com</span>
         </Link>
 
-        <div className="mt-8 border-b border-white/10 pb-10">
+        <div className="mt-8 border-b border-white/[0.08] pb-10">
           <p className="font-mono text-xs font-medium tracking-wide text-sky-400">
-            Legal · Effective December 20, 2026
+            Last Updated: December 20, 2026 · flyo2.com/privacy
           </p>
           <h1 className="mt-4 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Privacy Policy
+            Privacy Policy for GDS Pro (FlyO2.com)
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
-            Clear details on how Flyo2.com collects, uses, stores, and protects information when
-            you explore our travel solutions or request a consultation.
+            GDS Pro processes all passport images, passenger details, and itinerary text 100%
+            locally inside your browser.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
+        <div className="mt-12 grid gap-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
           <aside className="hidden lg:block">
             <nav aria-label="Privacy policy sections" className="sticky top-24 space-y-2.5 text-sm">
               <p className="mb-3 font-mono text-xs font-medium text-slate-500">On this page</p>
+              <a
+                href="#gds-pro"
+                className="block font-medium text-sky-300 transition-colors hover:text-sky-200"
+              >
+                01. GDS Pro Privacy Policy
+              </a>
               {sections.map((section) => (
                 <a
                   key={section.id}
@@ -166,18 +189,57 @@ export default function PrivacyPage() {
                 href="#contact-privacy"
                 className="block text-slate-400 transition-colors hover:text-sky-300"
               >
-                09. Contact Us
+                10. Contact Us
               </a>
             </nav>
           </aside>
 
-          <div className="max-w-3xl divide-y divide-white/10">
+          <div className="max-w-3xl divide-y divide-white/[0.08]">
+            {/* 01. Dedicated GDS Pro (FlyO2.com) Local Processing Policy */}
+            <section id="gds-pro" className="scroll-mt-24 pb-10">
+              <h2 className="text-xl font-semibold tracking-tight text-white">
+                01. Privacy Policy for GDS Pro (FlyO2.com)
+              </h2>
+              <p className="mt-2 font-mono text-xs text-slate-400">
+                Last Updated: December 20, 2026
+              </p>
+
+              <div className="mt-5 rounded-xl border border-white/[0.09] bg-[#0A0E14] p-6 sm:p-8">
+                <p className="text-sm font-medium leading-relaxed text-white sm:text-[15px]">
+                  GDS Pro has a single purpose: helping travel agents convert passport images and
+                  flight segment text into formatted GDS booking entries and shareable visual
+                  itinerary cards.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                  GDS Pro processes all passport images, passenger details, and itinerary text 100%
+                  locally inside your browser.
+                </p>
+
+                <dl className="mt-6 divide-y divide-white/[0.08] border-t border-white/[0.08]">
+                  {gdsProCommitments.map((item) => (
+                    <div key={item.label} className="py-4 last:pb-0">
+                      <dt className="text-sm font-semibold text-sky-300">{item.label}:</dt>
+                      <dd className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                        {item.detail}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <p className="mt-6 border-t border-white/[0.08] pt-5 text-sm text-slate-300">
+                  For questions, contact:{' '}
+                  <a
+                    href="mailto:support@flyo2.com"
+                    className="font-mono font-medium text-sky-400 hover:underline hover:underline-offset-4"
+                  >
+                    support@flyo2.com
+                  </a>
+                </p>
+              </div>
+            </section>
+
             {sections.map((section) => (
-              <section
-                key={section.id}
-                id={section.id}
-                className="scroll-mt-24 py-8 first:pt-0"
-              >
+              <section key={section.id} id={section.id} className="scroll-mt-24 py-8">
                 <h2 className="text-xl font-semibold tracking-tight text-white">
                   {section.title}
                 </h2>
@@ -191,12 +253,11 @@ export default function PrivacyPage() {
 
             <section id="contact-privacy" className="scroll-mt-24 py-8">
               <h2 className="text-xl font-semibold tracking-tight text-white">
-                09. Contact Us
+                10. Contact Us
               </h2>
               <p className="mt-3.5 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
-                If you have questions about this Privacy Policy or wish to request access to,
-                correction of, or deletion of your inquiry data, please contact the Flyo2.com
-                advisory desk in Riyadh.
+                For questions regarding GDS Pro or FlyO2.com privacy practices, or to request access
+                to, correction of, or deletion of any consultation inquiry data, please contact us:
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-6">
                 <a
@@ -218,7 +279,7 @@ export default function PrivacyPage() {
         </div>
       </main>
 
-      <footer className="mt-16 border-t border-white/10 bg-[#02050B] text-slate-400">
+      <footer className="mt-16 border-t border-white/[0.08] bg-[#020305] text-slate-400">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 py-8 text-xs sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <p>© {new Date().getFullYear()} Flyo2.com. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
