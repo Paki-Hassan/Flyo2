@@ -135,13 +135,13 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
         </div>
 
         {/* Saudi e-Passport Scanner + Data Beam + GDS Terminal Split */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-center">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-stretch">
           {/* Saudi Passport Mini Scanner Card */}
-          <div className="relative flex h-36 flex-col justify-between overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-b from-emerald-950 to-emerald-900/80 p-3 sm:col-span-5">
+          <div className="relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-b from-emerald-950 to-emerald-900/80 p-3.5 sm:col-span-5">
             {/* GPU-composited Laser Sweep */}
             <motion.div
               aria-hidden="true"
-              animate={{ y: [0, 122, 0], opacity: [0.35, 1, 0.35] }}
+              animate={{ y: [0, 144, 0], opacity: [0.35, 1, 0.35] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
               className="pointer-events-none absolute inset-x-0 top-1.5 h-[2px] bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]"
             />
@@ -150,20 +150,20 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
               Kingdom of Saudi Arabia
             </p>
 
-            <div className="my-auto text-center">
+            <div className="my-auto py-2 text-center">
               <div className="mx-auto flex size-8 items-center justify-center rounded-full border border-amber-300/40 bg-amber-400/15 text-xs font-bold text-amber-300">
                 KSA
               </div>
               <p className="mt-1 text-[10px] font-medium text-emerald-200">e-Passport MRZ</p>
             </div>
 
-            <p className="truncate font-mono text-[8px] text-emerald-300/80">
+            <p className="truncate font-mono text-[8.5px] leading-none text-emerald-300/85">
               P&lt;SAUALOTAIBI&lt;&lt;FAHAD&lt;&lt;&lt;
             </p>
           </div>
 
           {/* Animated Data Beam Arrow */}
-          <div className="hidden justify-center sm:col-span-1 sm:flex">
+          <div className="hidden items-center justify-center sm:col-span-1 sm:flex">
             <svg aria-hidden="true" className="size-5 text-[#38BDF8]" viewBox="0 0 24 24" fill="none">
               <motion.path
                 d="M4 12H20M20 12L14 6M20 12L14 18"
@@ -179,7 +179,7 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
           </div>
 
           {/* Cryptic GDS Terminal Output */}
-          <div className="flex h-36 flex-col justify-between rounded-xl border border-slate-800 bg-black/75 p-3 font-mono text-[10.5px] leading-relaxed sm:col-span-6">
+          <div className="flex min-h-[168px] flex-col justify-between gap-3 rounded-xl border border-slate-800 bg-black/75 p-3.5 font-mono text-[10.5px] leading-relaxed sm:col-span-6">
             <div className="space-y-1 overflow-hidden">
               <div className="truncate text-slate-400">{commandLine}</div>
               <motion.div
@@ -205,14 +205,14 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
               whileTap={{ scale: 0.95 }}
               animate={isInserted ? { scale: [1, 1.02, 1] } : { scale: 1 }}
               transition={{ duration: 0.2 }}
-              className={`flex h-8 w-full items-center justify-center gap-1.5 rounded-lg px-3 font-sans text-xs font-semibold shadow-md transition-all ${
+              className={`flex h-9 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 font-sans text-[11px] font-semibold shadow-md transition-all ${
                 isInserted
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 shadow-emerald-500/10'
+                  ? 'border border-emerald-400/35 bg-emerald-500/20 text-emerald-300 shadow-emerald-500/10'
                   : 'bg-gradient-to-r from-[#7C3AED] to-[#38BDF8] text-white shadow-violet-500/20 hover:brightness-110'
               }`}
             >
               <span>{isInserted ? 'Inserted into GDS' : 'Insert into GDS'}</span>
-              <Check className="size-3.5" aria-hidden="true" />
+              <Check className="size-3.5 shrink-0" aria-hidden="true" />
             </motion.button>
           </div>
         </div>

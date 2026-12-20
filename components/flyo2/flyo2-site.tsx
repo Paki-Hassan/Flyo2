@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
 import { MotionConfig, motion } from 'motion/react'
 import {
   ArrowRight,
@@ -17,12 +16,13 @@ import { type Flyo2Locale, type Flyo2SolutionId } from './flyo2-data'
 import { Flyo2Contact } from './flyo2-contact'
 import { Flyo2GdsProShowcase } from './flyo2-gds-pro-showcase'
 import { Flyo2Logo } from './flyo2-logo'
+import { Flyo2OxygenFooter } from './flyo2-oxygen-footer'
 
 const navLinks = [
-  { href: '#solutions', label: 'Solutions', labelAr: 'الحلول' },
+  { href: '#solutions', label: 'OTA Solutions', labelAr: 'حلول OTA' },
   { href: '#gds-pro', label: 'GDS Pro', labelAr: 'GDS Pro' },
-  { href: '#iata', label: 'IATA & Contracts', labelAr: 'أياتا والعقود' },
-  { href: '#contact', label: 'Contact', labelAr: 'تواصل معنا' },
+  { href: '#iata', label: 'IATA & GDS', labelAr: 'أياتا و GDS' },
+  { href: '#contact', label: 'Contact Us', labelAr: 'تواصل معنا' },
 ] as const
 
 const pillars: Array<{
@@ -217,7 +217,7 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
         <main id="top" className="flex-1">
           {/* 2. Hero Section: Split 2-Column Layout with Staggered Entrance */}
           <section className="mx-auto max-w-7xl px-6 pb-16 pt-12 lg:pb-20 lg:pt-16">
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
               {/* Left Column: Headline, Subheadline, CTAs & 4-Pillar Infrastructure Grid */}
               <div className="space-y-8 lg:col-span-7">
                 <motion.div
@@ -228,23 +228,23 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
                 >
                   <p className="font-mono text-xs font-medium tracking-wide text-[#38BDF8]">
                     {isAr
-                      ? 'منظومة أتمتة السفر وأنظمة GDS المؤسسية'
-                      : 'Enterprise Travel & GDS Automation Suite'}
+                      ? 'FlyO2.com · تمكين علامتك التجارية في قطاع السفر'
+                      : 'FlyO2.com empowering your travel brand'}
                   </p>
 
                   <h1 className="text-balance text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
                     {isAr ? (
                       <>
-                        من عقود GDS إلى منصات OTA الحية—نحن ندعم{' '}
+                        بنية أتمتة ذكية مصممة{' '}
                         <span className="bg-gradient-to-r from-sky-300 via-[#38BDF8] to-blue-500 bg-clip-text text-transparent">
-                          السفر الحديث.
+                          لحلول السفر الحديثة.
                         </span>
                       </>
                     ) : (
                       <>
-                        From GDS contracts to live OTAs—we power{' '}
+                        Smart automation infrastructure built for{' '}
                         <span className="bg-gradient-to-r from-sky-300 via-[#38BDF8] to-blue-500 bg-clip-text text-transparent">
-                          modern travel.
+                          modern travel solutions.
                         </span>
                       </>
                     )}
@@ -252,8 +252,8 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
 
                   <p className="max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
                     {isAr
-                      ? 'بنية أتمتة ذكية مصممة لحلول السفر الحديثة.'
-                      : 'Smart automation infrastructure built for modern travel solutions.'}
+                      ? 'حلول OTA و GDS و IATA متكاملة لشركات ووكالات السفر.'
+                      : 'Complete OTA, GDS & IATA solutions for travel businesses.'}
                   </p>
                 </motion.div>
 
@@ -424,48 +424,8 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
           </section>
         </main>
 
-        {/* 3C. Footer */}
-        <footer className="border-t border-slate-800/70 bg-[#040609] px-6 py-8 text-xs text-slate-400">
-          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-            <div className="flex flex-col gap-2">
-              <a
-                href="#top"
-                aria-label="FlyO2.com Home"
-                className="inline-flex w-fit items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]"
-              >
-                <Flyo2Logo variant="dark" size="sm" />
-              </a>
-              <p className="text-slate-500">
-                © {new Date().getFullYear()} FlyO2.com. All rights reserved.
-              </p>
-            </div>
-
-            <nav aria-label="Footer" className="flex flex-wrap items-center gap-6">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-slate-400 transition-colors hover:text-[#38BDF8]"
-                >
-                  {isAr ? link.labelAr : link.label}
-                </a>
-              ))}
-              <Link
-                href={isAr ? '/ar/privacy' : '/privacy'}
-                className="text-slate-400 transition-colors hover:text-[#38BDF8]"
-              >
-                {isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}
-              </Link>
-              <a
-                dir="ltr"
-                href="mailto:support@flyo2.com"
-                className="font-medium text-slate-200 transition-colors hover:text-[#38BDF8]"
-              >
-                support@flyo2.com
-              </a>
-            </nav>
-          </div>
-        </footer>
+        {/* 3C. Ascending Oxygen Bubbles Footer */}
+        <Flyo2OxygenFooter isAr={isAr} navLinks={navLinks} />
       </div>
     </MotionConfig>
   )
