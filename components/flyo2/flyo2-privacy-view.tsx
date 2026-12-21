@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, Mail } from 'lucide-react'
+import { ArrowLeft, Mail, ShieldCheck } from 'lucide-react'
 import { type Flyo2Locale } from './flyo2-data'
 import { Flyo2Header } from './flyo2-header'
 import { Flyo2OxygenFooter } from './flyo2-oxygen-footer'
@@ -10,16 +11,19 @@ import { Flyo2OxygenFooter } from './flyo2-oxygen-footer'
 const privacyCopy = {
   en: {
     backToHome: 'Back to Flyo2.com',
-    eyebrow: 'Last Updated: December 20, 2026 - flyo2.com/privacy',
+    eyebrow: 'Last Updated: December 20, 2026 - https://flyo2.com/privacy',
     title: 'Privacy Policy for GDS Pro (FlyO2.com)',
     lead: 'GDS Pro processes all passport images, passenger details, and itinerary text 100% locally inside your browser.',
+    chromeBadge: 'Google Chrome Extension - Official Privacy Policy',
     tocLabel: 'On this page',
     gdsProToc: '01. GDS Pro Privacy Policy',
-    contactToc: '10. Contact Us',
+    permissionsToc: '02. Extension Permissions & Host Access',
+    nonAffiliationToc: '03. Scope & Non-Affiliation Notice',
+    contactToc: '12. Contact Us',
     gdsProHeading: '01. Privacy Policy for GDS Pro (FlyO2.com)',
     gdsProUpdated: 'Last Updated: December 20, 2026',
     gdsProPurpose:
-      'GDS Pro has a single purpose: helping travel agents convert passport images and flight segment text into formatted GDS booking entries and shareable visual itinerary cards.',
+      'Single Purpose Statement: GDS Pro has a single purpose: helping travel agents convert passport images and flight segment text into formatted GDS booking entries and shareable visual itinerary cards.',
     gdsProLocal:
       'GDS Pro processes all passport images, passenger details, and itinerary text 100% locally inside your browser.',
     gdsProCommitments: [
@@ -37,20 +41,65 @@ const privacyCopy = {
         label: 'No Third-Party Tracking',
         detail: 'GDS Pro does not use analytics, ads, or third-party tracking scripts.',
       },
+      {
+        label: 'Zero Sale or Transfer of Data',
+        detail:
+          'We never sell, rent, lease, or transfer user data, browsing history, or booking inputs to third parties.',
+      },
     ],
     gdsProQuestionPrefix: 'For questions, contact:',
+    permissionsHeading: '02. Chrome Extension Permissions & Host Access',
+    permissionsIntro:
+      'In accordance with Chrome Web Store Developer Program Policies, each permission requested by GDS Pro is strictly scoped to its single travel-desk productivity purpose:',
+    permissionsList: [
+      {
+        name: 'activeTab',
+        purpose:
+          'Used when the user clicks the extension icon or switches to the floating overlay to interact with the currently active browser tab.',
+      },
+      {
+        name: 'storage',
+        purpose:
+          'Used to save user preferences (light/dark theme, agency default AP line, and uploaded company logo) locally in the browser.',
+      },
+      {
+        name: 'scripting',
+        purpose:
+          'Used to inject the extension interface and type formatted passenger/contact commands into the active Amadeus or Sabre terminal input.',
+      },
+      {
+        name: 'offscreen',
+        purpose:
+          'Used to run local optical character recognition (OCR) on uploaded passport images inside an isolated offscreen document without sending images to external servers.',
+      },
+      {
+        name: 'sidePanel',
+        purpose:
+          "Used to display GDS Pro in Chrome's native side panel so agents can keep it open while switching between booking tabs, WhatsApp Web, and email.",
+      },
+      {
+        name: 'host_permissions (*://*.sellingplatformconnect.amadeus.com/*, *://*.amadeus.com/*, *://*.sabre.com/*)',
+        purpose:
+          'Required to detect the Amadeus and Sabre GDS terminal input fields and insert formatted passenger name, APIS (SR DOCS / 3DOCS), and contact (SR CTCM / SR CTCE / 3CTCM / 3CTCE) entries directly into the booking screen. GDS Pro does not read or monitor activity on unrelated websites.',
+      },
+    ],
+    nonAffiliationHeading: '03. Extension Features & Non-Affiliation Notice',
+    nonAffiliationBody: [
+      'GDS Pro supports local Passport MRZ scanning with expired-passport and infant age warnings, Family & Group Queues (P1–P9) with automatic Adult (ADT), Child (CHD), and Infant (INF) formatting, 110+ airline contact presets, and a visual PNG itinerary card generator across Light, Dark, and Green themes in 5 languages (English, Arabic, Urdu, Malayalam, and Bengali).',
+      'Independent Tool Disclosure: GDS Pro is an independent productivity tool compatible with Amadeus and Sabre web terminals and is not affiliated with or endorsed by Amadeus IT Group or Sabre Corporation.',
+    ],
     sections: [
       {
         id: 'overview',
-        title: '02. FlyO2.com Platform Overview',
+        title: '04. FlyO2.com Platform Overview',
         body: [
-          'Flyo2.com ("Flyo2", "we", "our", or "us") provides travel technology, custom OTA platform development, GDS commercial advisory, workflow integration, and IATA EasyPay onboarding assistance. Beyond GDS Pro’s 100% local browser execution, this policy also explains how we handle consultation inquiries submitted directly on flyo2.com.',
+          'Flyo2.com ("FlyO2", "we", "our", or "us") provides travel technology, custom OTA platform development, digital marketing, GDS workflow integration, and IATA EasyPay onboarding assistance. Beyond GDS Pro’s 100% local browser execution, this policy also explains how we handle consultation inquiries submitted directly on flyo2.com.',
           'We do not sell, rent, or trade your personal information to third-party advertisers or data brokers.',
         ],
       },
       {
         id: 'information-collected',
-        title: '03. Information We Collect on FlyO2.com',
+        title: '05. Information We Collect on FlyO2.com',
         body: [
           'Information you provide directly: When you submit a consultation or discovery-call inquiry, we collect your full name, agency or company name, work email address, phone number, selected solution focus, and any project brief or monthly volume details you choose to share.',
           'Technical and usage data: Like most websites, standard server logs may record browser type, device type, referring page, approximate region, IP address, and request timestamps strictly for security, reliability, and diagnostics.',
@@ -58,16 +107,16 @@ const privacyCopy = {
       },
       {
         id: 'how-we-use',
-        title: '04. How We Use Information',
+        title: '06. How We Use Information',
         body: [
           'Respond to consultation requests and prepare scoped commercial or technical proposals for your travel agency.',
-          'Coordinate GDS integration assessments, OTA platform setup, and IATA EasyPay onboarding discussions.',
+          'Coordinate GDS integration assessments, OTA platform setup, digital marketing campaigns, and IATA EasyPay onboarding discussions.',
           'Maintain site security, detect abuse, prevent fraudulent submissions, and comply with applicable legal or regulatory obligations.',
         ],
       },
       {
         id: 'third-party-services',
-        title: '05. Service Providers & External Links',
+        title: '07. Service Providers & External Links',
         body: [
           'We may rely on trusted cloud hosting providers to operate our website securely under strict confidentiality and security controls.',
           'Any integration with external travel networks such as Amadeus, Sabre, Travelport, or IATA EasyPay is conducted strictly under separate agency agreements authorized by your business.',
@@ -76,7 +125,7 @@ const privacyCopy = {
       },
       {
         id: 'storage-security',
-        title: '06. Data Retention & Security',
+        title: '08. Data Retention & Security',
         body: [
           'We apply reasonable administrative, technical, and transport-level safeguards (including HTTPS encryption and security headers) to protect submitted information from unauthorized access, alteration, or disclosure.',
           'Consultation inquiries are retained only as long as necessary to respond to your request, maintain active advisory records, or satisfy applicable legal, accounting, and audit requirements.',
@@ -84,45 +133,48 @@ const privacyCopy = {
       },
       {
         id: 'your-rights',
-        title: '07. Your Privacy Rights',
+        title: '09. Your Privacy Rights',
         body: [
           'Depending on your jurisdiction—including under Saudi Arabia’s Personal Data Protection Law (PDPL) and comparable regional frameworks—you may have the right to request access to, correction of, or deletion of personal information you have submitted to us, or to object to certain forms of processing.',
-          'To exercise any of these rights or request deletion of a consultation inquiry, email support@flyo2.com or use the inquiry form on our Get Started page and reference your inquiry code (for example, FLY-XXXXX) if available.',
+          'To exercise any of these rights or request deletion of a consultation inquiry, email Support@flyO2.com or use the inquiry form on our Get Started page and reference your inquiry code (for example, FLY-XXXXX) if available.',
         ],
       },
       {
         id: 'cookies',
-        title: '08. Cookies & Browser Storage',
+        title: '10. Cookies & Browser Storage',
         body: [
           'Flyo2.com keeps cookie usage minimal and does not run cross-site advertising trackers. Essential browser state may be used solely to support core site functionality.',
         ],
       },
       {
         id: 'changes',
-        title: '09. Policy Updates',
+        title: '11. Policy Updates',
         body: [
           'We may revise this Privacy Policy from time to time to reflect updates to GDS Pro, our travel solutions platform, advisory services, or legal requirements. Any updates will be published on this page with a revised Last Updated date.',
         ],
       },
     ],
-    contactTitle: '10. Contact Us',
+    contactTitle: '12. Contact Us',
     contactBody:
-      'For questions regarding GDS Pro or FlyO2.com privacy practices, or to request access to, correction of, or deletion of any consultation inquiry data, please contact us:',
+      'For questions regarding GDS Pro Chrome Extension privacy or FlyO2.com practices, or to request access to, correction of, or deletion of any consultation inquiry data, please contact us:',
     submitFormLabel: 'Submit an inquiry form',
     homeLabel: 'Home',
   },
   ar: {
     backToHome: 'العودة إلى Flyo2.com',
-    eyebrow: 'آخر تحديث: 20 ديسمبر 2026 - flyo2.com/ar/privacy',
+    eyebrow: 'آخر تحديث: 20 ديسمبر 2026 - https://flyo2.com/ar/privacy',
     title: 'سياسة الخصوصية لإضافة GDS Pro ومنصة FlyO2.com',
     lead: 'تعالج إضافة GDS Pro جميع صور جوازات السفر وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
+    chromeBadge: 'إضافة Google Chrome - سياسة الخصوصية الرسمية',
     tocLabel: 'محتويات الصفحة',
     gdsProToc: '01. سياسة خصوصية GDS Pro',
-    contactToc: '10. تواصل معنا',
+    permissionsToc: '02. صلاحيات الإضافة ونطاق العمل',
+    nonAffiliationToc: '03. المزايا وإخلاء المسؤولية',
+    contactToc: '12. تواصل معنا',
     gdsProHeading: '01. سياسة الخصوصية لإضافة GDS Pro (FlyO2.com)',
     gdsProUpdated: 'آخر تحديث: 20 ديسمبر 2026',
     gdsProPurpose:
-      'تتمتع إضافة GDS Pro بغرض واحد محدد: مساعدة وكلاء السفر على تحويل صور جوازات السفر ونصوص مقاطع الطيران إلى أوامر حجز GDS منسقة وبطاقات خط سير مرئية قابلة للمشاركة.',
+      'بيان الغرض الوحيد: تتمتع إضافة GDS Pro بغرض واحد محدد: مساعدة وكلاء السفر على تحويل صور جوازات السفر ونصوص مقاطع الطيران إلى أوامر حجز GDS منسقة وبطاقات خط سير مرئية قابلة للمشاركة.',
     gdsProLocal:
       'تعالج إضافة GDS Pro جميع صور جوازات السفر وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
     gdsProCommitments: [
@@ -140,20 +192,65 @@ const privacyCopy = {
         label: 'لا يوجد تتبع من أطراف ثالثة',
         detail: 'لا تستخدم إضافة GDS Pro أي أدوات تحليلات أو إعلانات أو سكربتات تتبع خارجية.',
       },
+      {
+        label: 'عدم بيع أو مشاركة البيانات',
+        detail:
+          'لا نقوم إطلاقاً ببيع أو تأجير أو نقل بيانات المستخدمين أو سجل التصفح أو مدخلات الحجز إلى أي طرف ثالث.',
+      },
     ],
     gdsProQuestionPrefix: 'للاستفسارات، تواصل عبر:',
+    permissionsHeading: '02. صلاحيات إضافة Chrome ونطاق الوصول للمواقع',
+    permissionsIntro:
+      'وفقاً لسياسات مطوري سوق Chrome الإلكتروني، تقتصر كل صلاحية تطلبها إضافة GDS Pro على وظيفتها الوحيدة في أتمتة مكتب السفر:',
+    permissionsList: [
+      {
+        name: 'activeTab',
+        purpose:
+          'تُستخدم عند نقر المستخدم على أيقونة الإضافة أو التبديل إلى النافذة العائمة للتفاعل مع التبويب النشط حالياً.',
+      },
+      {
+        name: 'storage',
+        purpose:
+          'تُستخدم لحفظ تفضيلات المستخدم (المظهر الفاتح/الداكن، سطر AP الافتراضي للوكالة، وشعار الشركة المرفوع) محلياً داخل المتصفح.',
+      },
+      {
+        name: 'scripting',
+        purpose:
+          'تُستخدم لعرض واجهة الإضافة وكتابة أوامر المسافرين والتواصل المنسقة مباشرة داخل حقل الإدخال النشط في أماديوس أو سيبر.',
+      },
+      {
+        name: 'offscreen',
+        purpose:
+          'تُستخدم لتشغيل التعرف البصري على الحروف (OCR) محلياً على صور الجوازات المرفوعة داخل مستند معزول دون إرسال الصور إلى خوادم خارجية.',
+      },
+      {
+        name: 'sidePanel',
+        purpose:
+          'تُستخدم لعرض GDS Pro في الشريط الجانبي الأصلي لمتصفح Chrome ليتمكن الموظف من إبقائه مفتوحاً أثناء التنقل بين تبويبات الحجز وواتساب ويب والبريد.',
+      },
+      {
+        name: 'host_permissions (*://*.sellingplatformconnect.amadeus.com/*, *://*.amadeus.com/*, *://*.sabre.com/*)',
+        purpose:
+          'مطلوبة فقط لاكتشاف حقول الإدخال في شاشات أماديوس وسيبر وإدراج أسماء المسافرين وبيانات APIS (SR DOCS / 3DOCS) وبيانات التواصل (SR CTCM / SR CTCE / 3CTCM / 3CTCE) مباشرة في شاشة الحجز. لا تقرأ الإضافة أي بيانات من مواقع أخرى.',
+      },
+    ],
+    nonAffiliationHeading: '03. مزايا الإضافة وإشعار الاستقلالية',
+    nonAffiliationBody: [
+      'تدعم GDS Pro مسح جواز السفر محلياً مع تنبيهات انتهاء الصلاحية وأعمار الرضع، وقوائم العائلات والمجموعات (P1–P9) بتنسيق البالغ (ADT) والطفل (CHD) والرضيع (INF)، وأكثر من 110 شركة طيران، وتوليد بطاقات خط سير PNG بألوان فاتح وداكن وأخضر عبر 5 لغات (العربية والإنجليزية والأردو والمالايالامية والبنغالية).',
+      'إفصاح أداة مستقلة: إضافة GDS Pro هي أداة إنتاجية مستقلة متوافقة مع محطات أماديوس وسيبر عبر الويب وليست تابعة أو معتمدة من قبل Amadeus IT Group أو Sabre Corporation.',
+    ],
     sections: [
       {
         id: 'overview',
-        title: '02. نظرة عامة على منصة FlyO2.com',
+        title: '04. نظرة عامة على منصة FlyO2.com',
         body: [
-          'تقدم Flyo2.com حلول تقنية السفر وتطوير مواقع الحجز الإلكترونية (OTA) واستشارات عقود GDS التجارية وأتمتة مسار العمل والتأهيل لنظام IATA EasyPay. بالإضافة إلى المعالجة المحلية الكاملة في إضافة GDS Pro، توضح هذه السياسة كيفية تعاملنا مع طلبات الاستشارة المقدمة عبر flyo2.com.',
+          'تقدم Flyo2.com حلول تقنية السفر وتطوير مواقع الحجز الإلكترونية (OTA) والتسويق الرقمي وأتمتة مسار العمل والتأهيل لنظام IATA EasyPay. بالإضافة إلى المعالجة المحلية الكاملة في إضافة GDS Pro، توضح هذه السياسة كيفية تعاملنا مع طلبات الاستشارة المقدمة عبر flyo2.com.',
           'نحن لا نبيع أو نؤجر أو نتاجر بمعلوماتك الشخصية مع أي معلنين أو وسطاء بيانات.',
         ],
       },
       {
         id: 'information-collected',
-        title: '03. البيانات التي نجمعها عبر FlyO2.com',
+        title: '05. البيانات التي نجمعها عبر FlyO2.com',
         body: [
           'البيانات التي تقدمها مباشرة: عند إرسال طلب استشارة أو حجز مكالمة، نجمع اسمك الكامل واسم الوكالة أو الشركة وبريد العمل ورقم الهاتف ونوع الحل المطلوب وأي تفاصيل مشروع تشاركها معنا.',
           'البيانات التقنية وسجلات الخادم: قد تسجل خوادم الاستضافة القياسية نوع المتصفح والجهاز والصفحة المُحيلة وعنوان IP وتوقيت الطلب لأغراض الأمان والموثوقية فقط.',
@@ -161,16 +258,16 @@ const privacyCopy = {
       },
       {
         id: 'how-we-use',
-        title: '04. كيفية استخدام البيانات',
+        title: '06. كيفية استخدام البيانات',
         body: [
           'الرد على طلبات الاستشارة وإعداد العروض الفنية والتجارية المناسبة لوكالة السفر الخاصة بك.',
-          'تنسيق دراسات التكامل مع أنظمة GDS وتجهيز مواقع OTA وإجراءات التقديم على IATA EasyPay.',
+          'تنسيق دراسات التكامل مع أنظمة GDS وتجهيز مواقع OTA وحملات التسويق وإجراءات التقديم على IATA EasyPay.',
           'الحفاظ على أمان الموقع ومنع إساءة الاستخدام والالتزام بالمتطلبات النظامية والقانونية.',
         ],
       },
       {
         id: 'third-party-services',
-        title: '05. مزودو الخدمة والروابط الخارجية',
+        title: '07. مزودو الخدمة والروابط الخارجية',
         body: [
           'قد نعتمد على مزودي استضافة سحابية موثوقين لتشغيل الموقع بأمان ووفق ضوابط سرية صارمة.',
           'يتم أي ربط فعلي مع الشبكات الخارجية مثل أماديوس وسيبر وترافلبورت أو IATA EasyPay بموجب اتفاقيات وكالة مستقلة ومصرح بها من شركتك.',
@@ -179,7 +276,7 @@ const privacyCopy = {
       },
       {
         id: 'storage-security',
-        title: '06. حفظ البيانات والأمان',
+        title: '08. حفظ البيانات والأمان',
         body: [
           'نطبق ضوابط إدارية وتقنية وتشفير نقل (HTTPS) لحماية طلبات الاستشارة من الوصول غير المصرح به أو التعديل أو الإفصاح.',
           'تُحفظ استفسارات الاستشارة فقط للمدة اللازمة للرد على طلبك أو استيفاء المتطلبات التعاقدية والقانونية.',
@@ -187,28 +284,28 @@ const privacyCopy = {
       },
       {
         id: 'your-rights',
-        title: '07. حقوق الخصوصية الخاصة بك',
+        title: '09. حقوق الخصوصية الخاصة بك',
         body: [
           'وفقاً للأنظمة المعمول بها—بما في ذلك نظام حماية البيانات الشخصية في المملكة العربية السعودية (PDPL)—يحق لك طلب الوصول إلى بياناتك المقدمة لنا أو تصحيحها أو حذفها.',
-          'لممارسة هذه الحقوق أو طلب حذف طلب استشارة، راسلنا على support@flyo2.com مع ذكر الرقم المرجعي للطلب (مثل FLY-XXXXX) إن توفر.',
+          'لممارسة هذه الحقوق أو طلب حذف طلب استشارة، راسلنا على Support@flyO2.com مع ذكر الرقم المرجعي للطلب (مثل FLY-XXXXX) إن توفر.',
         ],
       },
       {
         id: 'cookies',
-        title: '08. ملفات الارتباط وتخزين المتصفح',
+        title: '10. ملفات الارتباط وتخزين المتصفح',
         body: [
           'يقتصر استخدام ملفات المتصفح على الحد الأدنى الضروري لتشغيل الوظائف الأساسية للموقع دون أي أدوات تتبع إعلانية.',
         ],
       },
       {
         id: 'changes',
-        title: '09. تحديثات السياسة',
+        title: '11. تحديثات السياسة',
         body: [
           'قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر لتعكس التطورات في إضافة GDS Pro أو خدمات Flyo2.com أو المتطلبات النظامية، مع تحديث تاريخ آخر مراجعة في أعلى الصفحة.',
         ],
       },
     ],
-    contactTitle: '10. تواصل معنا',
+    contactTitle: '12. تواصل معنا',
     contactBody:
       'لأي أسئلة حول خصوصية إضافة GDS Pro أو منصة FlyO2.com، أو لطلب الوصول إلى بيانات استشارتك أو حذفها، يرجى التواصل معنا:',
     submitFormLabel: 'تعبئة نموذج الاستشارة',
@@ -237,7 +334,6 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
   }
 
   const basePath = isAr ? '/ar' : ''
-  const homeHashBase = isAr ? '/ar' : '/'
 
   return (
     <div
@@ -260,7 +356,7 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
         onSwitchLocale={handleSwitchLocale}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-14 lg:py-20">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:py-20">
         <Link
           href={basePath || '/'}
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-sky-300"
@@ -269,17 +365,28 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
           <span>{copy.backToHome}</span>
         </Link>
 
-        <div className="mt-8 border-b border-white/[0.08] pb-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-400 rtl:normal-case rtl:tracking-normal">
-            {copy.eyebrow}
-          </p>
-          <h1 className="mt-4 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+        <div className="mt-6 border-b border-white/[0.08] pb-8 sm:mt-8 sm:pb-10">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-sky-400">
+            <Image
+              src="/assets/chrome-logo.png"
+              alt="Google Chrome logo"
+              width={16}
+              height={16}
+              referrerPolicy="no-referrer"
+              className="shrink-0"
+            />
+            <span>{copy.chromeBadge}</span>
+          </div>
+          <p className="mt-2.5 text-xs font-medium text-slate-400">{copy.eyebrow}</p>
+          <h1 className="mt-3 text-balance text-[1.85rem] font-bold leading-tight tracking-tight text-white sm:mt-4 sm:text-4xl lg:text-5xl">
             {copy.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">{copy.lead}</p>
+          <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
+            {copy.lead}
+          </p>
         </div>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
+        <div className="mt-10 grid gap-10 sm:mt-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
           <aside className="hidden lg:block">
             <nav aria-label="Privacy policy sections" className="sticky top-24 space-y-2.5 text-sm">
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 rtl:normal-case rtl:tracking-normal">
@@ -290,6 +397,18 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
                 className="block font-medium text-sky-300 transition-colors hover:text-sky-200"
               >
                 {copy.gdsProToc}
+              </a>
+              <a
+                href="#permissions"
+                className="block text-slate-400 transition-colors hover:text-sky-300"
+              >
+                {copy.permissionsToc}
+              </a>
+              <a
+                href="#non-affiliation"
+                className="block text-slate-400 transition-colors hover:text-sky-300"
+              >
+                {copy.nonAffiliationToc}
               </a>
               {copy.sections.map((section) => (
                 <a
@@ -312,12 +431,15 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
           <div className="max-w-3xl divide-y divide-white/[0.08]">
             {/* 01. Dedicated GDS Pro (FlyO2.com) Local Processing Policy */}
             <section id="gds-pro" className="scroll-mt-24 pb-10">
-              <h2 className="text-xl font-semibold tracking-tight text-white">
-                {copy.gdsProHeading}
-              </h2>
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="size-5 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+                <h2 className="text-xl font-semibold tracking-tight text-white">
+                  {copy.gdsProHeading}
+                </h2>
+              </div>
               <p className="mt-2 text-xs font-medium text-slate-400">{copy.gdsProUpdated}</p>
 
-              <div className="mt-5 rounded-xl border border-white/[0.09] bg-[#0A0E14] p-6 sm:p-8">
+              <div className="mt-5 rounded-xl border border-white/[0.09] bg-[#0A0E14] p-5 sm:p-8">
                 <p className="text-sm font-medium leading-relaxed text-white sm:text-[15px]">
                   {copy.gdsProPurpose}
                 </p>
@@ -340,12 +462,50 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
                   {copy.gdsProQuestionPrefix}{' '}
                   <a
                     dir="ltr"
-                    href="mailto:support@flyo2.com"
+                    href="mailto:Support@flyO2.com"
                     className="inline-block font-semibold text-sky-400 hover:underline hover:underline-offset-4"
                   >
-                    support@flyo2.com
+                    Support@flyO2.com
                   </a>
                 </p>
+              </div>
+            </section>
+
+            {/* 02. Chrome Extension Permissions & Host Access Disclosures */}
+            <section id="permissions" className="scroll-mt-24 py-8">
+              <h2 className="text-xl font-semibold tracking-tight text-white">
+                {copy.permissionsHeading}
+              </h2>
+              <p className="mt-3.5 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                {copy.permissionsIntro}
+              </p>
+
+              <dl className="mt-5 divide-y divide-white/[0.08] rounded-xl border border-white/[0.09] bg-[#0A0E14] px-5 py-2 sm:px-6">
+                {copy.permissionsList.map((perm) => (
+                  <div key={perm.name} className="py-4">
+                    <dt
+                      dir="ltr"
+                      className="break-all font-mono text-xs font-semibold text-[#38BDF8] sm:text-[13px]"
+                    >
+                      {perm.name}
+                    </dt>
+                    <dd className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                      {perm.purpose}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            {/* 03. Features & Independent Non-Affiliation Notice */}
+            <section id="non-affiliation" className="scroll-mt-24 py-8">
+              <h2 className="text-xl font-semibold tracking-tight text-white">
+                {copy.nonAffiliationHeading}
+              </h2>
+              <div className="mt-3.5 space-y-3.5 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                {copy.nonAffiliationBody.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             </section>
 
@@ -371,14 +531,26 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-6">
                 <a
-                  href="mailto:support@flyo2.com"
+                  href="mailto:Support@flyO2.com"
                   className="inline-flex items-center gap-2.5 text-sm font-medium text-white transition-colors hover:text-sky-300"
                 >
                   <Mail className="size-4 text-sky-400" aria-hidden="true" />
                   <span dir="ltr" className="font-semibold">
-                    support@flyo2.com
+                    Support@flyO2.com
                   </span>
                 </a>
+                <Link
+                  href={isAr ? '/ar/terms' : '/terms'}
+                  className="text-sm font-semibold text-sky-400 hover:underline hover:underline-offset-4"
+                >
+                  {isAr ? 'الشروط والأحكام' : 'Terms & Conditions'}
+                </Link>
+                <Link
+                  href={isAr ? '/ar/dpt' : '/dpt'}
+                  className="text-sm font-semibold text-sky-400 hover:underline hover:underline-offset-4"
+                >
+                  {isAr ? 'شروط معالجة البيانات (DPT)' : 'Data Processing Terms'}
+                </Link>
                 <Link
                   href={`${basePath}/get-started`}
                   className="text-sm font-semibold text-sky-400 hover:underline hover:underline-offset-4"

@@ -473,7 +473,7 @@ const enContent: Flyo2ContentBundle = {
     receiptThanks: (name, company, solutionLabel) =>
       `Thank you, ${name}. Your inquiry for ${company} regarding ${solutionLabel} has been logged.`,
     receiptRefPrefix: 'Reference:',
-    receiptEmailCta: 'Email support@flyo2.com',
+    receiptEmailCta: 'Email Support@flyO2.com',
     receiptResetCta: 'Submit another request',
     inquiryPrefix: 'Inquiry',
     layerPrefix: 'Architecture inquiry',
@@ -811,7 +811,7 @@ const arContent: Flyo2ContentBundle = {
     receiptThanks: (name, company, solutionLabel) =>
       `شكراً لك، ${name}. تم تسجيل طلبك الخاص بـ ${company} حول ${solutionLabel}.`,
     receiptRefPrefix: 'الرقم المرجعي:',
-    receiptEmailCta: 'مراسلة support@flyo2.com',
+    receiptEmailCta: 'مراسلة Support@flyO2.com',
     receiptResetCta: 'إرسال طلب آخر',
     inquiryPrefix: 'استفسار',
     layerPrefix: 'استفسار معماري',

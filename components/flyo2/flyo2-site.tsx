@@ -12,6 +12,7 @@ import {
   Target,
 } from 'lucide-react'
 import { type Flyo2Locale } from './flyo2-data'
+import { Flyo2AppPromo } from './flyo2-app-promo'
 import { Flyo2GdsProShowcase } from './flyo2-gds-pro-showcase'
 import { Flyo2Header } from './flyo2-header'
 import { Flyo2OxygenFooter } from './flyo2-oxygen-footer'
@@ -140,23 +141,23 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
 
         <main id="top" className="flex-1">
           {/* 2. Hero Section: Balanced Split Hero + Full-Width 4-Pillar Row */}
-          <section className="mx-auto max-w-7xl px-6 pb-16 pt-12 lg:pb-20 lg:pt-16">
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-              {/* Left Column: Eyebrow, Headline, Subheadline & Primary CTAs */}
-              <div className="space-y-8 lg:col-span-7">
+          <section className="mx-auto max-w-7xl px-4 pb-8 pt-5 sm:px-6 lg:pb-10 lg:pt-8">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+              {/* Left Column: Eyebrow, Headline & Primary CTAs */}
+              <div className="space-y-5 lg:col-span-7 lg:space-y-6">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  className="space-y-5"
+                  className="space-y-3 sm:space-y-4"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#38BDF8] rtl:normal-case rtl:tracking-normal">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#38BDF8] sm:text-xs rtl:normal-case rtl:tracking-normal">
                     {isAr
                       ? 'FlyO2.com - تمكين علامتك التجارية في قطاع السفر'
                       : 'FlyO2.com - Empowering Your Travel Brand'}
                   </p>
 
-                  <h1 className="text-balance text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+                  <h1 className="text-balance text-[1.85rem] font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[2.95rem] lg:leading-[1.1]">
                     {isAr ? (
                       <>
                         بنية أتمتة ذكية مصممة{' '}
@@ -180,11 +181,11 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex flex-wrap items-center gap-4"
+                  className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
                 >
                   <a
                     href="#solutions"
-                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-7 text-sm font-bold text-[#05070A] shadow-xl shadow-sky-500/20 transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] sm:text-base"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-6 text-sm font-bold text-[#05070A] shadow-xl shadow-sky-500/20 transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] sm:w-auto sm:text-base"
                   >
                     <span>{isAr ? 'استكشف الحلول' : 'Explore Solutions'}</span>
                     <ArrowRight
@@ -195,11 +196,11 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
 
                   <a
                     dir="ltr"
-                    href="mailto:support@flyo2.com"
-                    className="inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-slate-900/70 px-6 text-sm font-medium text-slate-200 backdrop-blur-md transition-colors hover:border-[#38BDF8]/40 hover:text-white sm:text-base"
+                    href="mailto:Support@flyO2.com"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-slate-900/70 px-5 text-sm font-medium text-slate-200 backdrop-blur-md transition-colors hover:border-[#38BDF8]/40 hover:text-white sm:w-auto sm:text-base"
                   >
                     <Mail className="size-4 text-[#38BDF8]" aria-hidden="true" />
-                    <span>support@flyo2.com</span>
+                    <span>Support@flyO2.com</span>
                   </a>
                 </motion.div>
               </div>
@@ -210,10 +211,10 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
               </div>
             </div>
 
-            {/* Full-Width 4-Pillar Infrastructure Row Below the Hero Fold */}
+            {/* Full-Width 4-Pillar Infrastructure Row Visible Above the Fold */}
             <div
               id="solutions"
-              className="mt-12 grid scroll-mt-24 grid-cols-1 gap-3.5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4"
+              className="mt-6 grid scroll-mt-20 grid-cols-1 gap-3 sm:mt-7 sm:grid-cols-2 sm:gap-3.5 lg:mt-8 lg:grid-cols-4"
             >
               {pillars.map((pillar, idx) => {
                 const Icon = pillar.icon
@@ -234,21 +235,23 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
                   >
                     <Link
                       href={`${basePath}${pillar.href}`}
-                      className="group flex h-full flex-col items-center justify-start rounded-xl border border-white/[0.09] bg-[#090E17]/90 px-5 py-6 text-center transition-all duration-300 hover:border-[#38BDF8]/40 hover:bg-[#0C121E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
+                      className="group flex h-full flex-row items-center justify-start gap-3.5 rounded-xl border border-white/[0.09] bg-[#090E17]/90 px-4 py-3.5 text-start transition-all duration-300 hover:border-[#38BDF8]/40 hover:bg-[#0C121E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] sm:flex-col sm:items-center sm:justify-start sm:gap-0 sm:py-4 sm:text-center"
                     >
-                      <div className="mb-3.5 flex size-11 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-gradient-to-b from-white/[0.07] to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200 group-hover:border-[#38BDF8]/40 group-hover:bg-[#38BDF8]/10">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-gradient-to-b from-white/[0.07] to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200 group-hover:border-[#38BDF8]/40 group-hover:bg-[#38BDF8]/10 sm:mb-2.5">
                         <Icon
-                          className="size-5 text-[#38BDF8] fill-[#38BDF8]/15 transition-transform duration-200 group-hover:scale-105"
+                          className="size-4.5 text-[#38BDF8] fill-[#38BDF8]/15 transition-transform duration-200 group-hover:scale-105"
                           strokeWidth={1.8}
                           aria-hidden="true"
                         />
                       </div>
-                      <h3 className="font-display text-sm font-semibold leading-snug text-white">
-                        {titleText}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                        {descText}
-                      </p>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-sm font-semibold leading-snug text-white">
+                          {titleText}
+                        </h3>
+                        <p className="mt-1 text-xs leading-snug text-slate-400">
+                          {descText}
+                        </p>
+                      </div>
                     </Link>
                   </motion.div>
                 )
@@ -256,25 +259,25 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
             </div>
           </section>
 
-          {/* 3A. Lower Stats Deck (Aligned 1:1 with the 4-Column Cards Above) */}
-          <section aria-label="Platform metrics" className="mx-auto max-w-7xl px-6 pb-4">
-            <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-b from-[#0C121E]/90 to-[#070A11]/95 shadow-[0_16px_44px_rgba(0,0,0,0.4)] backdrop-blur-md sm:grid-cols-2 lg:grid-cols-4">
+          {/* 3A. Lower Stats Deck (2x2 on mobile/tablet, 4-column deck on desktop) */}
+          <section aria-label="Platform metrics" className="mx-auto max-w-7xl px-4 pb-2 sm:px-6 sm:pb-4">
+            <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-b from-[#0C121E]/90 to-[#070A11]/95 shadow-[0_16px_44px_rgba(0,0,0,0.4)] backdrop-blur-md lg:grid-cols-4">
               {statsStrip.map((stat, idx) => (
                 <div
                   key={stat.label}
-                  className={`flex flex-col items-center justify-center px-5 py-6 text-center transition-colors hover:bg-white/[0.02] ${
-                    idx > 0 ? 'border-t border-white/[0.07]' : ''
-                  } ${idx === 1 || idx === 3 ? 'sm:border-s sm:border-white/[0.07]' : ''} ${
-                    idx < 2 ? 'sm:border-t-0' : 'lg:border-t-0'
-                  } ${idx > 0 ? 'lg:border-s lg:border-white/[0.07]' : ''}`}
+                  className={`flex flex-col items-center justify-center px-3 py-4 text-center transition-colors hover:bg-white/[0.02] sm:px-5 sm:py-6 ${
+                    idx === 1 || idx === 3 ? 'border-s border-white/[0.07]' : ''
+                  } ${idx >= 2 ? 'border-t border-white/[0.07] lg:border-t-0' : ''} ${
+                    idx === 2 ? 'lg:border-s lg:border-white/[0.07]' : ''
+                  }`}
                 >
                   <p
                     dir="ltr"
-                    className="font-display bg-gradient-to-b from-white via-white to-sky-200/80 bg-clip-text text-2xl font-semibold tracking-tight text-transparent tabular-nums sm:text-[1.85rem]"
+                    className="font-display bg-gradient-to-b from-white via-white to-sky-200/80 bg-clip-text text-xl font-semibold tracking-tight text-transparent tabular-nums sm:text-[1.85rem]"
                   >
                     {stat.value}
                   </p>
-                  <p className="mt-1.5 text-xs font-medium tracking-wide text-slate-400 sm:text-[13px]">
+                  <p className="mt-1 text-[11px] font-medium leading-tight tracking-wide text-slate-400 sm:mt-1.5 sm:text-[13px]">
                     {isAr ? stat.labelAr : stat.label}
                   </p>
                 </div>
@@ -283,30 +286,30 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
           </section>
 
           {/* 3B. Bottom Conversion CTA */}
-          <section id="contact" className="relative overflow-hidden py-16 lg:py-20">
-            <div className="mx-auto max-w-4xl px-6 text-center">
+          <section id="contact" className="relative overflow-hidden py-10 sm:py-14 lg:py-16">
+            <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-2xl border border-white/[0.1] bg-gradient-to-br from-[#0F172A]/80 via-[#090D18]/90 to-[#060911]/95 px-6 py-10 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:px-10 sm:py-12"
+                className="rounded-2xl border border-white/[0.1] bg-gradient-to-br from-[#0F172A]/80 via-[#090D18]/90 to-[#060911]/95 px-5 py-8 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:px-10 sm:py-11"
               >
-                <h2 className="mx-auto max-w-2xl text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <h2 className="mx-auto max-w-2xl text-balance text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
                   {isAr
                     ? 'هل أنت مستعد لتحديث عمليات السفر في وكالتك؟'
                     : 'Ready to modernize your travel operations?'}
                 </h2>
-                <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
                   {isAr
                     ? 'ابدأ تفعيل منصات الحجز، والتسويق الرقمي، وأتمتة GDS Pro، وإعداد IATA EasyPay مع فريقنا.'
                     : 'Launch custom OTAs, scale with Digital Marketing, deploy GDS Pro, or onboard IATA EasyPay.'}
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4">
                   <Link
                     href={getStartedHref}
-                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-7 text-sm font-bold text-[#05070A] shadow-xl shadow-sky-500/20 transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-6 text-sm font-bold text-[#05070A] shadow-xl shadow-sky-500/20 transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] sm:h-12 sm:w-auto sm:px-7"
                   >
                     <span>{isAr ? 'ابدأ الآن' : 'Get Started Now'}</span>
                     <ArrowRight
@@ -316,14 +319,14 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
                   </Link>
 
                   <a
-                    href="mailto:support@flyo2.com"
-                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.04] px-6 text-sm font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white"
+                    href="mailto:Support@flyO2.com"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.04] px-5 py-2.5 text-center text-xs font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white sm:h-12 sm:w-auto sm:px-6 sm:text-sm"
                   >
-                    <Mail className="size-4 text-[#38BDF8]" aria-hidden="true" />
+                    <Mail className="size-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
                     <span>
                       {isAr
-                        ? 'تواصل مع دعم المؤسسات (support@flyo2.com)'
-                        : 'Contact Enterprise Support (support@flyo2.com)'}
+                        ? 'تواصل مع دعم المؤسسات (Support@flyO2.com)'
+                        : 'Contact Enterprise Support (Support@flyO2.com)'}
                     </span>
                   </a>
                 </div>
@@ -332,7 +335,10 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
           </section>
         </main>
 
-        {/* 3C. Ascending Oxygen Bubbles Footer */}
+        {/* 3C. Mobile App Coming Soon Section */}
+        <Flyo2AppPromo isAr={isAr} />
+
+        {/* 3D. Support Bar & Multi-Column Ascending Oxygen Bubbles Footer */}
         <Flyo2OxygenFooter isAr={isAr} isHome />
       </div>
     </MotionConfig>

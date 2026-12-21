@@ -49,7 +49,7 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
       initial={{ opacity: 0, x: 24 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      className="relative overflow-hidden rounded-3xl border border-slate-400/20 bg-gradient-to-br from-[#0F172A]/85 via-[#090E1C]/90 to-[#060912]/95 p-6 shadow-[0_24px_64px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-7"
+      className="relative overflow-hidden rounded-3xl border border-slate-400/20 bg-gradient-to-br from-[#0F172A]/85 via-[#090E1C]/90 to-[#060912]/95 p-4 shadow-[0_24px_64px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:p-5"
     >
       {/* Subtle Ambient Corner Glows */}
       <div
@@ -62,16 +62,16 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
       />
 
       {/* Header: 3D Geometric Sky Blue + Amadeus Blue + Sabre Red + Violet Paper Airplane */}
-      <div className="relative z-10 mb-6 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
+      <div className="relative z-10 mb-4 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
           <motion.div
             animate={{ y: [0, -3, 0] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-sky-500/15 via-blue-600/10 to-violet-600/20 shadow-lg shadow-sky-500/10"
+            className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-sky-500/15 via-blue-600/10 to-violet-600/20 shadow-lg shadow-sky-500/10"
           >
             <svg
               aria-hidden="true"
-              className="size-11 drop-shadow-[0_4px_12px_rgba(56,189,248,0.35)]"
+              className="size-9 drop-shadow-[0_4px_12px_rgba(56,189,248,0.35)]"
               viewBox="0 0 64 64"
               fill="none"
             >
@@ -134,10 +134,10 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
       {/* Interactive Terminal + Passport Scanner Window */}
       <div
         dir="ltr"
-        className="relative z-10 space-y-4 rounded-2xl border border-white/[0.08] bg-[#090D16] p-4 text-left"
+        className="relative z-10 space-y-3 rounded-2xl border border-white/[0.08] bg-[#090D16] p-3.5 text-left"
       >
         {/* Terminal Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
+        <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
           <div className="flex items-center gap-2 font-mono text-[11px] text-slate-400">
             <Terminal className="size-3.5 text-[#38BDF8]" aria-hidden="true" />
             <span>amadeus-sabre-terminal — live</span>
@@ -154,7 +154,7 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
         {/* Saudi e-Passport Cover + Optical Scanner + GDS Terminal Split */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-stretch">
           {/* Optical Scanner Bed & Authentic Green Passport Cover */}
-          <div className="relative flex min-h-[192px] flex-col justify-between overflow-hidden rounded-l-[5px] rounded-r-2xl border border-emerald-500/35 bg-[#04281A] p-3.5 pl-4.5 sm:col-span-5">
+          <div className="relative flex min-h-[144px] flex-col justify-between overflow-hidden rounded-l-[5px] rounded-r-2xl border border-emerald-500/35 bg-[#04281A] p-3 pl-4.5 sm:col-span-5 sm:min-h-[164px]">
             {/* Left Passport Booklet Binding Spine */}
             <div
               aria-hidden="true"
@@ -231,7 +231,7 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
           </div>
 
           {/* Cryptic GDS Terminal Output */}
-          <div className="flex min-h-[192px] flex-col justify-between gap-3 rounded-xl border border-slate-800 bg-black/75 p-3.5 font-mono text-[10.5px] leading-relaxed sm:col-span-6">
+          <div className="flex min-h-[136px] flex-col justify-between gap-2.5 rounded-xl border border-slate-800 bg-black/75 p-3 font-mono text-[10.5px] leading-relaxed sm:col-span-6 sm:min-h-[164px]">
             <div className="space-y-1 overflow-hidden">
               <div className="truncate text-slate-400">{commandLine}</div>
               <motion.div
@@ -279,7 +279,7 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
       </div>
 
       {/* Dual GDS Integration Footer Badges */}
-      <div className="relative z-10 mt-5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+      <div className="relative z-10 mt-3.5 flex flex-wrap items-center justify-between gap-2.5 border-t border-white/[0.08] pt-3">
         <span className="text-[11px] font-medium text-slate-400">
           {isAr ? 'مزامنة مباشرة مع:' : 'Direct GDS Sync:'}
         </span>

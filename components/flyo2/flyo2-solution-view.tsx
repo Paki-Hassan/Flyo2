@@ -31,11 +31,17 @@ interface SolutionVisual {
   caption: string
 }
 
+interface SolutionBullet {
+  label?: string
+  text: string
+}
+
 interface SolutionSection {
   id: string
   title: string
   body: string[]
-  bullets?: string[]
+  bullets?: Array<string | SolutionBullet>
+  note?: { label: string; text: string }
   visual?: SolutionVisual
 }
 
@@ -44,9 +50,11 @@ interface SolutionLocaleContent {
   eyebrow: string
   title: string
   lead: string
+  heroPrimaryCta?: { label: string; href: string; hasChromeLogo?: boolean }
+  heroSecondaryCta?: { label: string; href: string }
   heroVisual: SolutionVisual
   tocLabel: string
-  specs: Array<{ label: string; value: string; hasChromeLogo?: boolean }>
+  specs: Array<{ label: string; value: string; detail?: string; hasChromeLogo?: boolean }>
   sections: SolutionSection[]
   ctaHeading: string
   ctaLead: string
@@ -61,9 +69,9 @@ const solutionPageCopy: Record<
   'ota-solutions': {
     en: {
       backToHome: 'Back to Flyo2.com',
-      eyebrow: 'FlyO2.com - Custom OTA Platforms',
+      eyebrow: 'FlyO2.com — Custom OTA Platforms',
       title: 'Custom OTA Websites & Booking Engines',
-      lead: 'Launch a high-speed online travel portal natively on your agency domain—unifying live GDS, NDC, hotel, and transfer inventory with multi-currency checkout and automated ticketing.',
+      lead: 'Take your travel agency from walk-in counter operations to a 24/7 global online portal—unifying live flights, hotels, rides, and activities natively on your domain with multi-currency checkout and automated ticketing.',
       heroVisual: {
         image: otaHeroImg,
         alt: 'FlyO2 custom OTA travel platform displaying global flight route connectivity',
@@ -72,8 +80,8 @@ const solutionPageCopy: Record<
       tocLabel: 'On this page',
       specs: [
         { label: 'Launch', value: '3–5 Weeks' },
-        { label: 'Inventory', value: 'GDS & NDC' },
-        { label: 'Currencies', value: 'SAR / USD / AED' },
+        { label: 'Inventory', value: 'Flights, Stays, Rides & Activities' },
+        { label: 'Currencies', value: 'SAR / USD / AED / EUR' },
         { label: 'Languages', value: 'EN & AR (RTL)' },
       ],
       sections: [
@@ -81,21 +89,21 @@ const solutionPageCopy: Record<
           id: 'storefront',
           title: '01. Branded Storefront Architecture',
           body: [
-            'Your travel portal runs 100% under your own domain and visual identity rather than redirecting travelers to generic third-party templates.',
+            'Expand your reach beyond walk-in clients with a high-speed travel portal that runs 100% under your own domain and visual identity—never redirecting travelers to generic third-party templates.',
             'Every search, fare-rule view, traveler form, and checkout screen supports full bilingual English (LTR) and Arabic (RTL) experiences out of the box.',
           ],
           bullets: [
             'Hosted natively on your agency domain with TLS 1.3 security',
-            'Responsive mobile-first flight, hotel, and ground booking flows',
+            'Mobile-first booking flows for flights, stays, transfers, and experiences',
             'Real-time currency switching across SAR, USD, AED, and EUR',
           ],
         },
         {
           id: 'inventory',
-          title: '02. Live GDS, NDC & Supplier Aggregation',
+          title: '02. Unified Flight, Stay, Ride & Activity Inventory',
           body: [
-            'Connect directly to Amadeus, Sabre, and Travelport alongside modern airline NDC feeds, hotel wholesalers, and airport transfer suppliers.',
-            'Unified fare comparison merges published, private, and negotiated agency fares into a single fast results page with configurable markup rules.',
+            'Connect directly to Amadeus, Sabre, and Travelport alongside modern airline NDC feeds, global hotel inventory, airport transfers, and curated tours—all without managing complex vendor integrations yourself.',
+            'Our unified search engine merges published, private, and negotiated agency fares into a single fast results page with configurable profit margins.',
           ],
           visual: {
             image: otaPlatformImg,
@@ -103,29 +111,34 @@ const solutionPageCopy: Record<
             caption: 'Unified flight, hotel & ground booking workspace ready for your brand',
           },
           bullets: [
-            'Multi-GDS flight search and instant booking creation',
-            'Airline NDC content and ancillary merchandising support',
-            'Integrated hotel & transfer inventory in one unified checkout',
+            'Multi-GDS & NDC flight search with ancillary merchandising support',
+            'Global hotel accommodation with automated room mapping and instant vouchers',
+            'Integrated airport rides, transfers, and local activities in one checkout',
           ],
         },
         {
           id: 'payments-ticketing',
-          title: '03. Regional Payments & Automated Ticketing',
+          title: '03. Regional Payments, Mid-Office & Automated Ticketing',
           body: [
             'Accept Mada, Visa, Mastercard, and Apple Pay with built-in fraud screening and instant payment confirmation.',
-            'Once payment clears, automated ticketing rules issue e-tickets, send branded itinerary receipts, and sync booking records to your mid/back-office desk.',
+            'Once payment clears, automated ticketing rules issue e-tickets, deliver branded itinerary receipts, and sync booking records straight to your counter team’s mid-office dashboard.',
+          ],
+          bullets: [
+            'Dynamic markup and commission rules by route, cabin, or customer segment',
+            'Optional B2B sub-agent & corporate portals with wallet and credit controls',
+            'Automated e-ticketing, voucher delivery, and accounting export reports',
           ],
         },
         {
           id: 'rollout',
           title: '04. Deployment Roadmap & Deliverables',
           body: [
-            'Most agency OTA storefronts launch in 3 to 5 weeks from credential readiness through certification, UAT testing, and live production cutover.',
+            'Most traditional agencies go live in 3 to 5 weeks—moving smoothly from credential setup through certification, end-to-end testing, and production launch.',
           ],
           bullets: [
-            'Domain branding, UI configuration, and bilingual copy setup',
-            'GDS/supplier sandbox certification and production go-live',
-            'Markup, commission, and sub-agent control dashboard',
+            'Custom domain branding, UI configuration, and bilingual EN/AR setup',
+            'Full API sandbox certification and live production cutover',
+            'Admin markup controls, B2B agent tools, and counter-staff training',
           ],
         },
       ],
@@ -133,13 +146,13 @@ const solutionPageCopy: Record<
       ctaLead:
         'Share your target domain, preferred GDS credentials, and launch timeline to start your OTA deployment.',
       ctaButton: 'Request OTA Consultation',
-      supportButton: 'Email support@flyo2.com',
+      supportButton: 'Email Support@flyO2.com',
     },
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
-      eyebrow: 'FlyO2.com - منصات الحجز الإلكترونية',
+      eyebrow: 'FlyO2.com — منصات الحجز الإلكترونية',
       title: 'تطوير مواقع الحجز الإلكترونية (OTA) ومحركات الطيران',
-      lead: 'أطلق بوابة سفر متكاملة على نطاق وكالتك الرسمي—تجمع مخزون أنظمة GDS و NDC والفنادق والنقل مع دفع متعدد العملات وإصدار تذاكر آلي.',
+      lead: 'انقل وكالة سفرك من عمليات المكتب التقليدية إلى بوابة حجز عالمية تعمل على مدار الساعة—تجمع الطيران والفنادق والمواصلات والأنشطة مباشرة على نطاقك مع دفع متعدد العملات وإصدار تذاكر آلي.',
       heroVisual: {
         image: otaHeroImg,
         alt: 'منصة OTA المخصصة من FlyO2 تعرض شبكة ربط الرحلات العالمية',
@@ -148,30 +161,30 @@ const solutionPageCopy: Record<
       tocLabel: 'محتويات الصفحة',
       specs: [
         { label: 'الإطلاق', value: '3–5 أسابيع' },
-        { label: 'المخزون', value: 'GDS و NDC' },
-        { label: 'العملات', value: 'SAR / USD / AED' },
-        { label: 'اللغات', value: 'عربي و EN' },
+        { label: 'المخزون', value: 'طيران وفنادق ومواصلات وأنشطة' },
+        { label: 'العملات', value: 'SAR / USD / AED / EUR' },
+        { label: 'اللغات', value: 'عربي و EN (RTL)' },
       ],
       sections: [
         {
           id: 'storefront',
           title: '01. واجهة حجز بهوية وكالتك الكاملة',
           body: [
-            'يعمل موقع الحجز بالكامل على نطاقك الخاص وهويتك البصرية دون تحويل المسافرين إلى قوالب خارجية تقليدية.',
+            'وسّع نطاق وصولك خارج عملاء الفرع عبر بوابة سفر فائقة السرعة تعمل بالكامل على نطاقك وهويتك البصرية دون تحويل المسافرين إلى قوالب خارجية تقليدية.',
             'تدعم جميع شاشات البحث وتفاصيل الأسعار وبيانات المسافرين والدفع اللغتين العربية (RTL) والإنجليزية بشكل أصيل.',
           ],
           bullets: [
             'استضافة كاملة على نطاق وكالتك مع تشفير TLS 1.3',
-            'تصميم متجاوب لحجوزات الطيران والفنادق والنقل البري',
+            'تجربة حجز متجاوبة للجوال للطيران والإقامة والمواصلات والأنشطة',
             'تحويل فوري بين عملات SAR و USD و AED و EUR',
           ],
         },
         {
           id: 'inventory',
-          title: '02. ربط حي مع GDS و NDC ومزودي السياحة',
+          title: '02. مخزون موحد للطيران والفنادق والمواصلات والأنشطة',
           body: [
-            'ربط مباشر مع أماديوس وسيبر وترافلبورت إلى جانب واجهات NDC للخطوط الجوية ومزودي الفنادق والنقل.',
-            'توحيد الأسعار المنشورة والخاصة في نتائج بحث واحدة سريعة مع قواعد هامش ربح وعمولات مرنة.',
+            'ربط مباشر مع أماديوس وسيبر وترافلبورت إلى جانب واجهات NDC للخطوط الجوية ومزودي الفنادق والنقل من المطار والجولات السياحية دون عناء إدارة التكاملات المعقدة.',
+            'يوحد محرك البحث الأسعار المنشورة والخاصة وأسعار الوكالة المتفاوض عليها في صفحة نتائج واحدة سريعة مع هوامش ربح مرنة.',
           ],
           visual: {
             image: otaPlatformImg,
@@ -179,29 +192,34 @@ const solutionPageCopy: Record<
             caption: 'سلة حجز موحدة للطيران والإقامة والخدمات الأرضية جاهزة لوكالتك',
           },
           bullets: [
-            'بحث فوري للرحلات وإنشاء آلي للحجوزات',
-            'دعم محتوى NDC والخدمات الإضافية لشركات الطيران',
-            'سلة حجز موحدة للطيران والإقامة والنقل',
+            'بحث متعدد عبر GDS و NDC مع دعم الخدمات الإضافية للرحلات',
+            'مخزون فنادق عالمي مع مطابقة آلية للغرف وقسائم تأكيد فورية',
+            'حجز المواصلات من المطار والنقل والأنشطة المحلية في سلة دفع واحدة',
           ],
         },
         {
           id: 'payments-ticketing',
-          title: '03. المدفوعات الإقليمية وإصدار التذاكر الآلي',
+          title: '03. المدفوعات الإقليمية والمكتب الأوسط وإصدار التذاكر الآلي',
           body: [
-            'قبول المدفوعات عبر مدى وفيزا وماستركارد و Apple Pay مع تحقق فوري ومستويات أمان عالية.',
-            'بمجرد تأكيد الدفع، تُصدر التذاكر آلياً وتُرسل تذاكر السفر بهوية وكالتك مع مزامنة سجلات المحاسبة.',
+            'قبول المدفوعات عبر مدى وفيزا وماستركارد و Apple Pay مع فحص احتيال مدمج وتأكيد فوري للدفع.',
+            'بمجرد تأكيد الدفع، تُصدر التذاكر الإلكترونية آلياً وتُرسل إيصالات خط السير بهوية وكالتك وتُزامن الحجوزات مباشرة مع لوحة المكتب الأوسط لفريقك.',
+          ],
+          bullets: [
+            'قواعد ديناميكية لهوامش الربح والعمولات حسب المسار أو الدرجة أو شريحة العميل',
+            'بوابات B2B اختيارية للوكلاء الفرعيين والشركات مع إدارة المحفظة والائتمان',
+            'إصدار آلي للتذاكر والقسائم وتقارير محاسبية جاهزة للتصدير',
           ],
         },
         {
           id: 'rollout',
           title: '04. خارطة الإطلاق ومخرجات المشروع',
           body: [
-            'يتم إطلاق معظم منصات OTA خلال 3 إلى 5 أسابيع من جاهزية بيانات الربط حتى التشغيل المباشر.',
+            'تنطلق معظم الوكالات التقليدية إلى التشغيل المباشر خلال 3 إلى 5 أسابيع—بانتقال سلس من إعداد بيانات الربط إلى الاعتماد والاختبار الشامل والإطلاق الفعلي.',
           ],
           bullets: [
-            'تخصيص الهوية والواجهات العربية والإنجليزية',
-            'اختبارات الاعتماد في بيئة التجربة ثم التشغيل الفعلي',
-            'لوحة تحكم لإدارة الهوامش والعمولات والوكلاء الفرعيين',
+            'تخصيص النطاق والواجهة والإعداد الثنائي باللغتين العربية والإنجليزية',
+            'اختبارات الاعتماد الكاملة في بيئة التجربة ثم التشغيل الحي',
+            'أدوات تحكم بالهوامش والوكلاء الفرعيين وتدريب فريق المبيعات والمكتب',
           ],
         },
       ],
@@ -209,40 +227,91 @@ const solutionPageCopy: Record<
       ctaLead:
         'شاركنا نطاقك المستهدف ومزود GDS الحالي وموعد الإطلاق لبدء تأسيس منصتك.',
       ctaButton: 'طلب استشارة OTA',
-      supportButton: 'مراسلة support@flyo2.com',
+      supportButton: 'مراسلة Support@flyO2.com',
     },
   },
   'gds-pro': {
     en: {
       backToHome: 'Back to Flyo2.com',
-      eyebrow: 'FlyO2.com - Google Chrome Extension & Desk Automation',
-      title: 'GDS Pro — One-Click Passport Automation',
-      lead: 'Eliminate manual passport transcription on agency desks. GDS Pro parses passport images and flight segment text locally inside Chrome into formatted Amadeus and Sabre commands.',
+      eyebrow: 'FlyO2.com — Google Chrome Extension & Desk Automation',
+      title: 'GDS Pro — One-Click Passport Automation & ADM Prevention',
+      lead: 'Eliminate manual typing errors, name-correction fees, and missing SSR contact ADMs. Scan passport MRZs into Amadeus (1A) and Sabre (1S) commands and generate multi-language itinerary cards—100% locally inside Chrome.',
+      heroPrimaryCta: {
+        label: 'Add to Chrome — Free',
+        href: '/get-started?solution=gds-workflow',
+        hasChromeLogo: true,
+      },
+      heroSecondaryCta: {
+        label: 'Explore Features',
+        href: '#live-demo',
+      },
       heroVisual: {
         image: gdsHeroImg,
         alt: 'GDS Pro passport scanner reading a Saudi passport into Amadeus and Sabre terminals',
         caption: 'Instant Saudi & international passport OCR straight into Amadeus & Sabre',
       },
-      tocLabel: 'On this page',
+      tocLabel: 'On This Page',
       specs: [
-        { label: 'GDS', value: 'Amadeus / Sabre' },
-        { label: 'Privacy', value: '100% Local' },
-        { label: 'Commands', value: 'DOCS / Cards' },
-        { label: 'Setup', value: 'Google Chrome Extension', hasChromeLogo: true },
+        { label: 'GDS', value: 'Amadeus (1A) / Sabre (1S)' },
+        { label: 'Compliance', value: 'ADM & APIS Safeguards' },
+        { label: 'Privacy', value: '100% Local (Zero Server)' },
+        {
+          label: 'Queue',
+          value: 'P1–P9 / 5 Languages',
+          detail: 'English, Arabic, Urdu, Malayalam, Bengali',
+        },
       ],
       sections: [
         {
           id: 'live-demo',
-          title: '01. Interactive Scanner & Terminal Workflow',
+          title: '01. Interactive Passport Scanner & Family Queue (P1–P9)',
           body: [
-            'Agents scan or drop a passport image directly into GDS Pro and select their active GDS workspace—eliminating line-by-line keyboard errors.',
+            "Drag, drop, paste (Ctrl+V), or upload passport photos directly inside Chrome's native side panel or floating overlay to extract passenger names, passport numbers, nationality, date of birth, and expiry dates in seconds.",
+            'Manage families and group bookings of up to 9 passengers (P1–P9) in a single session with automatic Adult (ADT), Child (CHD), and Infant (INF) passenger-type formatting.',
+          ],
+          bullets: [
+            {
+              label: 'Instant MRZ Recognition',
+              text: 'Reads the 2-line passport Machine Readable Zone locally with clear field-by-field preview (Surname / Given Name, Passport No, Nationality ISO, DOB, Expiry).',
+            },
+            {
+              label: 'Smart Validation Alerts',
+              text: 'Automatically flags expired passports and checks infant (INF) age thresholds before you issue a ticket.',
+            },
+            {
+              label: 'Flexible Workspace Modes',
+              text: "Keep GDS Pro docked in Chrome's side panel alongside your GDS terminal, WhatsApp Web, and email, or switch to the compact floating overlay.",
+            },
+          ],
+        },
+        {
+          id: 'adm-prevention',
+          title: '02. Reduce Airline ADMs & Name-Correction Penalties',
+          body: [
+            'Manual typing under counter pressure is one of the leading causes of misspelled passenger names, invalid passport numbers, missing CTCM/CTCE contact lines, and infant age mismatches—triggering costly airline Agency Debit Memos (ADMs) and ticket reissue penalties.',
+            'GDS Pro standardizes and validates critical passenger data directly from the passport MRZ before entry into your terminal:',
+          ],
+          bullets: [
+            {
+              label: 'Exact MRZ Name & Document Parsing',
+              text: 'Captures exact ICAO MRZ spelling and document numbers to prevent manual typo ADMs and denied-boarding discrepancies.',
+            },
+            {
+              label: 'IATA Resolution 830d Contact Compliance',
+              text: 'Formats mandatory passenger mobile (CTCM) and email (CTCE) entries—or CTCR refusal entries—helping prevent missing-contact ADMs.',
+            },
+            {
+              label: 'Pre-Insertion Command Preview',
+              text: 'Lets agents visually verify the exact NM1 / SR DOCS / 3DOCS syntax side-by-side with the scanned passport data before clicking insert.',
+            },
           ],
         },
         {
           id: 'gds-commands',
-          title: '02. Amadeus & Sabre Command Formatting',
+          title: '03. Amadeus (1A) & Sabre (1S) Commands & SSR Contacts',
           body: [
-            'Automatically converts passport fields (nationality, document number, date of birth, gender, expiry, and passenger name) into exact GDS syntax ready for immediate insertion.',
+            'Switch seamlessly between Amadeus (1A) and Sabre (1S) syntax with one click—or let GDS Pro auto-detect your active GDS tab—to inject Name, APIS, and Contact entries directly into your booking screen.',
+            'Select from 110+ airlines with visual carrier badges (SV, EK, QR, EY, FZ, TK, LH, BA, SQ, plus YY All Airlines Broadcast) or enter any two-letter IATA code.',
           ],
           visual: {
             image: gdsDeskImg,
@@ -250,37 +319,88 @@ const solutionPageCopy: Record<
             caption: 'Desk-ready passport reader & one-click passenger insertion',
           },
           bullets: [
-            'Amadeus: SR DOCS YY HK1-P-SAU-.../P1 and passenger name entries',
-            'Sabre: 3DOCS/P/SAU/.../SURNAME/NAME-1.1 formatted syntax',
-            'Instant validation to prevent misspelled names or expired document alerts',
+            {
+              label: 'Amadeus (1A) Formatting',
+              text: 'Inserts NM1 passenger names, SR DOCS APIS lines, and SR CTCM / SR CTCE / SR CTCR entries.',
+            },
+            {
+              label: 'Sabre (1S) Formatting',
+              text: 'Inserts passenger name fields, 3DOCS APIS lines, and 3CTCM / 3CTCE / 3CTCR entries.',
+            },
+            {
+              label: 'Smart SSR Email & Agency AP Presets',
+              text: "Automatically strips + and spaces from mobile numbers, converts email symbols (@ to //, _ to .., - to ./), and saves your agency's default AP line locally for one-click insertion.",
+            },
           ],
         },
         {
           id: 'itinerary-cards',
-          title: '03. Shareable Branded Itinerary Cards',
+          title: '04. Visual Multi-Language PNG Itinerary Cards',
           body: [
-            'Turn cryptic GDS flight segments into clean, agency-branded visual itinerary cards complete with your saved logo and AP contact details—ready to share with travelers in seconds.',
+            'Paste raw GDS flight segments to generate crisp, client-ready PNG itinerary cards in Light, Dark, or Green themes across 5 languages—English, Arabic, Urdu, Malayalam, and Bengali.',
+            'Send professional visual itineraries to passengers in seconds without exposing internal cryptic GDS codes.',
+          ],
+          bullets: [
+            {
+              label: 'One-Click WhatsApp & Email Sharing',
+              text: 'Use Copy Image or Download Image to paste crisp PNG cards directly into WhatsApp Web or email.',
+            },
+            {
+              label: 'Customizable Booking Details',
+              text: 'Toggle optional PNR display (Show/Hide PNR), booking status (Confirmed / On Hold), baggage allowance, and total fare.',
+            },
+            {
+              label: 'Custom Agency Branding',
+              text: 'Upload your own agency logo locally so every itinerary card carries your brand identity.',
+            },
           ],
         },
         {
           id: 'local-privacy',
-          title: '04. 100% Local Browser Privacy',
+          title: '05. 100% Local Browser Privacy & Non-Affiliation',
           body: [
-            'All passport images, MRZ fields, and flight segments are processed 100% locally inside your browser. Zero passenger documents are ever uploaded or stored on external servers.',
+            "Built specifically for travel agency data security: all passport images, MRZ fields, and flight segments are processed 100% locally inside your Google Chrome browser using Chrome's side panel and isolated offscreen OCR.",
           ],
+          bullets: [
+            {
+              label: 'Zero External Server Transmission',
+              text: 'No passport photos, MRZ strings, PNRs, or passenger contact details are ever uploaded, transmitted, logged, or stored on external servers.',
+            },
+            {
+              label: 'Local Preferences Only',
+              text: 'Only non-sensitive settings (UI theme, saved default agency AP line, and uploaded company logo) are stored locally via chrome.storage.local.',
+            },
+            {
+              label: 'No Tracking or Ads',
+              text: 'GDS Pro contains zero third-party analytics, advertising SDKs, or tracking scripts.',
+            },
+          ],
+          note: {
+            label: 'Independent Productivity Tool',
+            text: 'GDS Pro is an independent Chrome Extension developed by FlyO2.com for compatibility with Amadeus and Sabre web terminals and is not affiliated with, endorsed by, or sponsored by Amadeus IT Group or Sabre Corporation.',
+          },
         },
       ],
       ctaHeading: 'Deploy GDS Pro across your agency desks',
       ctaLead:
         'Connect with our team for agency-wide GDS Pro licensing, custom mid-office API bridges, or workflow automation.',
       ctaButton: 'Request GDS Pro Access',
-      supportButton: 'Email support@flyo2.com',
+      supportButton: 'Email Support@flyO2.com',
     },
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
-      eyebrow: 'FlyO2.com - إضافة Google Chrome وأتمتة المكتب',
-      title: 'GDS Pro — أتمتة الجوازات بنقرة واحدة',
-      lead: 'تخلّص من الإدخال اليدوي لبيانات الجوازات. تحوّل إضافة GDS Pro صور جوازات السفر ونصوص الرحلات محلياً داخل المتصفح إلى أوامر أماديوس وسيبر جاهزة.',
+      eyebrow: 'FlyO2.com — إضافة Google Chrome وأتمتة المكتب',
+      title: 'GDS Pro — أتمتة الجوازات بنقرة واحدة ومنع غرامات ADM',
+      lead: 'تخلّص من أخطاء الإدخال اليدوي ورسوم تعديل الأسماء وغرامات ADM الناتجة عن نقص بيانات التواصل SSR. امسح سطر MRZ من الجواز إلى أوامر أماديوس (1A) وسيبر (1S) وأنشئ بطاقات خط سير متعددة اللغات—محلياً 100% داخل Chrome.',
+      heroPrimaryCta: {
+        label: 'أضف إلى Chrome — مجاناً',
+        href: '/ar/get-started?solution=gds-workflow',
+        hasChromeLogo: true,
+      },
+      heroSecondaryCta: {
+        label: 'استكشف المميزات',
+        href: '#live-demo',
+      },
       heroVisual: {
         image: gdsHeroImg,
         alt: 'ماسح الجوازات في GDS Pro يقرأ جواز السفر السعودي ويرسله إلى أماديوس وسيبر',
@@ -288,24 +408,66 @@ const solutionPageCopy: Record<
       },
       tocLabel: 'محتويات الصفحة',
       specs: [
-        { label: 'الأنظمة', value: 'Amadeus / Sabre' },
-        { label: 'الخصوصية', value: 'محلي 100%' },
-        { label: 'الأوامر', value: 'DOCS / بطاقات' },
-        { label: 'التشغيل', value: 'إضافة Google Chrome', hasChromeLogo: true },
+        { label: 'الأنظمة', value: 'Amadeus (1A) / Sabre (1S)' },
+        { label: 'الامتثال', value: 'حماية ADM و APIS' },
+        { label: 'الخصوصية', value: 'محلي 100% (دون خوادم)' },
+        {
+          label: 'الطابور',
+          value: 'P1–P9 / 5 لغات',
+          detail: 'الإنجليزية، العربية، الأردو، المالايالامية، البنغالية',
+        },
       ],
       sections: [
         {
           id: 'live-demo',
-          title: '01. عرض حي لمسح الجواز وأوامر التيرمنال',
+          title: '01. ماسح الجوازات التفاعلي وقائمة العائلة (P1–P9)',
           body: [
-            'يمسح موظف الحجز صورة الجواز مباشرة عبر GDS Pro ويختار نظام التوزيع المطلوب، مما ينهي أخطاء النسخ اليدوي سطراً بسطر.',
+            'اسحب أو أفلت أو الصق (Ctrl+V) أو ارفع صور الجوازات مباشرة داخل اللوحة الجانبية الأصلية لمتصفح Chrome أو النافذة العائمة لاستخراج أسماء المسافرين وأرقام الجوازات والجنسية وتاريخ الميلاد والانتهاء خلال ثوانٍ.',
+            'أدر حجوزات العائلات والمجموعات حتى 9 مسافرين (P1–P9) في جلسة واحدة مع تنسيق تلقائي لنوع المسافر: بالغ (ADT)، طفل (CHD)، رضيع (INF).',
+          ],
+          bullets: [
+            {
+              label: 'قراءة فورية لسطر MRZ',
+              text: 'يقرأ المنطقة المقروءة آلياً المكونة من سطرين محلياً مع معاينة واضحة لكل حقل (اللقب / الاسم الأول، رقم الجواز، رمز الجنسية ISO، تاريخ الميلاد، الانتهاء).',
+            },
+            {
+              label: 'تنبيهات تحقق ذكية',
+              text: 'يكتشف الجوازات المنتهية تلقائياً ويتحقق من حدود عمر الرضيع (INF) قبل إصدار التذكرة.',
+            },
+            {
+              label: 'أوضاع عمل مرنة',
+              text: 'أبقِ GDS Pro مثبّتاً في اللوحة الجانبية لمتصفح Chrome بجانب شاشة GDS وواتساب ويب والبريد الإلكتروني، أو بدّل إلى النافذة العائمة المدمجة.',
+            },
+          ],
+        },
+        {
+          id: 'adm-prevention',
+          title: '02. تقليل غرامات ADM ورسوم تعديل الأسماء',
+          body: [
+            'يُعد الإدخال اليدوي تحت ضغط العمل من أبرز أسباب الأخطاء الإملائية في الأسماء وأرقام الجوازات ونقص أسطر التواصل CTCM/CTCE وتعارض أعمار الرضع—ما يؤدي إلى غرامات ADM مكلفة ورسوم إعادة إصدار التذاكر.',
+            'يوحّد GDS Pro ويتحقق من بيانات المسافرين الحساسة مباشرة من سطر MRZ قبل إدراجها في المحطة:',
+          ],
+          bullets: [
+            {
+              label: 'قراءة دقيقة للاسم ورقم الوثيقة من MRZ',
+              text: 'يلتقط التهجئة الرسمية وفق معيار ICAO وأرقام الجوازات لمنع غرامات الأخطاء الإملائية ومشكلات رفض الصعود.',
+            },
+            {
+              label: 'الامتثال لقرار IATA رقم 830d لبيانات التواصل',
+              text: 'ينسّق إدخالات جوال المسافر (CTCM) والبريد الإلكتروني (CTCE)—أو رفض الإفصاح (CTCR)—لتفادي غرامات نقص بيانات التواصل.',
+            },
+            {
+              label: 'معاينة الأوامر قبل الإدراج',
+              text: 'يتيح للموظف التحقق بصرياً من صيغة NM1 / SR DOCS / 3DOCS الدقيقة بجانب بيانات الجواز الممسوح قبل النقر على إدراج.',
+            },
           ],
         },
         {
           id: 'gds-commands',
-          title: '02. تنسيق أوامر أماديوس وسيبر تلقائياً',
+          title: '03. أوامر أماديوس (1A) وسيبر (1S) وبيانات التواصل SSR',
           body: [
-            'تُحوّل جميع الحقول (الجنسية، رقم الجواز، تاريخ الميلاد، الجنس، الانتهاء، والاسم الكامل) إلى الصيغة الدقيقة المعتمدة في أنظمة GDS.',
+            'بدّل بسلاسة بين صيغة أماديوس (1A) وسيبر (1S) بنقرة واحدة—أو دع GDS Pro يكتشف تبويب GDS النشط تلقائياً—لإدراج بيانات الاسم و APIS والتواصل مباشرة في شاشة الحجز.',
+            'اختر من أكثر من 110 شركة طيران بشارات مرئية (SV, EK, QR, EY, FZ, TK, LH, BA, SQ إضافة إلى YY لجميع الشركات) أو أدخل أي رمز IATA مكوّن من حرفين.',
           ],
           visual: {
             image: gdsDeskImg,
@@ -313,31 +475,73 @@ const solutionPageCopy: Record<
             caption: 'سير عمل فوري من قارئ الجوازات وإضافة GDS Pro إلى شاشة أماديوس',
           },
           bullets: [
-            'أماديوس: صيغة SR DOCS YY HK1 جاهزة للإدراج المباشر',
-            'سيبر: صيغة 3DOCS المتوافقة مع ملف المسافر',
-            'تحقق تلقائي من الصلاحية والتهجئة قبل الإصدار',
+            {
+              label: 'تنسيق أماديوس (1A)',
+              text: 'يدرج أسماء المسافرين NM1 وأسطر SR DOCS لبيانات APIS وإدخالات SR CTCM / SR CTCE / SR CTCR.',
+            },
+            {
+              label: 'تنسيق سيبر (1S)',
+              text: 'يدرج حقول أسماء المسافرين وأسطر 3DOCS لبيانات APIS وإدخالات 3CTCM / 3CTCE / 3CTCR.',
+            },
+            {
+              label: 'معالجة ذكية للبريد الإلكتروني وإعدادات AP الافتراضية',
+              text: 'يزيل رمز + والمسافات من أرقام الجوال تلقائياً، ويحوّل رموز البريد (@ إلى //، و _ إلى ..، و - إلى ./)، ويحفظ سطر AP الافتراضي لوكالتك محلياً للإدراج بنقرة واحدة.',
+            },
           ],
         },
         {
           id: 'itinerary-cards',
-          title: '03. بطاقات خط سير مرئية بهوية وكالتك',
+          title: '04. بطاقات خط سير PNG مرئية بـ 5 لغات',
           body: [
-            'حوّل سطور الحجز النصية المعقدة إلى بطاقات خط سير احترافية تحمل شعار وكالتك وبيانات التواصل للمشاركة الفورية مع المسافرين.',
+            'الصق مقاطع الرحلة الخام من نظام GDS لتوليد بطاقات PNG واضحة وجاهزة للعميل بالثيم الفاتح أو الداكن أو الأخضر عبر 5 لغات—الإنجليزية والعربية والأردو والمالايالامية والبنغالية.',
+            'أرسل خطوط سير مرئية احترافية للمسافرين خلال ثوانٍ دون إظهار رموز GDS المعقدة.',
+          ],
+          bullets: [
+            {
+              label: 'مشاركة فورية عبر واتساب والبريد',
+              text: 'استخدم زر نسخ الصورة أو تحميل الصورة للصق بطاقات PNG عالية الوضوح مباشرة في واتساب ويب أو البريد الإلكتروني.',
+            },
+            {
+              label: 'تفاصيل حجز قابلة للتخصيص',
+              text: 'تحكم في إظهار أو إخفاء رمز PNR، وحالة الحجز (مؤكد / قيد الانتظار)، ووزن الأمتعة، وإجمالي السعر.',
+            },
+            {
+              label: 'هوية وكالتك المخصصة',
+              text: 'ارفع شعار وكالتك محلياً لتحمل كل بطاقة خط سير هويتك التجارية.',
+            },
           ],
         },
         {
           id: 'local-privacy',
-          title: '04. خصوصية ومعالجة محلية 100%',
+          title: '05. خصوصية ومعالجة محلية 100% وعدم الارتباط الرسمي',
           body: [
-            'تُعالج جميع صور الجوازات وبيانات المسافرين محلياً بالكامل داخل المتصفح دون رفع أو تخزين أي بيانات على خوادم خارجية.',
+            'مصمم خصيصاً لأمن بيانات وكالات السفر: تُعالج جميع صور الجوازات وحقول MRZ ومقاطع الرحلة محلياً 100% داخل متصفح Google Chrome باستخدام اللوحة الجانبية ومعالجة OCR المعزولة.',
           ],
+          bullets: [
+            {
+              label: 'عدم إرسال أي بيانات لخوادم خارجية',
+              text: 'لا يتم رفع أو إرسال أو تسجيل أو تخزين أي صور جوازات أو نصوص MRZ أو رموز PNR أو أرقام تواصل على خوادم خارجية مطلقاً.',
+            },
+            {
+              label: 'تفضيلات محلية فقط',
+              text: 'تُحفظ الإعدادات غير الحساسة فقط (المظهر، سطر AP الافتراضي للوكالة، والشعار المرفوع) محلياً عبر chrome.storage.local.',
+            },
+            {
+              label: 'دون تتبع أو إعلانات',
+              text: 'لا تحتوي إضافة GDS Pro على أي تحليلات طرف ثالث أو أدوات إعلانية أو نصوص تتبع.',
+            },
+          ],
+          note: {
+            label: 'أداة إنتاجية مستقلة',
+            text: 'إضافة GDS Pro هي إضافة Chrome مستقلة طوّرتها FlyO2.com لتتوافق مع محطات الويب الخاصة بـ Amadeus و Sabre وليست تابعة أو معتمدة أو مدعومة من قبل Amadeus IT Group أو Sabre Corporation.',
+          },
         },
       ],
       ctaHeading: 'فعّل GDS Pro لموظفي الحجز في وكالتك',
       ctaLead:
         'تواصل معنا لتفعيل تراخيص GDS Pro لمكتبك أو ربط أنظمة المحاسبة والمكاتب الخلفية عبر API.',
       ctaButton: 'طلب تفعيل GDS Pro',
-      supportButton: 'مراسلة support@flyo2.com',
+      supportButton: 'مراسلة Support@flyO2.com',
     },
   },
   'iata-setup': {
@@ -413,7 +617,7 @@ const solutionPageCopy: Record<
       ctaLead:
         'Share your agency country, current accreditation status, and expected monthly ticketing volume.',
       ctaButton: 'Start EasyPay Setup',
-      supportButton: 'Email support@flyo2.com',
+      supportButton: 'Email Support@flyO2.com',
     },
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
@@ -487,7 +691,7 @@ const solutionPageCopy: Record<
       ctaLead:
         'شاركنا دولة الوكالة وحالة الاعتماد الحالية وحجم المبيعات الشهري المتوقع للبدء فوراً.',
       ctaButton: 'بدء تفعيل EasyPay',
-      supportButton: 'مراسلة support@flyo2.com',
+      supportButton: 'مراسلة Support@flyO2.com',
     },
   },
   'digital-marketing': {
@@ -564,7 +768,7 @@ const solutionPageCopy: Record<
       ctaLead:
         'Share your priority routes, target markets across KSA & UAE, and monthly growth goals to launch your campaign plan.',
       ctaButton: 'Request Marketing Consultation',
-      supportButton: 'Email support@flyo2.com',
+      supportButton: 'Email Support@flyO2.com',
     },
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
@@ -639,7 +843,7 @@ const solutionPageCopy: Record<
       ctaLead:
         'شاركنا الوجهات ذات الأولوية وأسواقك المستهدفة في السعودية والإمارات لبدء خطة النمو الرقمي.',
       ctaButton: 'طلب استشارة التسويق الرقمي',
-      supportButton: 'مراسلة support@flyo2.com',
+      supportButton: 'مراسلة Support@flyO2.com',
     },
   },
 }
@@ -703,7 +907,7 @@ export function Flyo2SolutionView({
         inquirySolution={solutionId}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-14 lg:py-20">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
         <Link
           href={basePath || '/'}
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-[#38BDF8]"
@@ -712,23 +916,58 @@ export function Flyo2SolutionView({
           <span>{copy.backToHome}</span>
         </Link>
 
-        <div className="mt-8 grid gap-8 border-b border-white/[0.08] pb-10 lg:grid-cols-12 lg:items-center">
+        <div className="mt-6 grid gap-8 border-b border-white/[0.08] pb-8 sm:mt-8 sm:pb-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#38BDF8] rtl:normal-case rtl:tracking-normal">
               {copy.eyebrow}
             </p>
-            <h1 className="mt-4 max-w-3xl text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            <h1 className="mt-3 max-w-3xl text-balance text-[1.85rem] font-bold leading-tight tracking-tight text-white sm:mt-4 sm:text-4xl lg:text-5xl">
               {copy.title}
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+            <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
               {copy.lead}
             </p>
+
+            {(copy.heroPrimaryCta || copy.heroSecondaryCta) && (
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                {copy.heroPrimaryCta && (
+                  <Link
+                    href={copy.heroPrimaryCta.href}
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-6 text-sm font-bold text-[#05070A] shadow-lg shadow-sky-500/25 transition-transform hover:scale-[1.02] sm:w-auto"
+                  >
+                    {copy.heroPrimaryCta.hasChromeLogo && (
+                      <Image
+                        src="/assets/chrome-logo.png"
+                        alt="Google Chrome logo"
+                        width={18}
+                        height={18}
+                        referrerPolicy="no-referrer"
+                        className="shrink-0"
+                      />
+                    )}
+                    <span>{copy.heroPrimaryCta.label}</span>
+                  </Link>
+                )}
+                {copy.heroSecondaryCta && (
+                  <a
+                    href={copy.heroSecondaryCta.href}
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.04] px-6 text-sm font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white sm:w-auto"
+                  >
+                    <span>{copy.heroSecondaryCta.label}</span>
+                    <ArrowRight
+                      className={`size-4 ${isAr ? 'rotate-180' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </a>
+                )}
+              </div>
+            )}
 
             <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               {copy.specs.map((spec) => (
                 <div
                   key={spec.label}
-                  className="flex min-h-[64px] flex-col items-center justify-center rounded-lg border border-white/[0.1] bg-[#0A0E14]/90 px-3 py-2.5 text-center transition-colors hover:border-[#38BDF8]/30"
+                  className="flex min-h-[70px] flex-col items-center justify-center rounded-lg border border-white/[0.1] bg-[#0A0E14]/90 px-2.5 py-2.5 text-center transition-colors hover:border-[#38BDF8]/30"
                 >
                   <p className="text-[11px] font-medium text-slate-400">{spec.label}</p>
                   {spec.hasChromeLogo ? (
@@ -744,9 +983,12 @@ export function Flyo2SolutionView({
                       <span>{spec.value}</span>
                     </div>
                   ) : (
-                    <p className="mt-0.5 whitespace-nowrap font-display text-[13px] font-semibold tracking-tight text-white">
+                    <p className="mt-1 text-balance font-display text-[12px] font-semibold leading-tight tracking-tight text-white sm:text-[12.5px]">
                       {spec.value}
                     </p>
+                  )}
+                  {spec.detail && (
+                    <p className="mt-1 text-[10px] leading-snug text-slate-400">{spec.detail}</p>
                   )}
                 </div>
               ))}
@@ -840,17 +1082,36 @@ export function Flyo2SolutionView({
                 )}
 
                 {section.bullets && section.bullets.length > 0 && (
-                  <ul className="mt-4 space-y-2 rounded-lg border border-white/[0.08] bg-[#0A0E14]/85 px-4 py-3.5">
-                    {section.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-2.5 text-sm text-slate-200">
-                        <CheckCircle2
-                          className="mt-0.5 size-4 shrink-0 text-[#38BDF8]"
-                          aria-hidden="true"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
+                  <ul className="mt-4 space-y-2.5 rounded-lg border border-white/[0.08] bg-[#0A0E14]/85 px-4 py-3.5">
+                    {section.bullets.map((bullet) => {
+                      const key = typeof bullet === 'string' ? bullet : `${bullet.label}-${bullet.text}`
+                      return (
+                        <li key={key} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200">
+                          <CheckCircle2
+                            className="mt-0.5 size-4 shrink-0 text-[#38BDF8]"
+                            aria-hidden="true"
+                          />
+                          {typeof bullet === 'string' ? (
+                            <span>{bullet}</span>
+                          ) : (
+                            <span>
+                              {bullet.label && (
+                                <strong className="font-semibold text-white">{bullet.label}: </strong>
+                              )}
+                              {bullet.text}
+                            </span>
+                          )}
+                        </li>
+                      )
+                    })}
                   </ul>
+                )}
+
+                {section.note && (
+                  <div className="mt-4 rounded-lg border border-[#38BDF8]/20 bg-[#0A1320]/70 px-4 py-3.5 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                    <strong className="font-semibold text-[#38BDF8]">{section.note.label}: </strong>
+                    {section.note.text}
+                  </div>
                 )}
               </section>
             ))}
@@ -863,10 +1124,10 @@ export function Flyo2SolutionView({
               <p className="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-slate-300">
                 {copy.ctaLead}
               </p>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href={inquiryHref}
-                  className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-6 text-sm font-bold text-[#05070A] shadow-lg shadow-sky-500/20 transition-transform hover:scale-[1.02]"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-6 text-sm font-bold text-[#05070A] shadow-lg shadow-sky-500/20 transition-transform hover:scale-[1.02] sm:w-auto"
                 >
                   <span>{copy.ctaButton}</span>
                   <ArrowRight
@@ -875,8 +1136,8 @@ export function Flyo2SolutionView({
                   />
                 </Link>
                 <a
-                  href="mailto:support@flyo2.com"
-                  className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.04] px-5 text-sm font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white"
+                  href="mailto:Support@flyO2.com"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.04] px-5 text-sm font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white sm:w-auto"
                 >
                   <Mail className="size-4 text-[#38BDF8]" aria-hidden="true" />
                   <span>{copy.supportButton}</span>

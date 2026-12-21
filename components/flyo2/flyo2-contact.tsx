@@ -137,7 +137,7 @@ export function Flyo2Contact({
 
           <div className="space-y-4 border-t border-white/[0.08] pt-6">
             <a
-              href="mailto:support@flyo2.com"
+              href="mailto:Support@flyO2.com"
               className="group flex w-fit items-center gap-3 text-sm font-medium text-slate-200 transition-colors hover:text-sky-300"
             >
               <Mail className="size-4 shrink-0 text-sky-400" aria-hidden="true" />
@@ -145,7 +145,7 @@ export function Flyo2Contact({
                 dir="ltr"
                 className="font-semibold group-hover:underline group-hover:underline-offset-4"
               >
-                support@flyo2.com
+                Support@flyO2.com
               </span>
             </a>
             <p className="text-xs font-medium text-slate-500">{copy.regionNote}</p>
@@ -176,7 +176,7 @@ export function Flyo2Contact({
               </div>
               <div className="mt-2 flex flex-wrap gap-3">
                 <a
-                  href={`mailto:support@flyo2.com?subject=${encodeURIComponent(
+                  href={`mailto:Support@flyO2.com?subject=${encodeURIComponent(
                     `Inquiry ${receipt.reference} — ${receipt.company}`,
                   )}`}
                   className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-5 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100"

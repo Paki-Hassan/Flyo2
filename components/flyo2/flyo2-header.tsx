@@ -15,6 +15,9 @@ export type Flyo2PageKey =
   | 'digital-marketing'
   | 'get-started'
   | 'privacy'
+  | 'terms'
+  | 'dpt'
+  | 'faqs'
 
 export const FLYO2_HEADER_PAGES = [
   { key: 'ota-solutions', slug: 'ota-solutions', label: 'OTA Website', labelAr: 'موقع OTA' },
@@ -59,7 +62,7 @@ export function Flyo2Header({
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[1.5px] bg-gradient-to-r from-transparent via-[#7DD3FC]/75 to-transparent shadow-[0_0_12px_rgba(56,189,248,0.55)]"
         />
         <Flyo2OxygenCanvas compact />
-        <div className="relative z-10 mx-auto flex h-20 max-w-7xl items-center justify-between gap-8 px-6">
+        <div className="relative z-10 mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-8 sm:px-6">
           <Link
             href={basePath || '/'}
             aria-label="FlyO2.com Home"
@@ -86,7 +89,7 @@ export function Flyo2Header({
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div
               role="group"
               aria-label="Language"
@@ -96,7 +99,7 @@ export function Flyo2Header({
                 type="button"
                 onClick={() => onSwitchLocale('en')}
                 aria-pressed={!isAr}
-                className={`h-8 whitespace-nowrap rounded-full px-3 transition-colors ${
+                className={`h-8 whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3 ${
                   !isAr
                     ? 'bg-white text-[#05070A] shadow-sm'
                     : 'text-slate-300 hover:text-white'
@@ -108,7 +111,7 @@ export function Flyo2Header({
                 type="button"
                 onClick={() => onSwitchLocale('ar')}
                 aria-pressed={isAr}
-                className={`h-8 whitespace-nowrap rounded-full px-3 transition-colors ${
+                className={`h-8 whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3 ${
                   isAr
                     ? 'bg-white text-[#05070A] shadow-sm'
                     : 'text-slate-300 hover:text-white'
@@ -143,7 +146,7 @@ export function Flyo2Header({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex size-10 items-center justify-center rounded-lg border border-white/15 text-slate-100 transition-colors hover:bg-white/10 md:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-lg border border-white/15 text-slate-100 transition-colors hover:bg-white/10 md:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="size-5" aria-hidden="true" />
