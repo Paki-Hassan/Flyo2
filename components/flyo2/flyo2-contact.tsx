@@ -17,11 +17,13 @@ export function Flyo2Contact({
   selectedSolution,
   prefilledMessage,
   onSolutionChange,
+  isStandalonePage = false,
 }: {
   locale: Flyo2Locale
   selectedSolution: Flyo2SolutionId
   prefilledMessage: string
   onSolutionChange: (value: Flyo2SolutionId) => void
+  isStandalonePage?: boolean
 }) {
   const isAr = locale === 'ar'
   const copy = getFlyo2Content(locale).contact
@@ -101,24 +103,35 @@ export function Flyo2Contact({
     }
   }
 
+  const HeadingTag = isStandalonePage ? 'h1' : 'h2'
+
   return (
     <section
-      id="contact"
       aria-labelledby="flyo2-contact-heading"
-      className="border-t border-white/[0.08] bg-[#05070A] py-24 lg:py-32"
+      className={
+        isStandalonePage
+          ? 'py-8 lg:py-10'
+          : 'border-t border-white/[0.08] bg-[#05070A] py-24 lg:py-32'
+      }
     >
-      <div className="mx-auto grid max-w-[1280px] gap-12 px-5 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16 lg:px-8">
+      <div
+        className={
+          isStandalonePage
+            ? 'grid gap-12 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16'
+            : 'mx-auto grid max-w-[1280px] gap-12 px-5 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-16 lg:px-8'
+        }
+      >
         <div className="flex flex-col justify-between gap-10">
           <div>
-            <p className="font-mono text-xs font-medium tracking-wide text-sky-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-400 rtl:normal-case rtl:tracking-normal">
               {copy.eyebrow}
             </p>
-            <h2
+            <HeadingTag
               id="flyo2-contact-heading"
-              className="mt-4 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.14]"
+              className="mt-4 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.12]"
             >
               {copy.heading}
-            </h2>
+            </HeadingTag>
             <p className="mt-5 max-w-md text-base leading-relaxed text-slate-300">{copy.lead}</p>
           </div>
 
@@ -130,12 +143,12 @@ export function Flyo2Contact({
               <Mail className="size-4 shrink-0 text-sky-400" aria-hidden="true" />
               <span
                 dir="ltr"
-                className="font-mono group-hover:underline group-hover:underline-offset-4"
+                className="font-semibold group-hover:underline group-hover:underline-offset-4"
               >
                 support@flyo2.com
               </span>
             </a>
-            <p className="font-mono text-xs text-slate-500">{copy.regionNote}</p>
+            <p className="text-xs font-medium text-slate-500">{copy.regionNote}</p>
           </div>
         </div>
 
@@ -174,7 +187,7 @@ export function Flyo2Contact({
                 <button
                   type="button"
                   onClick={() => setReceipt(null)}
-                  className="inline-flex h-11 items-center whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/10"
+                  className="inline-flex h-11 items-center whitespace-nowrap rounded-lg border border-white/15 px-5 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/10"
                 >
                   {copy.receiptResetCta}
                 </button>
@@ -194,7 +207,7 @@ export function Flyo2Contact({
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     placeholder={copy.placeholders.name}
-                    className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                    className="h-11 w-full rounded-lg border border-white/[0.14] bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                   />
                 </div>
                 <div>
@@ -208,7 +221,7 @@ export function Flyo2Contact({
                     value={company}
                     onChange={(event) => setCompany(event.target.value)}
                     placeholder={copy.placeholders.company}
-                    className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                    className="h-11 w-full rounded-lg border border-white/[0.14] bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                   />
                 </div>
               </div>
@@ -226,7 +239,7 @@ export function Flyo2Contact({
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder={copy.placeholders.email}
-                    className={`h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20 ${
+                    className={`h-11 w-full rounded-lg border border-white/[0.14] bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20 ${
                       isAr ? 'text-right' : ''
                     }`}
                   />
@@ -243,7 +256,7 @@ export function Flyo2Contact({
                     value={phone}
                     onChange={(event) => setPhone(event.target.value)}
                     placeholder={copy.placeholders.phone}
-                    className={`h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20 ${
+                    className={`h-11 w-full rounded-lg border border-white/[0.14] bg-[#05070A] px-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20 ${
                       isAr ? 'text-right' : ''
                     }`}
                   />
@@ -258,7 +271,7 @@ export function Flyo2Contact({
                   id="flyo2-solution"
                   value={selectedSolution}
                   onChange={(event) => onSolutionChange(event.target.value as Flyo2SolutionId)}
-                  className="h-11 w-full rounded-lg border border-white/15 bg-[#05070A] px-3.5 text-sm text-white transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                  className="h-11 w-full rounded-lg border border-white/[0.14] bg-[#05070A] px-3.5 text-sm text-white transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                 >
                   {(Object.keys(copy.solutionLabels) as Flyo2SolutionId[]).map((id) => (
                     <option key={id} value={id} className="bg-[#0A0E14] text-white">
@@ -279,7 +292,7 @@ export function Flyo2Contact({
                   maxLength={1200}
                   onChange={(event) => setMessage(event.target.value)}
                   placeholder={copy.placeholders.message}
-                  className="w-full rounded-lg border border-white/15 bg-[#05070A] p-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
+                  className="w-full rounded-lg border border-white/[0.14] bg-[#05070A] p-3.5 text-sm text-white placeholder:text-slate-500 transition-colors focus-visible:border-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/20"
                 />
               </div>
 

@@ -8,6 +8,7 @@ const inquirySchema = z.object({
   phone: z.string().trim().min(6, 'Please enter a valid phone number.').max(40),
   solution: z.enum([
     'custom-ota',
+    'digital-marketing',
     'gds-incentives',
     'gds-workflow',
     'iata-easypay',

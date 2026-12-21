@@ -158,7 +158,7 @@ export function Flyo2Blueprint({
             <div>
               <div className="border-b border-white/[0.08] pb-5">
                 <p className="font-mono text-xs text-sky-400">
-                  {arch.layerWord} {activeLayer.index} · {activeLayer.layer}
+                  {arch.layerWord} {activeLayer.index} - {activeLayer.layer}
                 </p>
                 <h3 className="mt-1.5 text-2xl font-semibold tracking-tight text-white">
                   {activeLayer.headline}

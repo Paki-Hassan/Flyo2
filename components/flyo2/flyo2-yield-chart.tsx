@@ -148,7 +148,7 @@ export function Flyo2YieldChart({
         </div>
         <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
           <span className="text-slate-400">{current.segments}</span>
-          <span aria-hidden="true" className="text-slate-600">·</span>
+          <span aria-hidden="true" className="text-slate-600">/</span>
           <span className="font-semibold text-sky-300">{current.index}</span>
         </div>
       </div>

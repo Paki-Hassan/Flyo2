@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from 'next'
-import { IBM_Plex_Mono, Noto_Sans_Arabic, Outfit, Plus_Jakarta_Sans } from 'next/font/google'
+import {
+  IBM_Plex_Sans_Arabic,
+  JetBrains_Mono,
+  Outfit,
+  Plus_Jakarta_Sans,
+} from 'next/font/google'
 import './globals.css'
 
 const outfit = Outfit({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['500', '600', '700', '800'],
   variable: '--font-flyo2-display',
   display: 'swap',
 })
@@ -16,14 +21,14 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: 'swap',
 })
 
-const ibmPlexMono = IBM_Plex_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--font-flyo2-mono',
   display: 'swap',
 })
 
-const notoSansArabic = Noto_Sans_Arabic({
+const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic', 'latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-flyo2-arabic',
@@ -66,7 +71,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`${outfit.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable} ${notoSansArabic.variable}`}
+      className={`${outfit.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${ibmPlexSansArabic.variable}`}
     >
       <body className="min-h-dvh bg-[#05070A] font-sans text-[#F8FAFC] antialiased">
         {children}

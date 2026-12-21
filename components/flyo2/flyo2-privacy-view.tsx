@@ -3,13 +3,14 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Mail } from 'lucide-react'
-import { getFlyo2Content, type Flyo2Locale } from './flyo2-data'
-import { Flyo2Logo } from './flyo2-logo'
+import { type Flyo2Locale } from './flyo2-data'
+import { Flyo2Header } from './flyo2-header'
+import { Flyo2OxygenFooter } from './flyo2-oxygen-footer'
 
 const privacyCopy = {
   en: {
     backToHome: 'Back to Flyo2.com',
-    eyebrow: 'Last Updated: December 20, 2026 · flyo2.com/privacy',
+    eyebrow: 'Last Updated: December 20, 2026 - flyo2.com/privacy',
     title: 'Privacy Policy for GDS Pro (FlyO2.com)',
     lead: 'GDS Pro processes all passport images, passenger details, and itinerary text 100% locally inside your browser.',
     tocLabel: 'On this page',
@@ -86,7 +87,7 @@ const privacyCopy = {
         title: '07. Your Privacy Rights',
         body: [
           'Depending on your jurisdiction—including under Saudi Arabia’s Personal Data Protection Law (PDPL) and comparable regional frameworks—you may have the right to request access to, correction of, or deletion of personal information you have submitted to us, or to object to certain forms of processing.',
-          'To exercise any of these rights or request deletion of a consultation inquiry, email support@flyo2.com or use the inquiry form on our homepage and reference your inquiry code (for example, FLY-XXXXX) if available.',
+          'To exercise any of these rights or request deletion of a consultation inquiry, email support@flyo2.com or use the inquiry form on our Get Started page and reference your inquiry code (for example, FLY-XXXXX) if available.',
         ],
       },
       {
@@ -112,7 +113,7 @@ const privacyCopy = {
   },
   ar: {
     backToHome: 'العودة إلى Flyo2.com',
-    eyebrow: 'آخر تحديث: 20 ديسمبر 2026 · flyo2.com/ar/privacy',
+    eyebrow: 'آخر تحديث: 20 ديسمبر 2026 - flyo2.com/ar/privacy',
     title: 'سياسة الخصوصية لإضافة GDS Pro ومنصة FlyO2.com',
     lead: 'تعالج إضافة GDS Pro جميع صور جوازات السفر وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
     tocLabel: 'محتويات الصفحة',
@@ -218,7 +219,6 @@ const privacyCopy = {
 export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Flyo2Locale }) {
   const [locale, setLocale] = useState<Flyo2Locale>(initialLocale)
   const isAr = locale === 'ar'
-  const siteContent = getFlyo2Content(locale)
   const copy = privacyCopy[locale]
 
   useEffect(() => {
@@ -237,74 +237,30 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
   }
 
   const basePath = isAr ? '/ar' : ''
+  const homeHashBase = isAr ? '/ar' : '/'
 
   return (
     <div
       dir={isAr ? 'rtl' : 'ltr'}
       lang={locale}
-      className="min-h-screen bg-[#05070A] text-[#F8FAFC]"
+      className="relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-[#05070A] text-[#F8FAFC] antialiased"
     >
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#05070A]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-5 lg:px-8">
-          <Link
-            href={basePath || '/'}
-            aria-label="FlyO2.com Home"
-            className="inline-flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
-          >
-            <Flyo2Logo variant="dark" size="md" />
-          </Link>
+      {/* Subtle Cyber-Grid Backdrop & Ambient Radial Highlights */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(to_right,rgba(56,189,248,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(56,189,248,0.04)_1px,transparent_1px)] bg-[size:48px_48px]"
+      />
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -start-40 -top-40 size-[520px] rounded-full bg-[#38BDF8]/10 blur-[140px]" />
+        <div className="absolute -end-32 top-1/4 size-[560px] rounded-full bg-[#7C3AED]/15 blur-[150px]" />
+      </div>
+      <Flyo2Header
+        locale={locale}
+        activePage="privacy"
+        onSwitchLocale={handleSwitchLocale}
+      />
 
-          <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
-            {siteContent.nav.map((link) => (
-              <Link
-                key={link.href}
-                href={`${basePath}/${link.href}`}
-                className="whitespace-nowrap shrink-0 text-sm font-medium text-slate-300 transition-colors hover:text-white hover:underline hover:underline-offset-4"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex shrink-0 items-center gap-3">
-            <div
-              role="group"
-              aria-label="Language"
-              className="flex shrink-0 items-center rounded-lg border border-white/10 bg-white/[0.03] p-0.5 text-xs font-medium"
-            >
-              <button
-                type="button"
-                onClick={() => handleSwitchLocale('en')}
-                aria-pressed={!isAr}
-                className={`h-7 whitespace-nowrap rounded-md px-2.5 transition-colors ${
-                  !isAr ? 'bg-white text-[#05070A]' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSwitchLocale('ar')}
-                aria-pressed={isAr}
-                className={`h-7 whitespace-nowrap rounded-md px-2.5 transition-colors ${
-                  isAr ? 'bg-white text-[#05070A]' : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                العربية
-              </button>
-            </div>
-
-            <Link
-              href={`${basePath}/#contact`}
-              className="inline-flex h-9 items-center whitespace-nowrap shrink-0 rounded-lg bg-white px-4 text-sm font-semibold text-[#05070A] transition-colors hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
-            >
-              {siteContent.requestBriefing}
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-[1280px] px-5 py-14 lg:px-8 lg:py-20">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-14 lg:py-20">
         <Link
           href={basePath || '/'}
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-sky-300"
@@ -314,7 +270,7 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
         </Link>
 
         <div className="mt-8 border-b border-white/[0.08] pb-10">
-          <p className="font-mono text-xs font-medium tracking-wide text-sky-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-400 rtl:normal-case rtl:tracking-normal">
             {copy.eyebrow}
           </p>
           <h1 className="mt-4 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -326,7 +282,9 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
         <div className="mt-12 grid gap-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
           <aside className="hidden lg:block">
             <nav aria-label="Privacy policy sections" className="sticky top-24 space-y-2.5 text-sm">
-              <p className="mb-3 font-mono text-xs font-medium text-slate-500">{copy.tocLabel}</p>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 rtl:normal-case rtl:tracking-normal">
+                {copy.tocLabel}
+              </p>
               <a
                 href="#gds-pro"
                 className="block font-medium text-sky-300 transition-colors hover:text-sky-200"
@@ -357,7 +315,7 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
               <h2 className="text-xl font-semibold tracking-tight text-white">
                 {copy.gdsProHeading}
               </h2>
-              <p className="mt-2 font-mono text-xs text-slate-400">{copy.gdsProUpdated}</p>
+              <p className="mt-2 text-xs font-medium text-slate-400">{copy.gdsProUpdated}</p>
 
               <div className="mt-5 rounded-xl border border-white/[0.09] bg-[#0A0E14] p-6 sm:p-8">
                 <p className="text-sm font-medium leading-relaxed text-white sm:text-[15px]">
@@ -383,7 +341,7 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
                   <a
                     dir="ltr"
                     href="mailto:support@flyo2.com"
-                    className="inline-block font-mono font-medium text-sky-400 hover:underline hover:underline-offset-4"
+                    className="inline-block font-semibold text-sky-400 hover:underline hover:underline-offset-4"
                   >
                     support@flyo2.com
                   </a>
@@ -417,12 +375,12 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
                   className="inline-flex items-center gap-2.5 text-sm font-medium text-white transition-colors hover:text-sky-300"
                 >
                   <Mail className="size-4 text-sky-400" aria-hidden="true" />
-                  <span dir="ltr" className="font-mono">
+                  <span dir="ltr" className="font-semibold">
                     support@flyo2.com
                   </span>
                 </a>
                 <Link
-                  href={`${basePath}/#contact`}
+                  href={`${basePath}/get-started`}
                   className="text-sm font-semibold text-sky-400 hover:underline hover:underline-offset-4"
                 >
                   {copy.submitFormLabel}
@@ -433,21 +391,7 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
         </div>
       </main>
 
-      <footer className="mt-16 border-t border-white/[0.08] bg-[#020305] text-slate-400">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 py-8 text-xs sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <p>
-            © {new Date().getFullYear()} Flyo2.com. {siteContent.footer.rights}
-          </p>
-          <div className="flex flex-wrap items-center gap-6">
-            <Link href={basePath || '/'} className="transition-colors hover:text-white">
-              {copy.homeLabel}
-            </Link>
-            <Link href={isAr ? '/ar/privacy' : '/privacy'} className="text-white">
-              {siteContent.footer.privacyPolicy}
-            </Link>
-          </div>
-        </div>
-      </footer>
+      <Flyo2OxygenFooter isAr={isAr} />
     </div>
   )
 }

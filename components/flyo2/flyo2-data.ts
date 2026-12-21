@@ -2,6 +2,7 @@ export type Flyo2Locale = 'en' | 'ar'
 
 export type Flyo2SolutionId =
   | 'custom-ota'
+  | 'digital-marketing'
   | 'gds-incentives'
   | 'gds-workflow'
   | 'iata-easypay'
@@ -158,10 +159,10 @@ export const flyo2BlueprintLayers: Flyo2BlueprintLayer[] = [
     flyo2: 'Unified air, stay, and ground booking storefront with Mada, Visa, and Apple Pay checkout',
     protocolTitle: 'Unified Commerce Dispatch',
     protocolLines: [
-      'DOMAIN     agency-portal.com · TLS 1.3',
-      'INVENTORY  Amadeus · Sabre · Travelport · Direct APIs',
+      'DOMAIN     agency-portal.com - TLS 1.3',
+      'INVENTORY  Amadeus / Sabre / Travelport / Direct APIs',
       'CURRENCY   SAR / USD / AED / EUR real-time conversion',
-      'CHECKOUT   Mada · Visa · Mastercard · Apple Pay',
+      'CHECKOUT   Mada / Visa / Mastercard / Apple Pay',
     ],
     metrics: [
       { label: 'Launch window', value: '3–5 weeks' },
@@ -185,7 +186,7 @@ export const flyo2BlueprintLayers: Flyo2BlueprintLayer[] = [
       'CADENCE    Quarterly volume forecasting & payout checks',
     ],
     metrics: [
-      { label: 'GDS scope', value: 'Amadeus · Sabre' },
+      { label: 'GDS scope', value: 'Amadeus / Sabre' },
       { label: 'Review cycle', value: 'Quarterly' },
       { label: 'Objective', value: 'Protected segment yield' },
     ],
@@ -200,7 +201,7 @@ export const flyo2BlueprintLayers: Flyo2BlueprintLayer[] = [
     legacy: 'Agents manually transcribing passport fields line-by-line into terminal screens',
     flyo2:
       'GDS Pro converts passport scans and flight text locally into Amadeus/Sabre SR DOCS entries and shareable visual itinerary cards',
-    protocolTitle: 'GDS Pro · Formatted Entry & Card Pipeline',
+    protocolTitle: 'GDS Pro - Formatted Entry & Card Pipeline',
     protocolLines: [
       'CAPTURE    Optical passport image & flight segment text parsed locally',
       'AMADEUS    SR DOCS YY HK1-P-SAU-XXXXXXXXX-SAU-DDMMMYY-M-DDMMMYY/P1',
@@ -209,7 +210,7 @@ export const flyo2BlueprintLayers: Flyo2BlueprintLayer[] = [
     ],
     metrics: [
       { label: 'Rollout time', value: '1–2 weeks' },
-      { label: 'Protocols', value: 'REST · XML · SOAP' },
+      { label: 'Protocols', value: 'REST / XML / SOAP' },
       { label: 'Keying errors', value: 'Eliminated at scan' },
     ],
   },
@@ -247,9 +248,9 @@ export const flyo2Solutions: Flyo2Solution[] = [
     description:
       'Deploy a high-speed online travel portal engineered around your brand—unifying live flight, hotel, and transfer inventory with multi-currency checkout and automated ticketing.',
     specs: [
-      { label: 'Inventory', value: 'GDS · NDC · Supplier APIs' },
-      { label: 'Payments', value: 'Mada · Visa · Apple Pay' },
-      { label: 'Currencies', value: 'SAR · USD · AED · EUR' },
+      { label: 'Inventory', value: 'GDS / NDC / Supplier APIs' },
+      { label: 'Payments', value: 'Mada / Visa / Apple Pay' },
+      { label: 'Currencies', value: 'SAR / USD / AED / EUR' },
     ],
     deliverables: [
       'Responsive booking storefront hosted on your own agency domain',
@@ -268,7 +269,7 @@ export const flyo2Solutions: Flyo2Solution[] = [
     description:
       'Structure competitive segment-incentive agreements with realistic productivity tiers, upfront review of clawback clauses, and disciplined quarterly commercial reporting.',
     specs: [
-      { label: 'Covered networks', value: 'Amadeus · Sabre' },
+      { label: 'Covered networks', value: 'Amadeus / Sabre' },
       { label: 'Review cadence', value: 'Quarterly tiers' },
       { label: 'Primary focus', value: 'Segment yield' },
     ],
@@ -289,8 +290,8 @@ export const flyo2Solutions: Flyo2Solution[] = [
     description:
       'Power daily agency desks with GDS Pro—converting passport images and flight segment text into formatted GDS booking entries and shareable visual itinerary cards.',
     specs: [
-      { label: 'Desk tool', value: 'GDS Pro · SR DOCS & Cards' },
-      { label: 'Interfaces', value: 'REST · XML · SOAP' },
+      { label: 'Desk tool', value: 'GDS Pro - SR DOCS & Cards' },
+      { label: 'Interfaces', value: 'REST / XML / SOAP' },
       { label: 'Rollout', value: '1–2 weeks' },
     ],
     deliverables: [
@@ -348,6 +349,7 @@ export const flyo2Faqs = [
 
 export const flyo2SolutionLabels: Record<Flyo2SolutionId, string> = {
   'custom-ota': 'Custom OTA Website',
+  'digital-marketing': 'Digital Marketing',
   'gds-incentives': 'Amadeus & Sabre Incentive Contracts',
   'gds-workflow': 'GDS & Agency Workflow Integration',
   'iata-easypay': 'Pre-Paid IATA (EasyPay) Setup',
@@ -440,7 +442,7 @@ const enContent: Flyo2ContentBundle = {
     eyebrow: 'Consultation & onboarding',
     heading: 'Initiate a scoped briefing for your agency',
     lead: 'Share your GDS provider, target domain launch date, or EasyPay requirements. Our Riyadh advisory desk replies within one business day.',
-    regionNote: 'Riyadh · GCC · Global Travel Agencies',
+    regionNote: 'Offices: KSA & UAE - Global Travel Agencies',
     solutionLabels: flyo2SolutionLabels,
     labels: {
       name: 'Full name',
@@ -499,7 +501,7 @@ const arContent: Flyo2ContentBundle = {
   openMenuLabel: 'فتح القائمة',
   closeMenuLabel: 'إغلاق القائمة',
   hero: {
-    eyebrow: 'FlyO2.com · تمكين علامات السفر التجارية',
+    eyebrow: 'FlyO2.com - تمكين علامات السفر التجارية',
     headline: 'بنية أتمتة ذكية مصممة لحلول السفر الحديثة.',
     lead: 'حلول OTA و GDS و IATA متكاملة لشركات ووكالات السفر.',
     primaryCta: 'استكشف أنظمة السفر',
@@ -566,9 +568,9 @@ const arContent: Flyo2ContentBundle = {
       description:
         'إطلاق بوابة سفر فائقة السرعة بهوية وكالتك، تجمع مخزون الطيران والفنادق والنقل المباشر مع بوابات دفع متعددة العملات وإصدار تذاكر آلي.',
       specs: [
-        { label: 'المخزون', value: 'GDS · NDC · Supplier APIs' },
-        { label: 'المدفوعات', value: 'مدى · فيزا · Apple Pay' },
-        { label: 'العملات', value: 'SAR · USD · AED · EUR' },
+        { label: 'المخزون', value: 'GDS / NDC / Supplier APIs' },
+        { label: 'المدفوعات', value: 'مدى / فيزا / Apple Pay' },
+        { label: 'العملات', value: 'SAR / USD / AED / EUR' },
       ],
       deliverables: [
         'متجر حجز متجاوب مستضاف بالكامل على نطاق وكالتك الرسمي',
@@ -587,7 +589,7 @@ const arContent: Flyo2ContentBundle = {
       description:
         'تصميم والتفاوض على اتفاقيات حوافز تنافسية مع شرائح إنتاجية واقعية، ومراجعة مسبقة لبنود الاسترداد، وتقارير أداء ربع سنوية دقيقة.',
       specs: [
-        { label: 'الشبكات المشمولة', value: 'Amadeus · Sabre' },
+        { label: 'الشبكات المشمولة', value: 'Amadeus / Sabre' },
         { label: 'دورية المراجعة', value: 'شرائح ربع سنوية' },
         { label: 'التركيز الأساسي', value: 'عائد المقاطع' },
       ],
@@ -608,8 +610,8 @@ const arContent: Flyo2ContentBundle = {
       description:
         'عزّز إنتاجية موظفي الحجز عبر GDS Pro التي تحوّل صور جوازات السفر ونصوص مقاطع الطيران محلياً إلى أوامر GDS جاهزة وبطاقات خط سير مرئية قابلة للمشاركة.',
       specs: [
-        { label: 'أداة المكتب', value: 'GDS Pro · SR DOCS & Cards' },
-        { label: 'الواجهات البرمجية', value: 'REST · XML · SOAP' },
+        { label: 'أداة المكتب', value: 'GDS Pro - SR DOCS & Cards' },
+        { label: 'الواجهات البرمجية', value: 'REST / XML / SOAP' },
         { label: 'مدة التشغيل', value: '1–2 أسبوع' },
       ],
       deliverables: [
@@ -663,10 +665,10 @@ const arContent: Flyo2ContentBundle = {
         flyo2: 'بوابة موحدة للطيران والفنادق والنقل مع الدفع عبر مدى وفيزا و Apple Pay',
         protocolTitle: 'Unified Commerce Dispatch',
         protocolLines: [
-          'DOMAIN     agency-portal.com · TLS 1.3',
-          'INVENTORY  Amadeus · Sabre · Travelport · Direct APIs',
+          'DOMAIN     agency-portal.com - TLS 1.3',
+          'INVENTORY  Amadeus / Sabre / Travelport / Direct APIs',
           'CURRENCY   SAR / USD / AED / EUR real-time conversion',
-          'CHECKOUT   Mada · Visa · Mastercard · Apple Pay',
+          'CHECKOUT   Mada / Visa / Mastercard / Apple Pay',
         ],
         metrics: [
           { label: 'مدة الإطلاق', value: '3–5 أسابيع' },
@@ -690,7 +692,7 @@ const arContent: Flyo2ContentBundle = {
           'CADENCE    Quarterly volume forecasting & payout checks',
         ],
         metrics: [
-          { label: 'نطاق الشبكات', value: 'Amadeus · Sabre' },
+          { label: 'نطاق الشبكات', value: 'Amadeus / Sabre' },
           { label: 'دورية المراجعة', value: 'ربع سنوية' },
           { label: 'الهدف التجاري', value: 'حماية عائد المقاطع' },
         ],
@@ -704,7 +706,7 @@ const arContent: Flyo2ContentBundle = {
         legacy: 'نسخ بيانات جوازات السفر يدوياً سطراً بسطر داخل شاشات أنظمة التوزيع',
         flyo2:
           'تعالج GDS Pro صور الجوازات ونصوص الرحلات محلياً لإخراج أوامر أماديوس وسيبر وبطاقات خط سير قابلة للمشاركة',
-        protocolTitle: 'GDS Pro · Formatted Entry & Card Pipeline',
+        protocolTitle: 'GDS Pro - Formatted Entry & Card Pipeline',
         protocolLines: [
           'CAPTURE    Optical passport image & flight segment text parsed locally',
           'AMADEUS    SR DOCS YY HK1-P-SAU-XXXXXXXXX-SAU-DDMMMYY-M-DDMMMYY/P1',
@@ -713,7 +715,7 @@ const arContent: Flyo2ContentBundle = {
         ],
         metrics: [
           { label: 'مدة التشغيل', value: '1–2 أسبوع' },
-          { label: 'البروتوكولات', value: 'REST · XML · SOAP' },
+          { label: 'البروتوكولات', value: 'REST / XML / SOAP' },
           { label: 'أخطاء الإدخال', value: 'صفر أخطاء نسخ' },
         ],
       },
@@ -771,9 +773,10 @@ const arContent: Flyo2ContentBundle = {
     eyebrow: 'الاستشارات والتفعيل',
     heading: 'احجز جلسة تقنية وتجارية مخصصة لوكالتك',
     lead: 'شاركنا مزود الـ GDS الحالي أو موعد الإطلاق المستهدف أو متطلبات EasyPay. يرد فريقنا الاستشاري في الرياض خلال يوم عمل واحد.',
-    regionNote: 'الرياض · دول الخليج · وكالات السفر العالمية',
+    regionNote: 'مكاتبنا: السعودية والإمارات - خدمة وكالات السفر العالمية',
     solutionLabels: {
       'custom-ota': 'تطوير موقع حجز مخصص (OTA)',
+      'digital-marketing': 'التسويق الرقمي لوكالات السفر',
       'gds-incentives': 'عقود حوافز أماديوس وسيبر',
       'gds-workflow': 'تكامل GDS وأتمتة مسار عمل الوكالة',
       'iata-easypay': 'تفعيل نظام أياتا مسبق الدفع (EasyPay)',

@@ -114,7 +114,7 @@ export function Flyo2Logo({
         <span
           className={`font-medium uppercase leading-none ${tokens.tagline} ${taglineColor}`}
         >
-          Travel Tech · Flights &amp; More
+          Travel Tech - Flights &amp; More
         </span>
       )}
     </span>
