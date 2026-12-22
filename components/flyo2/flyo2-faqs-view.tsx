@@ -47,9 +47,16 @@ const faqCopy: Record<
       {
         id: 'gds-privacy',
         category: 'gds-pro',
-        question: 'Does GDS Pro upload passport photos or PNR data to external servers?',
+        question: 'Does GDS Pro upload passport, GCC National ID, or Iqama ID photos to external servers?',
         answer:
-          'No. GDS Pro processes all passport MRZ OCR scans, passenger details, and itinerary text 100% locally inside your Google Chrome browser using isolated offscreen documents. Only non-sensitive preferences (theme, default agency AP contact line, and uploaded agency logo) are saved locally via chrome.storage.local.',
+          'No. GDS Pro processes all passport, GCC National ID, and Iqama ID OCR scans, passenger details, and itinerary text 100% locally inside your Google Chrome browser using isolated offscreen documents. Only non-sensitive preferences (theme, default agency AP contact line, and uploaded agency logo) are saved locally via chrome.storage.local.',
+      },
+      {
+        id: 'gds-ocr-verification',
+        category: 'gds-pro',
+        question: 'Who is responsible for verifying OCR-extracted data before entering it into the GDS?',
+        answer:
+          'OCR extracts data automatically from passports, GCC National IDs, and Iqama IDs, but travel agents must review and verify every field (names, document numbers, dates of birth, and expiry dates) before inserting it into the GDS or issuing tickets. Travel agents are solely responsible in case of any name mismatch or mistake; FlyO2.com is not liable to travel agents or airlines.',
       },
       {
         id: 'gds-terminals',
@@ -130,9 +137,16 @@ const faqCopy: Record<
       {
         id: 'gds-privacy',
         category: 'gds-pro',
-        question: 'هل تقوم إضافة GDS Pro برفع صور الجوازات أو بيانات PNR إلى خوادم خارجية؟',
+        question: 'هل تقوم إضافة GDS Pro برفع صور الجوازات أو الهوية الخليجية أو الإقامة إلى خوادم خارجية؟',
         answer:
-          'لا. تعالج إضافة GDS Pro جميع عمليات مسح MRZ للجوازات وبيانات المسافرين ونصوص الرحلات محلياً بنسبة 100% داخل متصفح Google Chrome عبر مستندات معزولة (offscreen). تُحفظ فقط التفضيلات غير الحساسة (المظهر، سطر AP الافتراضي للوكالة، والشعار المرفوع) محلياً عبر chrome.storage.local.',
+          'لا. تعالج إضافة GDS Pro جميع عمليات مسح OCR لجوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة وبيانات المسافرين ونصوص الرحلات محلياً بنسبة 100% داخل متصفح Google Chrome عبر مستندات معزولة (offscreen). تُحفظ فقط التفضيلات غير الحساسة (المظهر، سطر AP الافتراضي للوكالة، والشعار المرفوع) محلياً عبر chrome.storage.local.',
+      },
+      {
+        id: 'gds-ocr-verification',
+        category: 'gds-pro',
+        question: 'من يتحمل مسؤولية التحقق من البيانات المستخرجة عبر OCR قبل إدخالها في GDS؟',
+        answer:
+          'تستخرج تقنية OCR البيانات تلقائياً من جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة، ويجب على موظفي السفر مراجعة والتحقق من جميع الحقول (الأسماء، أرقام الوثائق، تواريخ الميلاد، وتواريخ الانتهاء) قبل إدراجها في نظام GDS أو إصدار التذاكر. تتحمل وكالة السفر وموظفوها وحدهم المسؤولية في حال وجود أي اختلاف في الاسم أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
       },
       {
         id: 'gds-terminals',

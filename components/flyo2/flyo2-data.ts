@@ -197,13 +197,13 @@ export const flyo2BlueprintLayers: Flyo2BlueprintLayer[] = [
     index: '03',
     layer: 'GDS Neural Bridge',
     headline:
-      'Convert passport images and segment text into formatted GDS entries and visual itineraries',
-    legacy: 'Agents manually transcribing passport fields line-by-line into terminal screens',
+      'Convert passport, GCC National ID, and Iqama ID images into formatted GDS entries and visual itineraries',
+    legacy: 'Agents manually transcribing passport, GCC ID, and Iqama fields line-by-line into terminal screens',
     flyo2:
-      'GDS Pro converts passport scans and flight text locally into Amadeus/Sabre SR DOCS entries and shareable visual itinerary cards',
+      'GDS Pro converts passport, GCC National ID, and Iqama ID scans and flight text locally into Amadeus/Sabre SR DOCS entries and shareable visual itinerary cards',
     protocolTitle: 'GDS Pro - Formatted Entry & Card Pipeline',
     protocolLines: [
-      'CAPTURE    Optical passport image & flight segment text parsed locally',
+      'CAPTURE    Passport, GCC National ID, or Iqama ID & segment text parsed locally',
       'AMADEUS    SR DOCS YY HK1-P-SAU-XXXXXXXXX-SAU-DDMMMYY-M-DDMMMYY/P1',
       'SABRE      3DOCS/P/SAU/XXXXXXXXX/SAU/DDMMMYY/M/DDMMMYY/SURNAME/NAME-1.1',
       'ITINERARY  Shareable agency-branded visual itinerary card export',
@@ -286,16 +286,16 @@ export const flyo2Solutions: Flyo2Solution[] = [
     category: 'Automation & APIs',
     timeline: '1–2 week rollout',
     title: 'GDS & Agency Workflow Integration',
-    summary: 'GDS Pro passport-to-GDS conversion, visual itinerary cards, and API bridges.',
+    summary: 'GDS Pro passport, GCC ID & Iqama scanning, visual itinerary cards, and API bridges.',
     description:
-      'Power daily agency desks with GDS Pro—converting passport images and flight segment text into formatted GDS booking entries and shareable visual itinerary cards.',
+      'Power daily agency desks with GDS Pro—converting passport, GCC National ID, and Iqama ID images plus flight segment text into formatted GDS booking entries and shareable visual itinerary cards.',
     specs: [
       { label: 'Desk tool', value: 'GDS Pro - SR DOCS & Cards' },
       { label: 'Interfaces', value: 'REST / XML / SOAP' },
       { label: 'Rollout', value: '1–2 weeks' },
     ],
     deliverables: [
-      'GDS Pro local conversion of passport scans and flight text into formatted GDS booking entries',
+      'GDS Pro local conversion of passport, GCC National ID, and Iqama ID scans into formatted GDS entries',
       'Instant export of shareable, agency-branded visual itinerary cards',
       'Custom REST and XML connector layers for existing mid-office systems',
     ],
@@ -343,7 +343,7 @@ export const flyo2Faqs = [
   {
     question: 'Can FlyO2 integrate into our existing mid-office workflow?',
     answer:
-      'Yes. Through GDS Pro and custom REST/XML bridges, agents convert passport images and segment text into formatted GDS booking entries and shareable visual itinerary cards inside their daily tools.',
+      'Yes. Through GDS Pro and custom REST/XML bridges, agents convert passport, GCC National ID, and Iqama ID images plus segment text into formatted GDS booking entries and shareable visual itinerary cards inside their daily tools.',
   },
 ]
 
@@ -606,16 +606,16 @@ const arContent: Flyo2ContentBundle = {
       category: 'الأتمتة والربط البرمجي',
       timeline: 'تشغيل خلال 1–2 أسبوع',
       title: 'تكامل GDS وأتمتة مسار عمل الوكالة',
-      summary: 'إضافة GDS Pro لتحويل الجوازات والرحلات وبطاقات خط السير وجسور API.',
+      summary: 'إضافة GDS Pro لتحويل الجوازات والهوية الخليجية والإقامة وبطاقات خط السير وجسور API.',
       description:
-        'عزّز إنتاجية موظفي الحجز عبر GDS Pro التي تحوّل صور جوازات السفر ونصوص مقاطع الطيران محلياً إلى أوامر GDS جاهزة وبطاقات خط سير مرئية قابلة للمشاركة.',
+        'عزّز إنتاجية موظفي الحجز عبر GDS Pro التي تحوّل صور جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة ونصوص مقاطع الطيران محلياً إلى أوامر GDS جاهزة وبطاقات خط سير مرئية قابلة للمشاركة.',
       specs: [
         { label: 'أداة المكتب', value: 'GDS Pro - SR DOCS & Cards' },
         { label: 'الواجهات البرمجية', value: 'REST / XML / SOAP' },
         { label: 'مدة التشغيل', value: '1–2 أسبوع' },
       ],
       deliverables: [
-        'تحويل محلي فوري عبر GDS Pro لصور الجوازات ونصوص الرحلات إلى أوامر GDS منسقة',
+        'تحويل محلي فوري عبر GDS Pro لصور الجوازات والهوية الوطنية الخليجية والإقامة إلى أوامر GDS منسقة',
         'تصدير فوري لبطاقات خط سير مرئية تحمل هوية وكالتك للمشاركة مع المسافرين',
         'بناء طبقات ربط REST و XML مخصصة لأنظمة المحاسبة وإدارة المكاتب',
       ],
@@ -702,13 +702,13 @@ const arContent: Flyo2ContentBundle = {
         solutionId: 'gds-workflow',
         index: '03',
         layer: 'جسر GDS الذكي',
-        headline: 'تحويل صور الجوازات ونصوص الرحلات إلى أوامر GDS وبطاقات خط سير مرئية',
-        legacy: 'نسخ بيانات جوازات السفر يدوياً سطراً بسطر داخل شاشات أنظمة التوزيع',
+        headline: 'تحويل صور الجوازات والهوية الخليجية والإقامة إلى أوامر GDS وبطاقات خط سير مرئية',
+        legacy: 'نسخ بيانات الجواز أو الهوية الوطنية أو الإقامة يدوياً سطراً بسطر داخل شاشات أنظمة التوزيع',
         flyo2:
-          'تعالج GDS Pro صور الجوازات ونصوص الرحلات محلياً لإخراج أوامر أماديوس وسيبر وبطاقات خط سير قابلة للمشاركة',
+          'تعالج GDS Pro صور الجوازات والهوية الوطنية الخليجية والإقامة ونصوص الرحلات محلياً لإخراج أوامر أماديوس وسيبر وبطاقات خط سير قابلة للمشاركة',
         protocolTitle: 'GDS Pro - Formatted Entry & Card Pipeline',
         protocolLines: [
-          'CAPTURE    Optical passport image & flight segment text parsed locally',
+          'CAPTURE    Passport, GCC National ID, or Iqama ID & segment text parsed locally',
           'AMADEUS    SR DOCS YY HK1-P-SAU-XXXXXXXXX-SAU-DDMMMYY-M-DDMMMYY/P1',
           'SABRE      3DOCS/P/SAU/XXXXXXXXX/SAU/DDMMMYY/M/DDMMMYY/SURNAME/NAME-1.1',
           'ITINERARY  Shareable agency-branded visual itinerary card export',
@@ -765,7 +765,7 @@ const arContent: Flyo2ContentBundle = {
       {
         question: 'هل يمكن دمج حلول FlyO2 ضمن مسار عمل موظفينا الحالي؟',
         answer:
-          'نعم. من خلال GDS Pro وجسور REST/XML، يحوّل الموظفون صور الجوازات ونصوص الرحلات إلى أوامر GDS منسقة وبطاقات خط سير مرئية بضغطة زر داخل أدواتهم اليومية.',
+          'نعم. من خلال GDS Pro وجسور REST/XML، يحوّل الموظفون صور جوازات السفر والهوية الوطنية الخليجية والإقامة ونصوص الرحلات إلى أوامر GDS منسقة وبطاقات خط سير مرئية بضغطة زر داخل أدواتهم اليومية.',
       },
     ],
   },

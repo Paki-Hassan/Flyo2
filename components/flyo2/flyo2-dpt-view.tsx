@@ -50,7 +50,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
     sections: [
       {
         id: 'roles-of-parties',
-        title: '1. Roles of the Parties',
+        title: 'Roles of the Parties',
         bullets: [
           {
             label: 'Travel Business / Client as Data Controller',
@@ -73,18 +73,18 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
       },
       {
         id: 'gds-pro-architecture',
-        title: '2. GDS Pro Zero-Server Architecture',
+        title: 'GDS Pro Zero-Server Architecture',
         paragraphs: [
           'GDS Pro is engineered so that sensitive traveler data never leaves your local workstation:',
         ],
         bullets: [
           {
             label: '100% Local Browser Processing',
-            text: 'Passport OCR scanning, MRZ parsing, passenger queue formatting, and itinerary card generation execute exclusively inside your local Chrome browser (using isolated offscreen documents and local memory).',
+            text: 'Passport, GCC National ID, and Iqama ID OCR scanning, MRZ parsing, passenger queue formatting, and itinerary card generation execute exclusively inside your local Chrome browser (using isolated offscreen documents and local memory).',
           },
           {
             label: 'No External Transmission',
-            text: 'FlyO2 does not collect, upload, store, or view passport photos, MRZ strings, PNRs, or passenger contact numbers processed inside GDS Pro.',
+            text: 'FlyO2 does not collect, upload, store, or view passport, GCC National ID, or Iqama ID photos, MRZ strings, PNRs, or passenger contact numbers processed inside GDS Pro.',
           },
           {
             label: 'Local Preferences Only',
@@ -94,7 +94,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
       },
       {
         id: 'enterprise-data-handling',
-        title: '3. Enterprise OTA, GDS & Integration Data Handling',
+        title: 'Enterprise OTA, GDS & Integration Data Handling',
         paragraphs: [
           'When you engage FlyO2 to build or integrate an OTA website, GDS/NDC feed, or agency workflow:',
         ],
@@ -115,7 +115,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
       },
       {
         id: 'security-responsibilities',
-        title: '4. Security Responsibilities',
+        title: 'Security Responsibilities',
         bullets: [
           {
             label: 'FlyO2 Safeguards',
@@ -125,15 +125,19 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
             label: 'Client Safeguards',
             text: 'You are responsible for securing your agency workstations, browser profiles, API keys, GDS credentials, and employee access controls in compliance with applicable data protection laws (including Saudi PDPL, GDPR, and aviation security standards).',
           },
+          {
+            label: 'OCR Verification & Liability Disclaimer',
+            text: 'OCR extracts data automatically from passports, GCC National IDs, and Iqama IDs, but travel agents must verify all extracted fields before entering them into the GDS or issuing tickets. Travel agents and agencies remain solely responsible in case of any name mismatch or booking mistake; FlyO2.com is not liable to any travel agent or airline.',
+          },
         ],
       },
       {
         id: 'retention-deletion-breach',
-        title: '5. Data Retention, Deletion & Breach Notification',
+        title: 'Data Retention, Deletion & Breach Notification',
         bullets: [
           {
             label: 'GDS Pro',
-            text: 'Session passport data is ephemeral in browser memory and clears when the session resets; local settings remain on your device until cleared or uninstalled.',
+            text: 'Session passport, GCC National ID, and Iqama ID data is ephemeral in browser memory and clears when the session resets; local settings remain on your device until cleared or uninstalled.',
           },
           {
             label: 'Enterprise Services',
@@ -143,7 +147,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
       },
       {
         id: 'compliance-contact',
-        title: '6. Privacy & Compliance Contact',
+        title: 'Privacy & Compliance Contact',
         paragraphs: [
           'For data protection inquiries, compliance documentation, or enterprise Data Processing Agreements (DPAs), contact Support@flyO2.com or visit https://flyo2.com.',
         ],
@@ -164,7 +168,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
     sections: [
       {
         id: 'roles-of-parties',
-        title: '1. أدوار الأطراف',
+        title: 'أدوار الأطراف',
         bullets: [
           {
             label: 'وكالة السفر / العميل بصفته المتحكم في البيانات',
@@ -187,18 +191,18 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
       },
       {
         id: 'gds-pro-architecture',
-        title: '2. معمارية GDS Pro الخالية من الخوادم',
+        title: 'معمارية GDS Pro الخالية من الخوادم',
         paragraphs: [
           'صُممت إضافة GDS Pro بحيث لا تغادر بيانات المسافرين الحساسة جهاز عملك المحلي أبداً:',
         ],
         bullets: [
           {
             label: 'معالجة محلية 100% داخل المتصفح',
-            text: 'تتم عمليات مسح OCR للجوازات وتحليل MRZ وتنسيق قوائم المسافرين وإنشاء بطاقات خط السير حصرياً داخل متصفح Chrome المحلي (باستخدام مستندات معزولة offscreen وذاكرة محلية).',
+            text: 'تتم عمليات مسح OCR لجوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة وتحليل MRZ وتنسيق قوائم المسافرين وإنشاء بطاقات خط السير حصرياً داخل متصفح Chrome المحلي (باستخدام مستندات معزولة offscreen وذاكرة محلية).',
           },
           {
             label: 'لا يوجد إرسال خارجي',
-            text: 'لا تجمع FlyO2 ولا ترفع ولا تخزن ولا تطلع على صور الجوازات أو نصوص MRZ أو أرقام الحجز PNR أو أرقام تواصل المسافرين المعالجة داخل GDS Pro.',
+            text: 'لا تجمع FlyO2 ولا ترفع ولا تخزن ولا تطلع على صور جوازات السفر أو الهوية الوطنية الخليجية أو الإقامة أو نصوص MRZ أو أرقام الحجز PNR أو أرقام تواصل المسافرين المعالجة داخل GDS Pro.',
           },
           {
             label: 'التفضيلات المحلية فقط',
@@ -208,7 +212,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
       },
       {
         id: 'enterprise-data-handling',
-        title: '3. التعامل مع البيانات في مشاريع OTA و GDS والتكامل',
+        title: 'التعامل مع البيانات في مشاريع OTA و GDS والتكامل',
         paragraphs: [
           'عند التعاقد مع FlyO2 لبناء أو ربط موقع OTA أو تغذية GDS/NDC أو أتمتة سير عمل الوكالة:',
         ],
@@ -229,7 +233,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
       },
       {
         id: 'security-responsibilities',
-        title: '4. المسؤوليات الأمنية',
+        title: 'المسؤوليات الأمنية',
         bullets: [
           {
             label: 'ضوابط FlyO2',
@@ -239,15 +243,19 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
             label: 'ضوابط العميل',
             text: 'أنت مسؤول عن تأمين أجهزة الوكالة وملفات المتصفح ومفاتيح API وبيانات اعتماد GDS وصلاحيات الموظفين بما يتوافق مع أنظمة حماية البيانات المعمول بها (بما في ذلك نظام حماية البيانات الشخصية السعودي PDPL و GDPR ومعايير أمن الطيران).',
           },
+          {
+            label: 'التحقق من بيانات OCR وإخلاء المسؤولية',
+            text: 'تستخرج تقنية OCR البيانات تلقائياً من جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة، ويجب على موظفي السفر التحقق من جميع الحقول المستخرجة قبل إدخالها في نظام GDS أو إصدار التذاكر. تتحمل وكالة السفر وموظفوها وحدهم المسؤولية الكاملة في حال أي عدم تطابق في الاسم أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
+          },
         ],
       },
       {
         id: 'retention-deletion-breach',
-        title: '5. حفظ البيانات وحذفها والإبلاغ عن الحوادث',
+        title: 'حفظ البيانات وحذفها والإبلاغ عن الحوادث',
         bullets: [
           {
             label: 'إضافة GDS Pro',
-            text: 'بيانات الجوازات أثناء الجلسة مؤقتة في ذاكرة المتصفح وتُمسح عند إعادة تعيين الجلسة، بينما تبقى الإعدادات المحلية على جهازك حتى مسحها أو إزالة الإضافة.',
+            text: 'بيانات الجوازات والهوية الوطنية الخليجية والإقامة أثناء الجلسة مؤقتة في ذاكرة المتصفح وتُمسح عند إعادة تعيين الجلسة، بينما تبقى الإعدادات المحلية على جهازك حتى مسحها أو إزالة الإضافة.',
           },
           {
             label: 'خدمات المؤسسات',
@@ -257,7 +265,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
       },
       {
         id: 'compliance-contact',
-        title: '6. التواصل للخصوصية والامتثال',
+        title: 'التواصل للخصوصية والامتثال',
         paragraphs: [
           'لاستفسارات حماية البيانات أو وثائق الامتثال أو اتفاقيات معالجة البيانات للمؤسسات (DPAs)، يرجى التواصل عبر Support@flyO2.com أو زيارة https://flyo2.com.',
         ],

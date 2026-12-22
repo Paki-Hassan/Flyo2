@@ -3,8 +3,28 @@
 import { useEffect, useState } from 'react'
 import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, CheckCircle2, Mail } from 'lucide-react'
-import otaHeroImg from '@/src/assets/images/gcc_ota_hero_1797839753835.jpg'
+import {
+  ArrowLeft,
+  ArrowRight,
+  BarChart3,
+  Building2,
+  CheckCircle2,
+  Clock,
+  Coins,
+  CreditCard,
+  GitBranch,
+  Languages,
+  Layers,
+  Mail,
+  ScanText,
+  ShieldCheck,
+  Target,
+  Terminal,
+  TrendingUp,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
+import otaHeroImg from '@/src/assets/images/gcc_ota_hero_jeddah_cities.jpg'
 import otaPlatformImg from '@/src/assets/images/gcc_ota_platform_ruh_jed.jpg'
 import gdsHeroImg from '@/src/assets/images/gds_workflow_flyo2.jpg'
 import gdsDeskImg from '@/src/assets/images/gcc_gds_desk_amadeus_ext.jpg'
@@ -25,6 +45,13 @@ export type Flyo2HeaderSlug =
   | 'iata-setup'
   | 'digital-marketing'
 
+const solutionSpecIcons: Record<Flyo2HeaderSlug, LucideIcon[]> = {
+  'ota-solutions': [Clock, Layers, Coins, Languages],
+  'gds-pro': [Terminal, ScanText, ShieldCheck, Users],
+  'iata-setup': [GitBranch, Clock, Building2, CreditCard],
+  'digital-marketing': [Target, Languages, TrendingUp, BarChart3],
+}
+
 interface SolutionVisual {
   image: StaticImageData
   alt: string
@@ -36,10 +63,17 @@ interface SolutionBullet {
   text: string
 }
 
+interface SolutionCard {
+  badge?: string
+  title: string
+  description: string
+}
+
 interface SolutionSection {
   id: string
   title: string
   body: string[]
+  cards?: SolutionCard[]
   bullets?: Array<string | SolutionBullet>
   note?: { label: string; text: string }
   visual?: SolutionVisual
@@ -59,6 +93,7 @@ interface SolutionLocaleContent {
   ctaHeading: string
   ctaLead: string
   ctaButton: string
+  secondaryCta?: { label: string; href: string }
   supportButton: string
 }
 
@@ -87,7 +122,7 @@ const solutionPageCopy: Record<
       sections: [
         {
           id: 'storefront',
-          title: '01. Branded Storefront Architecture',
+          title: 'Branded Storefront Architecture',
           body: [
             'Expand your reach beyond walk-in clients with a high-speed travel portal that runs 100% under your own domain and visual identity—never redirecting travelers to generic third-party templates.',
             'Every search, fare-rule view, traveler form, and checkout screen supports full bilingual English (LTR) and Arabic (RTL) experiences out of the box.',
@@ -100,7 +135,7 @@ const solutionPageCopy: Record<
         },
         {
           id: 'inventory',
-          title: '02. Unified Flight, Stay, Ride & Activity Inventory',
+          title: 'Unified Flight, Stay, Ride & Activity Inventory',
           body: [
             'Connect directly to Amadeus, Sabre, and Travelport alongside modern airline NDC feeds, global hotel inventory, airport transfers, and curated tours—all without managing complex vendor integrations yourself.',
             'Our unified search engine merges published, private, and negotiated agency fares into a single fast results page with configurable profit margins.',
@@ -118,7 +153,7 @@ const solutionPageCopy: Record<
         },
         {
           id: 'payments-ticketing',
-          title: '03. Regional Payments, Mid-Office & Automated Ticketing',
+          title: 'Regional Payments, Mid-Office & Automated Ticketing',
           body: [
             'Accept Mada, Visa, Mastercard, and Apple Pay with built-in fraud screening and instant payment confirmation.',
             'Once payment clears, automated ticketing rules issue e-tickets, deliver branded itinerary receipts, and sync booking records straight to your counter team’s mid-office dashboard.',
@@ -131,7 +166,7 @@ const solutionPageCopy: Record<
         },
         {
           id: 'rollout',
-          title: '04. Deployment Roadmap & Deliverables',
+          title: 'Deployment Roadmap & Deliverables',
           body: [
             'Most traditional agencies go live in 3 to 5 weeks—moving smoothly from credential setup through certification, end-to-end testing, and production launch.',
           ],
@@ -168,7 +203,7 @@ const solutionPageCopy: Record<
       sections: [
         {
           id: 'storefront',
-          title: '01. واجهة حجز بهوية وكالتك الكاملة',
+          title: 'واجهة حجز بهوية وكالتك الكاملة',
           body: [
             'وسّع نطاق وصولك خارج عملاء الفرع عبر بوابة سفر فائقة السرعة تعمل بالكامل على نطاقك وهويتك البصرية دون تحويل المسافرين إلى قوالب خارجية تقليدية.',
             'تدعم جميع شاشات البحث وتفاصيل الأسعار وبيانات المسافرين والدفع اللغتين العربية (RTL) والإنجليزية بشكل أصيل.',
@@ -181,7 +216,7 @@ const solutionPageCopy: Record<
         },
         {
           id: 'inventory',
-          title: '02. مخزون موحد للطيران والفنادق والمواصلات والأنشطة',
+          title: 'مخزون موحد للطيران والفنادق والمواصلات والأنشطة',
           body: [
             'ربط مباشر مع أماديوس وسيبر وترافلبورت إلى جانب واجهات NDC للخطوط الجوية ومزودي الفنادق والنقل من المطار والجولات السياحية دون عناء إدارة التكاملات المعقدة.',
             'يوحد محرك البحث الأسعار المنشورة والخاصة وأسعار الوكالة المتفاوض عليها في صفحة نتائج واحدة سريعة مع هوامش ربح مرنة.',
@@ -199,7 +234,7 @@ const solutionPageCopy: Record<
         },
         {
           id: 'payments-ticketing',
-          title: '03. المدفوعات الإقليمية والمكتب الأوسط وإصدار التذاكر الآلي',
+          title: 'المدفوعات الإقليمية والمكتب الأوسط وإصدار التذاكر الآلي',
           body: [
             'قبول المدفوعات عبر مدى وفيزا وماستركارد و Apple Pay مع فحص احتيال مدمج وتأكيد فوري للدفع.',
             'بمجرد تأكيد الدفع، تُصدر التذاكر الإلكترونية آلياً وتُرسل إيصالات خط السير بهوية وكالتك وتُزامن الحجوزات مباشرة مع لوحة المكتب الأوسط لفريقك.',
@@ -212,7 +247,7 @@ const solutionPageCopy: Record<
         },
         {
           id: 'rollout',
-          title: '04. خارطة الإطلاق ومخرجات المشروع',
+          title: 'خارطة الإطلاق ومخرجات المشروع',
           body: [
             'تنطلق معظم الوكالات التقليدية إلى التشغيل المباشر خلال 3 إلى 5 أسابيع—بانتقال سلس من إعداد بيانات الربط إلى الاعتماد والاختبار الشامل والإطلاق الفعلي.',
           ],
@@ -234,8 +269,8 @@ const solutionPageCopy: Record<
     en: {
       backToHome: 'Back to Flyo2.com',
       eyebrow: 'FlyO2.com — Google Chrome Extension & Desk Automation',
-      title: 'GDS Pro — One-Click Passport Automation & ADM Prevention',
-      lead: 'Eliminate manual typing errors, name-correction fees, and missing SSR contact ADMs. Scan passport MRZs into Amadeus (1A) and Sabre (1S) commands and generate multi-language itinerary cards—100% locally inside Chrome.',
+      title: 'GDS Pro — Passport, GCC National ID & Iqama Automation',
+      lead: 'Eliminate manual typing errors, name-correction fees, and missing SSR contact ADMs. Scan passports, GCC National IDs, and Iqama IDs into Amadeus (1A) and Sabre (1S) commands and generate multi-language itinerary cards—100% locally inside Chrome.',
       heroPrimaryCta: {
         label: 'Add to Chrome — Free',
         href: '/get-started?solution=gds-workflow',
@@ -247,13 +282,13 @@ const solutionPageCopy: Record<
       },
       heroVisual: {
         image: gdsHeroImg,
-        alt: 'GDS Pro passport scanner reading a Saudi passport into Amadeus and Sabre terminals',
-        caption: 'Instant Saudi & international passport OCR straight into Amadeus & Sabre',
+        alt: 'GDS Pro document scanner reading a Saudi passport, GCC National ID, or Iqama ID into Amadeus and Sabre terminals',
+        caption: 'Instant passport, GCC National ID & Iqama ID OCR straight into Amadeus & Sabre',
       },
       tocLabel: 'On This Page',
       specs: [
         { label: 'GDS', value: 'Amadeus (1A) / Sabre (1S)' },
-        { label: 'Compliance', value: 'ADM & APIS Safeguards' },
+        { label: 'Documents', value: 'Passport, GCC ID & Iqama' },
         { label: 'Privacy', value: '100% Local (Zero Server)' },
         {
           label: 'Queue',
@@ -264,19 +299,19 @@ const solutionPageCopy: Record<
       sections: [
         {
           id: 'live-demo',
-          title: '01. Interactive Passport Scanner & Family Queue (P1–P9)',
+          title: 'Interactive Document Scanner & Family Queue (P1–P9)',
           body: [
-            "Drag, drop, paste (Ctrl+V), or upload passport photos directly inside Chrome's native side panel or floating overlay to extract passenger names, passport numbers, nationality, date of birth, and expiry dates in seconds.",
+            "Drag, drop, paste (Ctrl+V), or upload passport, GCC National ID, or Iqama ID photos directly inside Chrome's native side panel or floating overlay to extract passenger names, document numbers, nationality, date of birth, and expiry dates in seconds.",
             'Manage families and group bookings of up to 9 passengers (P1–P9) in a single session with automatic Adult (ADT), Child (CHD), and Infant (INF) passenger-type formatting.',
           ],
           bullets: [
             {
-              label: 'Instant MRZ Recognition',
-              text: 'Reads the 2-line passport Machine Readable Zone locally with clear field-by-field preview (Surname / Given Name, Passport No, Nationality ISO, DOB, Expiry).',
+              label: 'Instant OCR & MRZ Recognition',
+              text: 'Reads passport MRZ zones, GCC National IDs, and Iqama IDs locally with clear field-by-field preview (Surname / Given Name, Document No, Nationality ISO, DOB, Expiry).',
             },
             {
               label: 'Smart Validation Alerts',
-              text: 'Automatically flags expired passports and checks infant (INF) age thresholds before you issue a ticket.',
+              text: 'Automatically flags expired documents and checks infant (INF) age thresholds before you issue a ticket.',
             },
             {
               label: 'Flexible Workspace Modes',
@@ -286,15 +321,15 @@ const solutionPageCopy: Record<
         },
         {
           id: 'adm-prevention',
-          title: '02. Reduce Airline ADMs & Name-Correction Penalties',
+          title: 'Reduce Airline ADMs & Name-Correction Penalties',
           body: [
-            'Manual typing under counter pressure is one of the leading causes of misspelled passenger names, invalid passport numbers, missing CTCM/CTCE contact lines, and infant age mismatches—triggering costly airline Agency Debit Memos (ADMs) and ticket reissue penalties.',
-            'GDS Pro standardizes and validates critical passenger data directly from the passport MRZ before entry into your terminal:',
+            'Manual typing under counter pressure is one of the leading causes of misspelled passenger names, invalid passport or ID numbers, missing CTCM/CTCE contact lines, and infant age mismatches—triggering costly airline Agency Debit Memos (ADMs) and ticket reissue penalties.',
+            'GDS Pro standardizes and highlights critical passenger data extracted from passports, GCC National IDs, and Iqama IDs before entry into your terminal:',
           ],
           bullets: [
             {
-              label: 'Exact MRZ Name & Document Parsing',
-              text: 'Captures exact ICAO MRZ spelling and document numbers to prevent manual typo ADMs and denied-boarding discrepancies.',
+              label: 'Structured Name & Document Parsing',
+              text: 'Captures spelling and document numbers from passports, GCC National IDs, and Iqama IDs to help reduce manual typing errors and denied-boarding discrepancies.',
             },
             {
               label: 'IATA Resolution 830d Contact Compliance',
@@ -302,21 +337,21 @@ const solutionPageCopy: Record<
             },
             {
               label: 'Pre-Insertion Command Preview',
-              text: 'Lets agents visually verify the exact NM1 / SR DOCS / 3DOCS syntax side-by-side with the scanned passport data before clicking insert.',
+              text: 'Lets agents visually verify the exact NM1 / SR DOCS / 3DOCS syntax side-by-side with the scanned passport, GCC National ID, or Iqama ID data before clicking insert.',
             },
           ],
         },
         {
           id: 'gds-commands',
-          title: '03. Amadeus (1A) & Sabre (1S) Commands & SSR Contacts',
+          title: 'Amadeus (1A) & Sabre (1S) Commands & SSR Contacts',
           body: [
             'Switch seamlessly between Amadeus (1A) and Sabre (1S) syntax with one click—or let GDS Pro auto-detect your active GDS tab—to inject Name, APIS, and Contact entries directly into your booking screen.',
             'Select from 110+ airlines with visual carrier badges (SV, EK, QR, EY, FZ, TK, LH, BA, SQ, plus YY All Airlines Broadcast) or enter any two-letter IATA code.',
           ],
           visual: {
             image: gdsDeskImg,
-            alt: 'Travel desk agent scanning a passport into Amadeus Selling Platform Connect with GDS Pro',
-            caption: 'Desk-ready passport reader & one-click passenger insertion',
+            alt: 'Travel desk agent scanning a passport, GCC National ID, or Iqama ID into Amadeus Selling Platform Connect with GDS Pro',
+            caption: 'Desk-ready passport, GCC National ID & Iqama ID reader with one-click insertion',
           },
           bullets: [
             {
@@ -335,7 +370,7 @@ const solutionPageCopy: Record<
         },
         {
           id: 'itinerary-cards',
-          title: '04. Visual Multi-Language PNG Itinerary Cards',
+          title: 'Visual Multi-Language PNG Itinerary Cards',
           body: [
             'Paste raw GDS flight segments to generate crisp, client-ready PNG itinerary cards in Light, Dark, or Green themes across 5 languages—English, Arabic, Urdu, Malayalam, and Bengali.',
             'Send professional visual itineraries to passengers in seconds without exposing internal cryptic GDS codes.',
@@ -357,14 +392,14 @@ const solutionPageCopy: Record<
         },
         {
           id: 'local-privacy',
-          title: '05. 100% Local Browser Privacy & Non-Affiliation',
+          title: '100% Local Browser Privacy & Non-Affiliation',
           body: [
-            "Built specifically for travel agency data security: all passport images, MRZ fields, and flight segments are processed 100% locally inside your Google Chrome browser using Chrome's side panel and isolated offscreen OCR.",
+            "Built specifically for travel agency data security: all passport, GCC National ID, and Iqama ID images, MRZ fields, and flight segments are processed 100% locally inside your Google Chrome browser using Chrome's side panel and isolated offscreen OCR.",
           ],
           bullets: [
             {
               label: 'Zero External Server Transmission',
-              text: 'No passport photos, MRZ strings, PNRs, or passenger contact details are ever uploaded, transmitted, logged, or stored on external servers.',
+              text: 'No passport, GCC National ID, or Iqama ID photos, MRZ strings, PNRs, or passenger contact details are ever uploaded, transmitted, logged, or stored on external servers.',
             },
             {
               label: 'Local Preferences Only',
@@ -390,8 +425,8 @@ const solutionPageCopy: Record<
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
       eyebrow: 'FlyO2.com — إضافة Google Chrome وأتمتة المكتب',
-      title: 'GDS Pro — أتمتة الجوازات بنقرة واحدة ومنع غرامات ADM',
-      lead: 'تخلّص من أخطاء الإدخال اليدوي ورسوم تعديل الأسماء وغرامات ADM الناتجة عن نقص بيانات التواصل SSR. امسح سطر MRZ من الجواز إلى أوامر أماديوس (1A) وسيبر (1S) وأنشئ بطاقات خط سير متعددة اللغات—محلياً 100% داخل Chrome.',
+      title: 'GDS Pro — أتمتة الجوازات والهوية الوطنية الخليجية والإقامة',
+      lead: 'تخلّص من أخطاء الإدخال اليدوي ورسوم تعديل الأسماء وغرامات ADM الناتجة عن نقص بيانات التواصل SSR. امسح جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة إلى أوامر أماديوس (1A) وسيبر (1S) وأنشئ بطاقات خط سير متعددة اللغات—محلياً 100% داخل Chrome.',
       heroPrimaryCta: {
         label: 'أضف إلى Chrome — مجاناً',
         href: '/ar/get-started?solution=gds-workflow',
@@ -403,13 +438,13 @@ const solutionPageCopy: Record<
       },
       heroVisual: {
         image: gdsHeroImg,
-        alt: 'ماسح الجوازات في GDS Pro يقرأ جواز السفر السعودي ويرسله إلى أماديوس وسيبر',
-        caption: 'مسح فوري لجواز السفر السعودي والدولي وإدراج مباشر في أماديوس وسيبر',
+        alt: 'ماسح الوثائق في GDS Pro يقرأ جواز السفر السعودي أو الهوية الوطنية الخليجية أو الإقامة ويرسلها إلى أماديوس وسيبر',
+        caption: 'مسح فوري للجوازات والهوية الوطنية الخليجية والإقامة وإدراج مباشر في أماديوس وسيبر',
       },
       tocLabel: 'محتويات الصفحة',
       specs: [
         { label: 'الأنظمة', value: 'Amadeus (1A) / Sabre (1S)' },
-        { label: 'الامتثال', value: 'حماية ADM و APIS' },
+        { label: 'الوثائق', value: 'الجواز والهوية والإقامة' },
         { label: 'الخصوصية', value: 'محلي 100% (دون خوادم)' },
         {
           label: 'الطابور',
@@ -420,19 +455,19 @@ const solutionPageCopy: Record<
       sections: [
         {
           id: 'live-demo',
-          title: '01. ماسح الجوازات التفاعلي وقائمة العائلة (P1–P9)',
+          title: 'ماسح الوثائق التفاعلي وقائمة العائلة (P1–P9)',
           body: [
-            'اسحب أو أفلت أو الصق (Ctrl+V) أو ارفع صور الجوازات مباشرة داخل اللوحة الجانبية الأصلية لمتصفح Chrome أو النافذة العائمة لاستخراج أسماء المسافرين وأرقام الجوازات والجنسية وتاريخ الميلاد والانتهاء خلال ثوانٍ.',
+            'اسحب أو أفلت أو الصق (Ctrl+V) أو ارفع صور جوازات السفر أو الهوية الوطنية الخليجية أو بطاقة الإقامة مباشرة داخل اللوحة الجانبية الأصلية لمتصفح Chrome أو النافذة العائمة لاستخراج أسماء المسافرين وأرقام الوثائق والجنسية وتاريخ الميلاد والانتهاء خلال ثوانٍ.',
             'أدر حجوزات العائلات والمجموعات حتى 9 مسافرين (P1–P9) في جلسة واحدة مع تنسيق تلقائي لنوع المسافر: بالغ (ADT)، طفل (CHD)، رضيع (INF).',
           ],
           bullets: [
             {
-              label: 'قراءة فورية لسطر MRZ',
-              text: 'يقرأ المنطقة المقروءة آلياً المكونة من سطرين محلياً مع معاينة واضحة لكل حقل (اللقب / الاسم الأول، رقم الجواز، رمز الجنسية ISO، تاريخ الميلاد، الانتهاء).',
+              label: 'قراءة فورية عبر OCR و MRZ',
+              text: 'يقرأ المنطقة المقروءة آلياً للجوازات وبطاقات الهوية الوطنية الخليجية والإقامة محلياً مع معاينة واضحة لكل حقل (اللقب / الاسم الأول، رقم الوثيقة، رمز الجنسية ISO، تاريخ الميلاد، الانتهاء).',
             },
             {
               label: 'تنبيهات تحقق ذكية',
-              text: 'يكتشف الجوازات المنتهية تلقائياً ويتحقق من حدود عمر الرضيع (INF) قبل إصدار التذكرة.',
+              text: 'يكتشف الوثائق المنتهية تلقائياً ويتحقق من حدود عمر الرضيع (INF) قبل إصدار التذكرة.',
             },
             {
               label: 'أوضاع عمل مرنة',
@@ -442,15 +477,15 @@ const solutionPageCopy: Record<
         },
         {
           id: 'adm-prevention',
-          title: '02. تقليل غرامات ADM ورسوم تعديل الأسماء',
+          title: 'تقليل غرامات ADM ورسوم تعديل الأسماء',
           body: [
-            'يُعد الإدخال اليدوي تحت ضغط العمل من أبرز أسباب الأخطاء الإملائية في الأسماء وأرقام الجوازات ونقص أسطر التواصل CTCM/CTCE وتعارض أعمار الرضع—ما يؤدي إلى غرامات ADM مكلفة ورسوم إعادة إصدار التذاكر.',
-            'يوحّد GDS Pro ويتحقق من بيانات المسافرين الحساسة مباشرة من سطر MRZ قبل إدراجها في المحطة:',
+            'يُعد الإدخال اليدوي تحت ضغط العمل من أبرز أسباب الأخطاء الإملائية في الأسماء وأرقام الجوازات والهويات والإقامة ونقص أسطر التواصل CTCM/CTCE وتعارض أعمار الرضع—ما يؤدي إلى غرامات ADM مكلفة ورسوم إعادة إصدار التذاكر.',
+            'يوحّد GDS Pro بيانات المسافرين المستخرجة من جوازات السفر والهوية الوطنية الخليجية والإقامة قبل إدراجها في المحطة:',
           ],
           bullets: [
             {
-              label: 'قراءة دقيقة للاسم ورقم الوثيقة من MRZ',
-              text: 'يلتقط التهجئة الرسمية وفق معيار ICAO وأرقام الجوازات لمنع غرامات الأخطاء الإملائية ومشكلات رفض الصعود.',
+              label: 'استخراج منظم للاسم ورقم الوثيقة',
+              text: 'يلتقط التهجئة وأرقام الوثائق من الجوازات والهوية الوطنية الخليجية والإقامة للمساعدة في تقليل أخطاء النسخ ومشكلات رفض الصعود.',
             },
             {
               label: 'الامتثال لقرار IATA رقم 830d لبيانات التواصل',
@@ -458,21 +493,21 @@ const solutionPageCopy: Record<
             },
             {
               label: 'معاينة الأوامر قبل الإدراج',
-              text: 'يتيح للموظف التحقق بصرياً من صيغة NM1 / SR DOCS / 3DOCS الدقيقة بجانب بيانات الجواز الممسوح قبل النقر على إدراج.',
+              text: 'يتيح للموظف التحقق بصرياً من صيغة NM1 / SR DOCS / 3DOCS الدقيقة بجانب بيانات الجواز أو الهوية الوطنية الخليجية أو الإقامة الممسوحة قبل النقر على إدراج.',
             },
           ],
         },
         {
           id: 'gds-commands',
-          title: '03. أوامر أماديوس (1A) وسيبر (1S) وبيانات التواصل SSR',
+          title: 'أوامر أماديوس (1A) وسيبر (1S) وبيانات التواصل SSR',
           body: [
             'بدّل بسلاسة بين صيغة أماديوس (1A) وسيبر (1S) بنقرة واحدة—أو دع GDS Pro يكتشف تبويب GDS النشط تلقائياً—لإدراج بيانات الاسم و APIS والتواصل مباشرة في شاشة الحجز.',
             'اختر من أكثر من 110 شركة طيران بشارات مرئية (SV, EK, QR, EY, FZ, TK, LH, BA, SQ إضافة إلى YY لجميع الشركات) أو أدخل أي رمز IATA مكوّن من حرفين.',
           ],
           visual: {
             image: gdsDeskImg,
-            alt: 'موظف حجز يستخدم نظام أماديوس مع إضافة GDS Pro وقارئ الجوازات',
-            caption: 'سير عمل فوري من قارئ الجوازات وإضافة GDS Pro إلى شاشة أماديوس',
+            alt: 'موظف حجز يستخدم نظام أماديوس مع إضافة GDS Pro وقارئ الجوازات والهوية الوطنية الخليجية والإقامة',
+            caption: 'سير عمل فوري لقراءة الجوازات والهوية الخليجية والإقامة وإدراجها في أماديوس',
           },
           bullets: [
             {
@@ -491,7 +526,7 @@ const solutionPageCopy: Record<
         },
         {
           id: 'itinerary-cards',
-          title: '04. بطاقات خط سير PNG مرئية بـ 5 لغات',
+          title: 'بطاقات خط سير PNG مرئية بـ 5 لغات',
           body: [
             'الصق مقاطع الرحلة الخام من نظام GDS لتوليد بطاقات PNG واضحة وجاهزة للعميل بالثيم الفاتح أو الداكن أو الأخضر عبر 5 لغات—الإنجليزية والعربية والأردو والمالايالامية والبنغالية.',
             'أرسل خطوط سير مرئية احترافية للمسافرين خلال ثوانٍ دون إظهار رموز GDS المعقدة.',
@@ -513,14 +548,14 @@ const solutionPageCopy: Record<
         },
         {
           id: 'local-privacy',
-          title: '05. خصوصية ومعالجة محلية 100% وعدم الارتباط الرسمي',
+          title: 'خصوصية ومعالجة محلية 100% وعدم الارتباط الرسمي',
           body: [
-            'مصمم خصيصاً لأمن بيانات وكالات السفر: تُعالج جميع صور الجوازات وحقول MRZ ومقاطع الرحلة محلياً 100% داخل متصفح Google Chrome باستخدام اللوحة الجانبية ومعالجة OCR المعزولة.',
+            'مصمم خصيصاً لأمن بيانات وكالات السفر: تُعالج جميع صور الجوازات والهوية الوطنية الخليجية والإقامة وحقول MRZ ومقاطع الرحلة محلياً 100% داخل متصفح Google Chrome باستخدام اللوحة الجانبية ومعالجة OCR المعزولة.',
           ],
           bullets: [
             {
               label: 'عدم إرسال أي بيانات لخوادم خارجية',
-              text: 'لا يتم رفع أو إرسال أو تسجيل أو تخزين أي صور جوازات أو نصوص MRZ أو رموز PNR أو أرقام تواصل على خوادم خارجية مطلقاً.',
+              text: 'لا يتم رفع أو إرسال أو تسجيل أو تخزين أي صور جوازات أو هوية وطنية خليجية أو إقامة أو نصوص MRZ أو رموز PNR أو أرقام تواصل على خوادم خارجية مطلقاً.',
             },
             {
               label: 'تفضيلات محلية فقط',
@@ -547,64 +582,165 @@ const solutionPageCopy: Record<
   'iata-setup': {
     en: {
       backToHome: 'Back to Flyo2.com',
-      eyebrow: 'FlyO2.com - Accredited BSP Settlement & GDS Contracts',
-      title: 'Pre-Paid IATA (EasyPay) Setup & BSP Liquidity',
-      lead: 'Unlock direct IATA BSP ticketing using a pre-funded pay-as-you-go wallet—eliminating heavy multi-month bank guarantees while keeping full financial control.',
+      eyebrow: 'FlyO2.com — Accreditation, Licensing & BSP Settlement',
+      title: 'IATA Setup — GoLite, Go Standard & Non-IATA Pathways',
+      lead: 'End-to-end onboarding for KSA and GCC travel agencies covering Ministry of Commerce, Tourism License, and ZATCA setup—plus IATA GoLite (EasyPay), Go Standard, Non-IATA options, and direct introductions to reliable IATA accounting systems supporting AMEX and other payment gateways.',
       heroVisual: {
         image: iataHeroImg,
-        alt: 'IATA EasyPay pre-paid BSP settlement emblem on dark obsidian backdrop',
-        caption: 'Pay-as-you-go IATA EasyPay wallet for direct BSP ticketing',
+        alt: 'IATA accreditation and BSP settlement pathways on dark obsidian backdrop',
+        caption: 'GoLite (EasyPay), Go Standard & Non-IATA agency accreditation pathways',
       },
-      tocLabel: 'On this page',
+      tocLabel: 'On This Page',
       specs: [
-        { label: 'Funding', value: 'Pay-As-You-Go' },
+        { label: 'Tracks', value: 'GoLite / Go Standard / Non-IATA' },
         { label: 'Verification', value: '7–12 Weeks' },
-        { label: 'Guarantee', value: 'None Required' },
-        { label: 'GDS Pairing', value: 'Amadeus / Sabre' },
+        { label: 'Licensing', value: 'MOCI / Tourism / ZATCA' },
+        { label: 'Gateways', value: 'AMEX & IATA Accounting' },
       ],
       sections: [
         {
-          id: 'easypay-model',
-          title: '01. Pay-As-You-Go BSP Without Capital Lockup',
+          id: 'accreditation-tracks',
+          title: 'Accreditation Tracks: GoLite, Go Standard & Non-IATA',
           body: [
-            'Traditional IATA accreditation often immobilizes substantial agency liquidity inside bank guarantees. IATA EasyPay replaces heavy collateral with an agile pre-funded wallet.',
-            'Your agency retains full working capital flexibility while issuing airline tickets directly across BSP markets.',
+            'Choose the right ticketing and settlement model based on your agency stage, working capital preference, and projected monthly airline volume.',
           ],
-          bullets: [
-            'Zero multi-month bank guarantee lockup required',
-            'Immediate BSP ticket issuance upon wallet funding',
-            'Reduced financial risk and cleaner cash-flow management',
+          cards: [
+            {
+              badge: 'Pre-Paid BSP',
+              title: 'IATA — GoLite',
+              description:
+                'Ideal for new and growing agencies using IATA EasyPay (pay-as-you-go pre-funded wallet) to issue direct BSP tickets without locking heavy bank guarantees.',
+            },
+            {
+              badge: 'Full Accreditation',
+              title: 'IATA — Go Standard',
+              description:
+                'Full IATA BSP accreditation with standard remittance cycles and financial security, suited for established agencies scaling high-volume ticketing.',
+            },
+            {
+              badge: 'Fast Launch',
+              title: 'Non-IATA',
+              description:
+                'Launch operations rapidly without full IATA accreditation through approved ticketing partners and consolidators while keeping your own customer brand.',
+            },
           ],
         },
         {
-          id: 'onboarding-filing',
-          title: '02. Eligibility Audit & IATA Portal Filing',
+          id: 'required-documents',
+          title: 'Required Documents & Readiness Checklist',
           body: [
-            'We guide your travel agency through every step of IATA EasyPay eligibility checks, corporate documentation preparation, and portal filing over a typical 7 to 12 week verification window.',
+            'We audit and organize every required corporate, banking, PCI, and staff-certification file prior to portal submission to minimize rejections and delays.',
           ],
           bullets: [
-            'Pre-filing corporate and financial compliance checklist',
-            'Step-by-step IATA Customer Portal submission guidance',
-            'Coordination until EasyPay wallet activation is live',
+            {
+              label: 'Amadeus Selling Contract (GDS)',
+              text: 'Active Amadeus GDS agreement linking your office to airline reservation and ticketing inventory.',
+            },
+            {
+              label: 'Two Certified Agents',
+              text: 'At least two qualified travel staff holding recognized airline or GDS ticketing credentials.',
+            },
+            {
+              label: 'Recent GDS Certification (6 Months)',
+              text: 'Valid GDS course certificates issued within the last 6 months for qualifying agents.',
+            },
+            {
+              label: 'Endorsement Letter from Training Institution',
+              text: 'Official confirmation letter from the accredited training provider verifying agent completion.',
+            },
+            {
+              label: 'PCI DSS Compliance',
+              text: 'Security compliance documentation required for agencies handling card-based airline payments.',
+            },
+            {
+              label: 'Tourism License',
+              text: 'Valid Travel Agent License issued by the Ministry of Tourism.',
+            },
+            {
+              label: 'Company Shares Information',
+              text: 'Articles of Association or shareholder structure showing ownership percentages.',
+            },
+            {
+              label: 'Company C.R. & VAT Certificate',
+              text: 'Active Commercial Registration (C.R.) and ZATCA VAT registration certificate.',
+            },
+            {
+              label: 'Bank Information & National Address',
+              text: 'Official corporate IBAN/bank letter paired with registered National Address details.',
+            },
+            {
+              label: 'Recent Company Bank Statement',
+              text: 'Up-to-date corporate bank statement verifying active operating funds.',
+            },
+            {
+              label: 'Owner National ID',
+              text: 'Valid National ID (or authorized signatory identification) matching the Commercial Registration.',
+            },
+            {
+              label: 'Ministry of Commerce Registration',
+              text: 'Official Ministry of Commerce registration certificate covering your main office or branch.',
+            },
           ],
         },
         {
-          id: 'controls-reconciliation',
-          title: '03. Daily Controls & Finance Reconciliation',
+          id: 'ksa-licensing',
+          title: 'KSA Government Licensing & Registrations',
           body: [
-            'Configure wallet top-up routines, daily ticketing thresholds, and structured BSP reporting aligned with your accounting team.',
+            'For agencies launching or expanding in Saudi Arabia, we help map the exact government licensing sequence needed before and alongside your IATA filing.',
+          ],
+          cards: [
+            {
+              badge: 'Company Formation',
+              title: 'Ministry of Commerce (MOCI)',
+              description:
+                'Register your company trade name, issue the Commercial Registration (C.R.), and register branch or head-office records.',
+            },
+            {
+              badge: 'Sector License',
+              title: 'Ministry of Tourism',
+              description:
+                'Obtain your official Travel Agent License aligned with Saudi tourism regulations and UNWTO industry standards.',
+            },
+            {
+              badge: 'Tax & Compliance',
+              title: 'ZATCA, MISA & Baladiya',
+              description:
+                'Coordinate Zakat, Tax and Customs Authority (ZATCA) VAT registration, Ministry of Investment (MISA) licensing where applicable, and municipal Baladiya office permits.',
+            },
+          ],
+        },
+        {
+          id: 'accounting-gateways',
+          title: 'Reliable IATA Accounting Systems, AMEX & Payment Gateways',
+          body: [
+            'Smooth settlement is critical after accreditation. We also connect your agency directly with reliable, IATA-compatible back-office accounting systems built to handle American Express (AMEX) and other card and payment gateways alongside daily BSP reconciliation.',
+            'Keep wallet top-ups, card settlements, ticket reissues, refunds, and agency invoicing cleanly synced for your finance team.',
+          ],
+          bullets: [
+            {
+              label: 'Direct Partner Introductions',
+              text: 'Contacts and referrals to trusted IATA accounting system providers supporting AMEX and multi-gateway payment processing.',
+            },
+            {
+              label: 'BSP & EasyPay Reconciliation',
+              text: 'Structured reporting for daily ticket issuance, ADM tracking, refunds, and wallet balance controls.',
+            },
+            {
+              label: 'Payment Gateway Readiness',
+              text: 'Alignment with PCI DSS expectations so your booking desk and online checkout stay compliant.',
+            },
           ],
           visual: {
             image: iataDashboardImg,
             alt: 'IATA EasyPay and BSP settlement dashboard showing wallet balance and airline ticketing controls',
-            caption: 'EasyPay wallet liquidity tracking & daily BSP settlement oversight',
+            caption: 'EasyPay wallet liquidity tracking, AMEX gateway alignment & daily BSP settlement oversight',
           },
         },
         {
           id: 'incentive-contracts',
-          title: '04. Pairing with Amadeus & Sabre Incentive Contracts',
+          title: 'Pairing with Amadeus & Sabre Incentive Contracts',
           body: [
-            'Once BSP issuance is active, FlyO2 helps structure competitive Amadeus and Sabre segment-incentive agreements with clean clawback safeguards and quarterly tier reviews.',
+            'Once ticketing is active, FlyO2 helps structure competitive Amadeus and Sabre segment-incentive agreements with clean clawback safeguards and quarterly tier reviews.',
           ],
           visual: {
             image: gdsIncentiveImg,
@@ -613,72 +749,173 @@ const solutionPageCopy: Record<
           },
         },
       ],
-      ctaHeading: 'Start your Pre-Paid IATA (EasyPay) onboarding',
+      ctaHeading: 'Start your IATA Setup & Licensing Onboarding',
       ctaLead:
-        'Share your agency country, current accreditation status, and expected monthly ticketing volume.',
-      ctaButton: 'Start EasyPay Setup',
+        'Tell us whether you need GoLite (EasyPay), Go Standard, Non-IATA launch support, or introductions to IATA accounting and AMEX-ready payment partners.',
+      ctaButton: 'Start IATA Setup',
       supportButton: 'Email Support@flyO2.com',
     },
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
-      eyebrow: 'FlyO2.com - اعتماد أياتا وتسوية BSP',
-      title: 'تفعيل نظام أياتا مسبق الدفع (EasyPay) وإعداد BSP',
-      lead: 'أصدر تذاكر IATA BSP مباشرة عبر محفظة دفع مسبق مرنة—دون الحاجة إلى تجميد سيولة ضخمة في ضمانات بنكية مع تحكم مالي يومي كامل.',
+      eyebrow: 'FlyO2.com — اعتماد أياتا والتراخيص وتسوية BSP',
+      title: 'إعداد أياتا — مسارات GoLite و Go Standard و Non-IATA',
+      lead: 'مرافقة شاملة لوكالات السفر في السعودية والخليج تشمل وزارة التجارة ورخصة السياحة وزاتكا، بالإضافة إلى تفعيل IATA GoLite (EasyPay) و Go Standard و Non-IATA وربطكم بأنظمة محاسبة أياتا موثوقة تدعم AMEX وبوابات الدفع الأخرى.',
       heroVisual: {
         image: iataHeroImg,
-        alt: 'شعار IATA EasyPay للتسوية مسبقة الدفع لتذاكر BSP',
-        caption: 'محفظة IATA EasyPay مسبقة الدفع لإصدار تذاكر BSP مباشرة',
+        alt: 'مسارات اعتماد أياتا وتسوية BSP على خلفية داكنة',
+        caption: 'مسارات اعتماد GoLite (EasyPay) و Go Standard و Non-IATA لوكالات السفر',
       },
       tocLabel: 'محتويات الصفحة',
       specs: [
-        { label: 'التمويل', value: 'دفع مسبق' },
+        { label: 'المسارات', value: 'GoLite / Go Standard / Non-IATA' },
         { label: 'التوثيق', value: '7–12 أسبوعاً' },
-        { label: 'الضمان البنكي', value: 'غير مطلوب' },
-        { label: 'الربط', value: 'أماديوس / سيبر' },
+        { label: 'التراخيص', value: 'التجارة / السياحة / زاتكا' },
+        { label: 'الدفع والمحاسبة', value: 'AMEX وأنظمة أياتا' },
       ],
       sections: [
         {
-          id: 'easypay-model',
-          title: '01. إصدار BSP دون تجميد رأس المال',
+          id: 'accreditation-tracks',
+          title: 'مسارات الاعتماد: GoLite و Go Standard و Non-IATA',
           body: [
-            'تتطلب الاعتمادات التقليدية أحياناً حجز سيولة كبيرة في ضمانات وخطابات اعتماد بنكية، بينما يمنحك IATA EasyPay محفظة مموّلة مسبقاً بنظام الدفع حسب الاستخدام.',
-            'تحتفظ وكالتك بمرونة رأس المال العامل مع القدرة على إصدار تذاكر الطيران مباشرة عبر BSP.',
+            'اختر نموذج الإصدار والتسوية الأنسب لمرحلة وكالتك وتفضيلات رأس المال العامل وحجم مبيعات الطيران الشهري المتوقع.',
           ],
-          bullets: [
-            'عدم تجميد السيولة في ضمانات بنكية ثقيلة',
-            'إصدار فوري للتذاكر بمجرد تمويل المحفظة',
-            'إدارة أكثر كفاءة للتدفقات النقدية اليومية',
+          cards: [
+            {
+              badge: 'دفع مسبق BSP',
+              title: 'IATA — GoLite',
+              description:
+                'مثالي للوكالات الجديدة والنامية باستخدام محفظة IATA EasyPay مسبقة الدفع لإصدار تذاكر BSP مباشرة دون تجميد ضمانات بنكية ثقيلة.',
+            },
+            {
+              badge: 'اعتماد كامل',
+              title: 'IATA — Go Standard',
+              description:
+                'اعتماد أياتا الكامل مع دورات تسوية BSP التقليدية والضمان المالي، مناسب للوكالات القائمة ذات حجم الإصدار المرتفع.',
+            },
+            {
+              badge: 'إطلاق سريع',
+              title: 'Non-IATA',
+              description:
+                'ابدأ عمليات البيع بسرعة دون اعتماد أياتا كامل عبر شركاء إصدار معتمدين ومجمّعي تذاكر مع الحفاظ على هوية وكالتك.',
+            },
           ],
         },
         {
-          id: 'onboarding-filing',
-          title: '02. فحص الأهلية والتقديم على بوابة أياتا',
+          id: 'required-documents',
+          title: 'المستندات المطلوبة وقائمة الجاهزية',
           body: [
-            'نرافق وكالتك في كل خطوة بدءاً من مراجعة متطلبات الأهلية وتجهيز المستندات النظامية وحتى استكمال التقديم على بوابة أياتا خلال 7 إلى 12 أسبوعاً.',
+            'نراجع ونرتب جميع ملفات الشركة والبنك وامتثال PCI وشهادات الموظفين قبل التقديم على البوابة لتقليل الملاحظات والتأخيرات.',
           ],
           bullets: [
-            'قائمة تدقيق متكاملة للمستندات المالية والتجارية',
-            'إرشاد خطوة بخطوة لتقديم الطلب عبر بوابة IATA',
-            'متابعة مستمرة حتى تفعيل حساب المحفظة والبدء بالإصدار',
+            {
+              label: 'عقد مبيعات أماديوس (GDS)',
+              text: 'اتفاقية أماديوس فعالة تربط مكتبك بمخزون الحجز وإصدار التذاكر لشركات الطيران.',
+            },
+            {
+              label: 'موظفان معتمدان',
+              text: 'توفر موظفي حجز مؤهلين على الأقل يحملون شهادات إصدار تذاكر أو GDS معتمدة.',
+            },
+            {
+              label: 'شهادة GDS حديثة (6 أشهر)',
+              text: 'شهادات تدريب GDS سارية وصادرة خلال آخر 6 أشهر للموظفين المؤهلين.',
+            },
+            {
+              label: 'خطاب تأييد من جهة التدريب',
+              text: 'خطاب رسمي من المعهد أو المركز التدريبي المعتمد يؤكد إتمام الموظف للتدريب.',
+            },
+            {
+              label: 'امتثال PCI DSS',
+              text: 'وثائق الامتثال الأمني المطلوبة للوكالات التي تتعامل مع مدفوعات البطاقات لتذاكر الطيران.',
+            },
+            {
+              label: 'رخصة السياحة',
+              text: 'ترخيص وكالة سفر سارٍ صادر من وزارة السياحة.',
+            },
+            {
+              label: 'بيانات حصص الشركة',
+              text: 'عقد التأسيس أو هيكل الشركاء الموضح لنسب الملكية.',
+            },
+            {
+              label: 'السجل التجاري وشهادة الضريبة',
+              text: 'سجل تجاري سارٍ وشهادة تسجيل ضريبة القيمة المضافة من هيئة الزكاة والضريبة والجمارك.',
+            },
+            {
+              label: 'البيانات البنكية والعنوان الوطني',
+              text: 'خطاب رقم الآيبان البنكي الرسمي للشركة مع بيانات العنوان الوطني المسجل.',
+            },
+            {
+              label: 'كشف حساب بنكي حديث للشركة',
+              text: 'كشف حساب بنكي تجاري محدث يثبت نشاط الحساب وتوفر الرصيد التشغيلي.',
+            },
+            {
+              label: 'الهوية الوطنية للمالك',
+              text: 'هوية وطنية سارية للمالك (أو المفوض بالتوقيع) مطابقة للسجل التجاري.',
+            },
+            {
+              label: 'تسجيل وزارة التجارة',
+              text: 'شهادة تسجيل وزارة التجارة للمكتب الرئيسي أو الفرع.',
+            },
           ],
         },
         {
-          id: 'controls-reconciliation',
-          title: '03. ضوابط الإصدار اليومية والمطابقة المحاسبية',
+          id: 'ksa-licensing',
+          title: 'التراخيص والتسجيلات الحكومية في السعودية',
           body: [
-            'تهيئة آليات شحن المحفظة وسقوف الإصدار اليومية وتقارير تسوية BSP بما يتوافق مع فريق المحاسبة في الوكالة.',
+            'للوكالات التي تبدأ أو تتوسع داخل المملكة، نساعدك على ترتيب خطوات التراخيص الحكومية المطلوبة قبل وأثناء ملف اعتماد أياتا.',
+          ],
+          cards: [
+            {
+              badge: 'تأسيس الشركة',
+              title: 'وزارة التجارة (MOCI)',
+              description:
+                'حجز الاسم التجاري وإصدار السجل التجاري وتسجيل بيانات المكتب الرئيسي أو الفروع.',
+            },
+            {
+              badge: 'ترخيص القطاع',
+              title: 'وزارة السياحة',
+              description:
+                'استخراج رخصة وكالة السفر والسياحة المعتمدة المتوافقة مع الأنظمة السياحية ومعايير منظمة السياحة العالمية.',
+            },
+            {
+              badge: 'الضرائب والتراخيص المساندة',
+              title: 'زاتكا، MISA والبلدية',
+              description:
+                'تنسيق تسجيل هيئة الزكاة والضريبة والجمارك (ZATCA) ووزارة الاستثمار (MISA) عند الحاجة وتصاريح بلدية للمكتب.',
+            },
+          ],
+        },
+        {
+          id: 'accounting-gateways',
+          title: 'أنظمة محاسبة أياتا موثوقة و AMEX وبوابات الدفع',
+          body: [
+            'لا تنتهي الخدمة عند التفعيل فقط؛ نوصلكم أيضاً مباشرة بمزودي أنظمة محاسبة أياتا موثوقين يدعمون بطاقات American Express (AMEX) وبوابات الدفع الأخرى إلى جانب تسوية BSP اليومية.',
+            'حافظ على مطابقة شحن المحفظة ومدفوعات البطاقات وإعادة الإصدار والاستردادات والفواتير بدقة لفريقك المالي.',
+          ],
+          bullets: [
+            {
+              label: 'تواصل مباشر مع شركاء موثوقين',
+              text: 'إحالات وربط مباشر مع أنظمة محاسبة متوافقة مع أياتا وتدعم AMEX ومختلف بوابات الدفع.',
+            },
+            {
+              label: 'مطابقة BSP و EasyPay',
+              text: 'تقارير منظمة للإصدار اليومي ومتابعة ADM والاستردادات وضبط رصيد المحفظة.',
+            },
+            {
+              label: 'جاهزية بوابات الدفع',
+              text: 'مواءمة مع متطلبات PCI DSS لضمان بقاء مكتب الحجز والموقع الإلكتروني متوافقين أمنياً.',
+            },
           ],
           visual: {
             image: iataDashboardImg,
             alt: 'لوحة متابعة رصيد محفظة IATA EasyPay وتسويات تذاكر BSP',
-            caption: 'مراقبة رصيد محفظة EasyPay وتقارير التسوية اليومية',
+            caption: 'مراقبة رصيد محفظة EasyPay ومواءمة AMEX وتقارير التسوية اليومية',
           },
         },
         {
           id: 'incentive-contracts',
-          title: '04. الربط مع عقود حوافز أماديوس وسيبر',
+          title: 'الربط مع عقود حوافز أماديوس وسيبر',
           body: [
-            'بالتوازي مع تفعيل EasyPay، نساعدك على هيكلة عقود حوافز مقاطع تنافسية مع أماديوس وسيبر وحماية الشرائح الإنتاجية ربع السنوية.',
+            'بمجرد تفعيل الإصدار، نساعدك على هيكلة عقود حوافز مقاطع تنافسية مع أماديوس وسيبر وحماية الشرائح الإنتاجية ربع السنوية.',
           ],
           visual: {
             image: gdsIncentiveImg,
@@ -687,50 +924,90 @@ const solutionPageCopy: Record<
           },
         },
       ],
-      ctaHeading: 'ابدأ تفعيل حساب IATA EasyPay لوكالتك',
+      ctaHeading: 'ابدأ إعداد أياتا والتراخيص لوكالتك',
       ctaLead:
-        'شاركنا دولة الوكالة وحالة الاعتماد الحالية وحجم المبيعات الشهري المتوقع للبدء فوراً.',
-      ctaButton: 'بدء تفعيل EasyPay',
+        'أخبرنا إن كنت تحتاج إلى GoLite (EasyPay) أو Go Standard أو Non-IATA أو ربط مباشر بأنظمة محاسبة أياتا الداعمة لـ AMEX وبوابات الدفع.',
+      ctaButton: 'بدء إعداد أياتا',
       supportButton: 'مراسلة Support@flyO2.com',
     },
   },
   'digital-marketing': {
     en: {
       backToHome: 'Back to Flyo2.com',
-      eyebrow: 'FlyO2.com - Travel Growth & Performance',
-      title: 'Digital Marketing for Travel Agencies & OTAs',
-      lead: 'Scale direct flight bookings, Umrah & holiday inquiries, and corporate travel leads across KSA, UAE, and the GCC through bilingual search, social, and conversion optimization.',
+      eyebrow: 'FlyO2.com — Travel Growth & Customer Acquisition',
+      title: 'Digital Marketing Built Exclusively for Travel Agencies & OTAs',
+      lead: 'Launching an OTA is only step one—we bring high-intent travelers to your booking engine through bilingual Arabic & English search campaigns, metasearch connectivity, social funnels, and high-converting seasonal travel promotions.',
+      heroPrimaryCta: {
+        label: 'Book a Growth Strategy Call',
+        href: '/get-started?solution=digital-marketing',
+      },
+      heroSecondaryCta: {
+        label: 'Explore Marketing Pillars',
+        href: '#search-seo',
+      },
       heroVisual: {
         image: marketingHeroImg,
         alt: 'GCC travel digital marketing strategist reviewing search and booking analytics in Riyadh',
         caption: 'Data-driven travel acquisition campaigns managed from KSA & UAE',
       },
-      tocLabel: 'On this page',
+      tocLabel: 'On This Page',
       specs: [
-        { label: 'Channels', value: 'Google & Meta' },
-        { label: 'Markets', value: 'KSA & UAE' },
-        { label: 'Creatives', value: 'EN & AR' },
-        { label: 'Tracking', value: 'Booking ROI' },
+        { label: 'Focus', value: 'Flights, Hotels & Packages' },
+        { label: 'Languages', value: 'Arabic & English (GCC + Global)' },
+        { label: 'Channels', value: 'Search, Metasearch & Social' },
+        { label: 'Tracking', value: 'Booking & ROAS Attribution' },
       ],
       sections: [
         {
-          id: 'search-campaigns',
-          title: '01. High-Intent Flight & Holiday Search Ads',
+          id: 'search-seo',
+          title: 'High-Intent Search Ads & Travel SEO',
           body: [
-            'Capture travelers actively searching route-specific keywords across Riyadh, Jeddah, Dubai, and regional corridors with tightly segmented Arabic and English Google Search campaigns.',
-            'Every campaign links directly to pre-filtered booking landing pages or instant WhatsApp and call-desk inquiry funnels so ad spend translates cleanly into confirmed PNRs.',
+            'Capture travelers at the exact moment they search for flights, Umrah/Hajj packages, weekend getaways, or international hotels—without wasting ad spend on broad, low-converting keywords.',
+            'We build route-specific Google Search campaigns and multilingual SEO landing pages tailored to your highest-margin destinations.',
           ],
           bullets: [
-            'Route-level keyword architecture for domestic & international sectors',
-            'Arabic & English responsive search ads tailored to GCC travelers',
-            'Negative-keyword hygiene to eliminate wasted clicks and non-booking traffic',
+            {
+              label: 'Route & Destination Paid Search',
+              text: 'Targeted Arabic and English Google Ads structured around high-converting city pairs, seasonal holidays, and corporate travel routes.',
+            },
+            {
+              label: 'Travel SEO & Route Landing Pages',
+              text: 'Search-optimized destination and airline pages designed to build long-term organic traffic to your OTA domain.',
+            },
+            {
+              label: 'Negative Keyword & Margin Protection',
+              text: 'Smart bidding rules focused on profitable routes and minimum basket values rather than low-margin clicks.',
+            },
           ],
         },
         {
-          id: 'social-funnels',
-          title: '02. Bilingual Social Media & Retargeting Funnels',
+          id: 'metasearch-feeds',
+          title: 'Metasearch & Fare-Comparison Feeds',
           body: [
-            'Promote seasonal offers, Eid and national holiday packages, Umrah groups, and VIP hotel deals across Instagram, Snapchat, TikTok, and Meta with dynamic audience retargeting.',
+            "Put your OTA's live fares directly in front of comparison shoppers on leading flight and hotel metasearch platforms—turning price-conscious searchers into direct bookings on your website.",
+            'We prepare, validate, and optimize your live fare feeds so your brand competes effectively against larger regional and global OTAs.',
+          ],
+          bullets: [
+            {
+              label: 'Automated Fare & Availability Feeds',
+              text: 'Clean, fast API/XML price feeds engineered for high price-accuracy scores and minimal redirect drop-off.',
+            },
+            {
+              label: 'Bid & Route Placement Strategy',
+              text: 'Focused visibility on city pairs and cabin classes where your agency holds strong negotiated or private fares.',
+            },
+            {
+              label: 'Direct Booking Retention',
+              text: "Seamless deep-linking straight into your OTA's checkout screen with pre-filled flight/hotel selections.",
+            },
+          ],
+        },
+        {
+          id: 'social-campaigns',
+          title: 'Bilingual Social Media & Seasonal Campaigns',
+          body: [
+            'Turn Instagram, Snapchat, TikTok, and WhatsApp into active booking channels for holiday packages, family trips, and flash airfare deals.',
+            'Our creative team produces culturally resonant Arabic and English visuals and copy built around GCC travel calendars, school holidays, and peak booking windows.',
           ],
           visual: {
             image: marketingRoiImg,
@@ -738,43 +1015,66 @@ const solutionPageCopy: Record<
             caption: 'FlyO2.com route-level attribution tracking cost per booking & ROAS',
           },
           bullets: [
-            'Arabic-first short-form reels and visual fare cards built for mobile travelers',
-            'Pixel & conversion API tracking connected directly to your OTA checkout',
-            'Automated retargeting for abandoned flight searches and quote requests',
+            {
+              label: 'Full-Funnel Paid Social Campaigns',
+              text: 'Eye-catching carousel ads, short-form destination reels, and retargeting ads for travelers who searched on your site without completing payment.',
+            },
+            {
+              label: 'WhatsApp Click-to-Chat & Broadcast Flows',
+              text: 'Direct-to-agent WhatsApp funnels for high-ticket family packages, visas, and custom itineraries—bridging online leads with your counter team.',
+            },
+            {
+              label: 'Seasonal & Holiday Playbooks',
+              text: 'Pre-planned campaign launches for Eid breaks, summer vacations, Ramadan/Umrah travel, and National Day getaways.',
+            },
           ],
         },
         {
-          id: 'seo-brand',
-          title: '03. Local SEO & Destination Landing Pages',
+          id: 'conversion-analytics',
+          title: 'Conversion Optimization & Booking Analytics',
           body: [
-            'Build long-term organic visibility across city-pair searches, airline pages, and Umrah or corporate travel guides without relying 100% on paid clicks.',
-            'Fast bilingual landing pages engineered for Google Core Web Vitals improve quality scores and lower cost-per-acquisition across every paid channel.',
-          ],
-        },
-        {
-          id: 'attribution',
-          title: '04. Transparent Cost-Per-Booking Reporting',
-          body: [
-            'Track cost per lead, cost per ticket issued, and return on ad spend (ROAS) weekly with direct oversight from our regional growth specialists in KSA & UAE.',
+            'Clicks mean nothing unless they convert into paid PNRs and confirmed hotel vouchers. We track every step from first ad impression to completed payment gateway checkout.',
+            'You receive transparent, booking-level reporting showing exactly which campaigns, routes, and channels generate real revenue.',
           ],
           bullets: [
-            'Dedicated KSA & UAE account strategy and bi-weekly optimization sprints',
-            'Clear separation between brand demand, route ads, and remarketing ROI',
-            'Seamless coordination between your marketing funnel and OTA checkout',
+            {
+              label: 'Checkout Funnel & Drop-Off Optimization',
+              text: 'Continuous improvements to search speed, fare-rule clarity, mobile UX, and Mada/Apple Pay checkout conversion rates.',
+            },
+            {
+              label: 'End-to-End Conversion Tracking',
+              text: 'Server-side and pixel attribution tied directly to confirmed bookings, total gross booking value (GBV), and return on ad spend (ROAS).',
+            },
+            {
+              label: 'Monthly Growth & Route Reviews',
+              text: 'Actionable performance dashboards and strategy sessions to scale winning routes and cut underperforming spend.',
+            },
           ],
         },
       ],
-      ctaHeading: 'Ready to grow direct travel bookings?',
+      ctaHeading: 'Ready to Scale Your Online Travel Bookings?',
       ctaLead:
-        'Share your priority routes, target markets across KSA & UAE, and monthly growth goals to launch your campaign plan.',
-      ctaButton: 'Request Marketing Consultation',
+        'Pair your FlyO2 booking engine with specialized travel marketing that turns searchers into repeat travelers.',
+      ctaButton: 'Request a Custom Growth Plan',
+      secondaryCta: {
+        label: 'Need an OTA Website First? Explore Custom OTA Platforms',
+        href: '/ota-solutions',
+      },
       supportButton: 'Email Support@flyO2.com',
     },
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
-      eyebrow: 'FlyO2.com - التسويق الرقمي ونمو المبيعات',
-      title: 'التسويق الرقمي لوكالات السفر ومواقع الحجز (OTA)',
-      lead: 'ضاعف حجوزات الطيران المباشرة وطلبات الباقات السياحية والعمرة وحسابات الشركات عبر السعودية والإمارات والخليج من خلال حملات البحث والتواصل الاجتماعي المحسّنة للتحويل.',
+      eyebrow: 'FlyO2.com — نمو السفر واستقطاب العملاء',
+      title: 'تسويق رقمي مصمم خصيصاً لوكالات السفر ومواقع الحجز (OTA)',
+      lead: 'إطلاق موقع الحجز الإلكتروني هو الخطوة الأولى فقط—نجلب المسافرين ذوي نية الشراء العالية إلى محرك حجزك عبر حملات بحث عربية وإنجليزية، وربط منصات مقارنة الأسعار، ومسارات التواصل الاجتماعي، والعروض الموسمية عالية التحويل.',
+      heroPrimaryCta: {
+        label: 'احجز مكالمة استراتيجية النمو',
+        href: '/ar/get-started?solution=digital-marketing',
+      },
+      heroSecondaryCta: {
+        label: 'استكشف محاور التسويق',
+        href: '#search-seo',
+      },
       heroVisual: {
         image: marketingHeroImg,
         alt: 'خبير تسويق رقمي خليجي يراجع تحليلات حملات الطيران والسفر في الرياض',
@@ -782,30 +1082,62 @@ const solutionPageCopy: Record<
       },
       tocLabel: 'محتويات الصفحة',
       specs: [
-        { label: 'القنوات', value: 'Google و Meta' },
-        { label: 'الأسواق', value: 'السعودية والإمارات' },
-        { label: 'المحتوى', value: 'عربي و EN' },
-        { label: 'التقارير', value: 'عائد الحجوزات' },
+        { label: 'التركيز', value: 'طيران وفنادق وباقات' },
+        { label: 'اللغات', value: 'العربية والإنجليزية (الخليج + عالمياً)' },
+        { label: 'القنوات', value: 'بحث ومقارنة أسعار وتواصل' },
+        { label: 'التتبع', value: 'الحجوزات والعائد ROAS' },
       ],
       sections: [
         {
-          id: 'search-campaigns',
-          title: '01. إعلانات البحث عالية النية للطيران والباقات',
+          id: 'search-seo',
+          title: 'إعلانات البحث عالية النية وتحسين محركات البحث للسفر',
           body: [
-            'استقطب المسافرين الباحثين فعلياً عن خطوط الطيران بين الرياض وجدة ودبي والوجهات العالمية عبر حملات Google Search دقيقة باللغتين العربية والإنجليزية.',
-            'تُربط الإعلانات مباشرة بصفحات هبوط مخصصة أو مسارات الحجز الفوري وواتساب لتحويل النقرات إلى حجوزات مؤكدة.',
+            'استقطب المسافرين في اللحظة الدقيقة التي يبحثون فيها عن الرحلات أو باقات العمرة والحج أو رحلات نهاية الأسبوع أو الفنادق الدولية—دون إهدار الميزانية على كلمات عامة ضعيفة التحويل.',
+            'نبني حملات Google Search مخصصة لكل مسار وصفحات هبوط متعددة اللغات تستهدف الوجهات الأعلى ربحية.',
           ],
           bullets: [
-            'هيكلة كلمات مفتاحية على مستوى كل مسار جوي محلي ودولي',
-            'نصوص إعلانية عربية وإنجليزية موجهة لجمهور المسافرين في الخليج',
-            'تنقية مستمرة للكلمات السلبية لتقليل الهدر ورفع جودة الحجوزات',
+            {
+              label: 'إعلانات بحث مدفوعة حسب المسار والوجهة',
+              text: 'حملات Google Ads مستهدفة بالعربية والإنجليزية حول خطوط المدن عالية التحويل وإجازات المواسم ورحلات الشركات.',
+            },
+            {
+              label: 'تحسين SEO وصفحات هبوط المسارات',
+              text: 'صفحات وجهات وشركات طيران محسّنة لمحركات البحث لبناء زيارات مجانية مستدامة لنطاق موقعك.',
+            },
+            {
+              label: 'حماية الهامش والكلمات السلبية',
+              text: 'قواعد عروض أسعار ذكية تركز على المسارات المربحة وقيمة السلة الدنيا بدلاً من النقرات منخفضة العائد.',
+            },
           ],
         },
         {
-          id: 'social-funnels',
-          title: '02. حملات التواصل الاجتماعي وإعادة الاستهداف',
+          id: 'metasearch-feeds',
+          title: 'منصات مقارنة الأسعار (Metasearch) وتغذية العروض',
           body: [
-            'سوّق عروض المواسم وإجازات الأعياد وبرامج العمرة والفنادق عبر إنستغرام وسناب شات وتيك توك مع إعادة استهداف ذكية للزوار.',
+            'اعرض أسعار موقعك الحية مباشرة أمام الباحثين في أبرز منصات مقارنة أسعار الطيران والفنادق—لتحويل المتسوقين إلى حجوزات مباشرة على موقعك.',
+            'نجهز ونتحقق ونحسّن ملفات تغذية الأسعار الحية لتنافس علامتك بفاعلية أمام كبرى منصات OTA الإقليمية والعالمية.',
+          ],
+          bullets: [
+            {
+              label: 'تغذية آلية للأسعار والتوفر',
+              text: 'ملفات API/XML سريعة ودقيقة مصممة لتحقيق أعلى دقة أسعار وتقليل فقدان الزوار عند التحويل.',
+            },
+            {
+              label: 'استراتيجية المزايدة وترتيب المسارات',
+              text: 'تركيز الظهور على خطوط السفر ودرجات الحجز التي تمتلك فيها وكالتك أسعاراً خاصة أو متفاوضاً عليها.',
+            },
+            {
+              label: 'الحفاظ على الحجز المباشر',
+              text: 'روابط عميقة تنقل المسافر مباشرة إلى صفحة الدفع في موقعك مع بيانات الرحلة أو الفندق محددة مسبقاً.',
+            },
+          ],
+        },
+        {
+          id: 'social-campaigns',
+          title: 'حملات التواصل الاجتماعي ثنائية اللغة والمواسم',
+          body: [
+            'حوّل إنستغرام وسناب شات وتيك توك وواتساب إلى قنوات حجز نشطة للباقات السياحية والرحلات العائلية وعروض التذاكر السريعة.',
+            'يبتكر فريقنا تصاميم ونصوصاً عربية وإنجليزية ملائمة لثقافة السوق وتقويم السفر الخليجي وإجازات المدارس ومواسم الذروة.',
           ],
           visual: {
             image: marketingRoiImg,
@@ -813,36 +1145,51 @@ const solutionPageCopy: Record<
             caption: 'متابعة دقيقة لتكلفة كل حجز والعائد على الإنفاق الإعلاني عبر FlyO2.com',
           },
           bullets: [
-            'محتوى مرئي باللغة العربية مصمم خصيصاً لمتصفحي الجوال',
-            'ربط Pixel و Conversion API مباشرة مع خطوات الدفع في موقع OTA',
-            'إعادة استهداف تلقائية لمن لم يُكملوا حجز الرحلة أو طلب السعر',
+            {
+              label: 'حملات تواصل اجتماعي متكاملة',
+              text: 'إعلانات كاروسيل جذابة ومقاطع ريلز قصيرة للوجهات وإعادة استهداف للزوار الذين بحثوا في موقعك ولم يكملوا الدفع.',
+            },
+            {
+              label: 'مسارات واتساب Click-to-Chat',
+              text: 'ربط مباشر مع فريق المبيعات للباقات العائلية عالية القيمة والتأشيرات وخطط السفر المخصصة.',
+            },
+            {
+              label: 'خطط المواسم والأعياد',
+              text: 'إطلاقات حملات مخططة مسبقاً لإجازات الأعياد والعطلة الصيفية ورمضان والعمرة واليوم الوطني.',
+            },
           ],
         },
         {
-          id: 'seo-brand',
-          title: '03. تحسين محركات البحث (SEO) وصفحات الوجهات',
+          id: 'conversion-analytics',
+          title: 'تحسين معدل التحويل وتحليلات الحجوزات',
           body: [
-            'ابنِ حضوراً مستداماً في نتائج البحث لخطوط الطيران والوجهات السياحية دون الاعتماد الكلي على الإعلانات المدفوعة.',
-            'صفحات هبوط ثنائية اللغة فائقة السرعة ترفع نقاط الجودة وتخفض تكلفة الاستحواذ عبر جميع المنصات.',
-          ],
-        },
-        {
-          id: 'attribution',
-          title: '04. تقارير شفافة لتكلفة الحجز والعائد (ROAS)',
-          body: [
-            'تابع تكلفة كل عميل محتمل وكل تذكرة مُصدرة أسبوعياً بإشراف مباشر من فريق النمو الإقليمي في السعودية والإمارات.',
+            'لا قيمة للنقرات ما لم تتحول إلى حجوزات PNR مدفوعة وقسائم فنادق مؤكدة. نتتبع كل خطوة من أول ظهور للإعلان حتى إتمام الدفع.',
+            'تحصل على تقارير شفافة على مستوى الحجز توضح بدقة الحملات والمسارات والقنوات التي تحقق إيرادات فعلية.',
           ],
           bullets: [
-            'إدارة مخصصة من مكاتبنا في السعودية والإمارات مع تحسينات دورية',
-            'فصل واضح بين نتائج البحث المباشر وحملات العلامة وإعادة الاستهداف',
-            'تكامل تام بين مسار التسويق وصفحة الدفع في منصة وكالتك',
+            {
+              label: 'تحسين مسار الدفع وتقليل التسرب',
+              text: 'تحسينات مستمرة لسرعة البحث ووضوح شروط الأسعار وتجربة الجوال ونسب إتمام الدفع عبر مدى و Apple Pay.',
+            },
+            {
+              label: 'تتبع التحويلات من البداية للنهاية',
+              text: 'ربط التحليلات من جهة الخادم والبكسل مباشرة بالحجوزات المؤكدة وإجمالي قيمة الحجز (GBV) والعائد على الإنفاق (ROAS).',
+            },
+            {
+              label: 'مراجعات شهرية للنمو والمسارات',
+              text: 'لوحات أداء واضحة وجلسات استراتيجية لتوسيع المسارات الرابحة وخفض الإنفاق ضعيف الأداء.',
+            },
           ],
         },
       ],
-      ctaHeading: 'هل أنت مستعد لمضاعفة الحجوزات المباشرة لوكالتك؟',
+      ctaHeading: 'هل أنت مستعد لتنمية حجوزات السفر عبر الإنترنت؟',
       ctaLead:
-        'شاركنا الوجهات ذات الأولوية وأسواقك المستهدفة في السعودية والإمارات لبدء خطة النمو الرقمي.',
-      ctaButton: 'طلب استشارة التسويق الرقمي',
+        'اجمع محرك الحجز من FlyO2 مع تسويق سياحي متخصص يحوّل الباحثين إلى عملاء دائمين.',
+      ctaButton: 'اطلب خطة نمو مخصصة',
+      secondaryCta: {
+        label: 'تحتاج موقع حجز OTA أولاً؟ استكشف منصات OTA المخصصة',
+        href: '/ar/ota-solutions',
+      },
       supportButton: 'مراسلة Support@flyO2.com',
     },
   },
@@ -963,35 +1310,64 @@ export function Flyo2SolutionView({
               </div>
             )}
 
-            <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              {copy.specs.map((spec) => (
-                <div
-                  key={spec.label}
-                  className="flex min-h-[70px] flex-col items-center justify-center rounded-lg border border-white/[0.1] bg-[#0A0E14]/90 px-2.5 py-2.5 text-center transition-colors hover:border-[#38BDF8]/30"
-                >
-                  <p className="text-[11px] font-medium text-slate-400">{spec.label}</p>
-                  {spec.hasChromeLogo ? (
-                    <div className="mt-1 flex items-center justify-center gap-1.5 font-display text-[12px] font-semibold leading-tight tracking-tight text-white">
-                      <Image
-                        src="/assets/chrome-logo.png"
-                        alt="Google Chrome logo"
-                        width={15}
-                        height={15}
-                        referrerPolicy="no-referrer"
-                        className="shrink-0"
-                      />
-                      <span>{spec.value}</span>
+            <div className="relative mt-7 overflow-hidden rounded-2xl border border-white/[0.1] bg-gradient-to-br from-[#0D1320]/90 via-[#080C14]/95 to-[#060910]/95 shadow-[0_14px_38px_rgba(0,0,0,0.45)] backdrop-blur-md">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/55 to-transparent"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2">
+                {copy.specs.map((spec, idx) => {
+                  const SpecIcon = solutionSpecIcons[slug][idx] ?? Layers
+                  const isViolet = idx % 2 === 1
+                  return (
+                    <div
+                      key={spec.label}
+                      className={`group flex items-start gap-3.5 px-4 py-3.5 transition-colors hover:bg-white/[0.025] sm:px-5 sm:py-4 ${
+                        idx < copy.specs.length - 1 ? 'border-b border-white/[0.07]' : ''
+                      } ${
+                        idx === 2 ? 'sm:border-b-0' : ''
+                      } ${idx % 2 === 0 ? 'sm:border-e sm:border-white/[0.07]' : ''}`}
+                    >
+                      <span
+                        className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border ${
+                          isViolet
+                            ? 'border-violet-400/25 bg-violet-500/10 text-violet-300'
+                            : 'border-[#38BDF8]/25 bg-[#38BDF8]/10 text-[#38BDF8]'
+                        }`}
+                      >
+                        <SpecIcon className="size-4" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0 flex-1 text-start">
+                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400 rtl:normal-case rtl:tracking-normal">
+                          {spec.label}
+                        </p>
+                        {spec.hasChromeLogo ? (
+                          <div className="mt-1 flex items-center gap-1.5 font-display text-sm font-semibold leading-snug tracking-tight text-white">
+                            <Image
+                              src="/assets/chrome-logo.png"
+                              alt="Google Chrome logo"
+                              width={15}
+                              height={15}
+                              referrerPolicy="no-referrer"
+                              className="shrink-0"
+                            />
+                            <span>{spec.value}</span>
+                          </div>
+                        ) : (
+                          <p className="mt-0.5 font-display text-sm font-semibold leading-snug tracking-tight text-white">
+                            {spec.value}
+                          </p>
+                        )}
+                        {spec.detail && (
+                          <p className="mt-0.5 text-[11.5px] leading-snug text-slate-400">
+                            {spec.detail}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                  ) : (
-                    <p className="mt-1 text-balance font-display text-[12px] font-semibold leading-tight tracking-tight text-white sm:text-[12.5px]">
-                      {spec.value}
-                    </p>
-                  )}
-                  {spec.detail && (
-                    <p className="mt-1 text-[10px] leading-snug text-slate-400">{spec.detail}</p>
-                  )}
-                </div>
-              ))}
+                  )
+                })}
+              </div>
             </div>
           </div>
 
@@ -1010,6 +1386,24 @@ export function Flyo2SolutionView({
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0E14]/80 via-transparent to-transparent"
               />
+              {slug === 'gds-pro' && (
+                <div
+                  dir="ltr"
+                  className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-xl border border-violet-400/35 bg-[#05070A]/80 px-3 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md"
+                >
+                  <Image
+                    src="/assets/gds-pro-logo.png"
+                    alt="GDS Pro logo"
+                    width={24}
+                    height={24}
+                    referrerPolicy="no-referrer"
+                    className="size-6 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(124,58,237,0.5)]"
+                  />
+                  <span className="font-display text-sm font-bold tracking-tight text-white">
+                    GDS Pro
+                  </span>
+                </div>
+              )}
               <div className="pointer-events-none absolute bottom-3 end-3 z-10 rounded-xl border border-[#38BDF8]/30 bg-[#05070A]/80 px-3 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md">
                 <Flyo2Logo variant="dark" size="sm" />
               </div>
@@ -1056,6 +1450,29 @@ export function Flyo2SolutionView({
                 {section.id === 'live-demo' && slug === 'gds-pro' && (
                   <div className="mt-6">
                     <Flyo2GdsProShowcase locale={locale} />
+                  </div>
+                )}
+
+                {section.cards && section.cards.length > 0 && (
+                  <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                    {section.cards.map((card) => (
+                      <div
+                        key={card.title}
+                        className="flex flex-col rounded-xl border border-white/[0.1] bg-[#0A0E14]/90 p-4 transition-colors hover:border-[#38BDF8]/35"
+                      >
+                        {card.badge && (
+                          <span className="mb-2 inline-flex w-fit rounded-md border border-[#38BDF8]/25 bg-[#38BDF8]/10 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#38BDF8] rtl:normal-case rtl:tracking-normal">
+                            {card.badge}
+                          </span>
+                        )}
+                        <h3 className="font-display text-sm font-bold text-white">
+                          {card.title}
+                        </h3>
+                        <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                          {card.description}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 )}
 
@@ -1135,13 +1552,22 @@ export function Flyo2SolutionView({
                     aria-hidden="true"
                   />
                 </Link>
-                <a
-                  href="mailto:Support@flyO2.com"
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.04] px-5 text-sm font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white sm:w-auto"
-                >
-                  <Mail className="size-4 text-[#38BDF8]" aria-hidden="true" />
-                  <span>{copy.supportButton}</span>
-                </a>
+                {copy.secondaryCta ? (
+                  <Link
+                    href={copy.secondaryCta.href}
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.04] px-5 text-sm font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white sm:w-auto"
+                  >
+                    <span>{copy.secondaryCta.label}</span>
+                  </Link>
+                ) : (
+                  <a
+                    href="mailto:Support@flyO2.com"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.04] px-5 text-sm font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white sm:w-auto"
+                  >
+                    <Mail className="size-4 text-[#38BDF8]" aria-hidden="true" />
+                    <span>{copy.supportButton}</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>

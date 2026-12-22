@@ -61,7 +61,7 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
         className="pointer-events-none absolute -bottom-24 -start-16 size-56 rounded-full bg-[#7C3AED]/15 blur-3xl"
       />
 
-      {/* Header: 3D Geometric Sky Blue + Amadeus Blue + Sabre Red + Violet Paper Airplane */}
+      {/* Header: Official 3D GDS Pro Logo */}
       <div className="relative z-10 mb-4 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <motion.div
@@ -69,41 +69,14 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
             className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-sky-500/15 via-blue-600/10 to-violet-600/20 shadow-lg shadow-sky-500/10"
           >
-            <svg
-              aria-hidden="true"
-              className="size-9 drop-shadow-[0_4px_12px_rgba(56,189,248,0.35)]"
-              viewBox="0 0 64 64"
-              fill="none"
-            >
-              <defs>
-                <linearGradient id="flyo2WingSky" x1="6" y1="30" x2="58" y2="12" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#38BDF8" />
-                  <stop offset="100%" stopColor="#0284C7" />
-                </linearGradient>
-                <linearGradient id="flyo2AmadeusFold" x1="20" y1="45" x2="56" y2="14" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#0284C7" />
-                  <stop offset="100%" stopColor="#005EB8" />
-                </linearGradient>
-                <linearGradient id="flyo2SabreFold" x1="26" y1="48" x2="56" y2="14" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#F43F5E" />
-                  <stop offset="100%" stopColor="#E51937" />
-                </linearGradient>
-                <linearGradient id="flyo2WingViolet" x1="28" y1="54" x2="58" y2="12" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#7C3AED" />
-                  <stop offset="100%" stopColor="#4F46E5" />
-                </linearGradient>
-              </defs>
-              {/* Left Outer Wing (Aviation Sky #38BDF8) */}
-              <polygon points="5,28 58,10 21,36" fill="url(#flyo2WingSky)" stroke="#BAE6FD" strokeWidth="0.8" />
-              {/* Left Inner Fold (Amadeus Blue #005EB8) */}
-              <polygon points="21,36 58,10 24,49" fill="url(#flyo2AmadeusFold)" />
-              {/* Deep Navy Bottom Spine */}
-              <polygon points="24,49 32,41 25,39" fill="#0C4A6E" />
-              {/* Right Inner Fold (Sabre Red #E51937) */}
-              <polygon points="25,39 58,10 31,43" fill="url(#flyo2SabreFold)" />
-              {/* Right Outer Wing (#7C3AED) */}
-              <polygon points="31,43 58,10 45,54" fill="url(#flyo2WingViolet)" stroke="#C4B5FD" strokeWidth="0.8" />
-            </svg>
+            <Image
+              src="/assets/gds-pro-logo.png"
+              alt="GDS Pro logo"
+              width={38}
+              height={38}
+              referrerPolicy="no-referrer"
+              className="size-9 object-contain drop-shadow-[0_4px_12px_rgba(124,58,237,0.45)]"
+            />
           </motion.div>
 
           <div>
@@ -124,8 +97,8 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
             </div>
             <p className="mt-0.5 text-xs text-slate-400">
               {isAr
-                ? 'أتمتة الجوازات بنقرة واحدة'
-                : 'One-Click Passport Automation'}
+                ? 'أتمتة الجوازات والهوية الوطنية الخليجية والإقامة بنقرة واحدة'
+                : 'Passport, GCC National ID & Iqama ID Automation'}
             </p>
           </div>
         </div>
@@ -147,70 +120,41 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
               isInserted ? 'text-emerald-300' : 'text-[#38BDF8]'
             }`}
           >
-            {isInserted ? 'INSERTED INTO GDS ✓' : 'SCANNING PASSPORT...'}
+            {isInserted ? 'INSERTED INTO GDS ✓' : 'SCANNING DOCUMENT...'}
           </span>
         </div>
 
         {/* Saudi e-Passport Cover + Optical Scanner + GDS Terminal Split */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-stretch">
-          {/* Optical Scanner Bed & Authentic Green Passport Cover */}
-          <div className="relative flex min-h-[144px] flex-col justify-between overflow-hidden rounded-l-[5px] rounded-r-2xl border border-emerald-500/35 bg-[#04281A] p-3 pl-4.5 sm:col-span-5 sm:min-h-[164px]">
-            {/* Left Passport Booklet Binding Spine */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-2.5 border-r border-black/45 bg-gradient-to-r from-[#02120B] via-[#08452E] to-[#031F14]"
+          {/* Optical Scanner Bed & Authentic Saudi e-Passport Cover */}
+          <div className="relative mx-auto flex aspect-[3/4] w-full max-w-[162px] items-center justify-center overflow-hidden rounded-l-[5px] rounded-r-xl border border-emerald-500/40 bg-[#0B3B26] shadow-[0_12px_30px_rgba(0,0,0,0.65)] sm:col-span-5 sm:max-w-none">
+            <Image
+              src="/assets/saudi-passport-cover.png"
+              alt="Kingdom of Saudi Arabia biometric e-Passport cover"
+              fill
+              sizes="(max-width: 640px) 162px, 240px"
+              referrerPolicy="no-referrer"
+              className="object-cover"
             />
-            {/* Gold Foil Inner Embossed Border Frame */}
+            {/* Left Booklet Binding Spine Shadow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-2 left-3.5 rounded-l-[2px] rounded-r-xl border border-amber-300/30"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-2 bg-gradient-to-r from-black/55 via-black/15 to-transparent"
             />
 
             {/* Optical Scanner Corner Reticles */}
-            <span aria-hidden="true" className="pointer-events-none absolute left-1 top-1 z-10 size-2.5 border-l-2 border-t-2 border-[#38BDF8]/80" />
-            <span aria-hidden="true" className="pointer-events-none absolute right-1 top-1 z-10 size-2.5 rounded-tr border-r-2 border-t-2 border-[#38BDF8]/80" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-1 left-1 z-10 size-2.5 border-b-2 border-l-2 border-[#38BDF8]/80" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-1 right-1 z-10 size-2.5 rounded-br border-b-2 border-r-2 border-[#38BDF8]/80" />
+            <span aria-hidden="true" className="pointer-events-none absolute left-1 top-1 z-20 size-2.5 border-l-2 border-t-2 border-[#38BDF8]/85" />
+            <span aria-hidden="true" className="pointer-events-none absolute right-1 top-1 z-20 size-2.5 rounded-tr border-r-2 border-t-2 border-[#38BDF8]/85" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-1 left-1 z-20 size-2.5 border-b-2 border-l-2 border-[#38BDF8]/85" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-1 right-1 z-20 size-2.5 rounded-br border-b-2 border-r-2 border-[#38BDF8]/85" />
 
             {/* Continuous Blue Optical Scanner Beam Sweeping Up & Down */}
             <div
               aria-hidden="true"
               className="flyo2-scanner-beam pointer-events-none absolute inset-x-0 z-20 -translate-y-1/2"
             >
-              {/* Luminous Blue Scanner Light Band */}
               <div className="h-12 w-full bg-gradient-to-b from-transparent via-[#38BDF8]/30 to-transparent" />
-              {/* Crisp Bright Cyan-Blue Laser Line */}
               <div className="absolute inset-x-0 top-1/2 h-[2.5px] -translate-y-1/2 bg-[#7DD3FC] shadow-[0_0_14px_3px_rgba(56,189,248,0.95)]" />
-            </div>
-
-            {/* Gold Embossed Country Title */}
-            <div className="relative z-10 pt-1 text-center">
-              <p dir="rtl" className="text-[10px] font-semibold leading-tight text-amber-200/95">
-                المملكة العربية السعودية
-              </p>
-              <p className="mt-0.5 text-[7.5px] font-bold uppercase tracking-[0.14em] text-amber-300/90">
-                Kingdom of Saudi Arabia
-              </p>
-            </div>
-
-            {/* Center Gold-Framed Saudi Flag Emblem */}
-            <div className="relative z-10 my-auto flex flex-col items-center py-2 text-center">
-              <div className="relative h-9 w-14 overflow-hidden rounded-[5px] border border-amber-300/65 bg-[#006C35] shadow-[0_0_16px_rgba(251,191,36,0.16)]">
-                <Image
-                  src="/assets/aistudio/flag_0e27f20f.png"
-                  alt="Flag of Saudi Arabia"
-                  fill
-                  sizes="56px"
-                  referrerPolicy="no-referrer"
-                  className="scale-[1.08] object-cover"
-                />
-              </div>
-              <p className="mt-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-amber-200/95">
-                PASSPORT
-              </p>
-              <p dir="rtl" className="mt-0.5 text-[9px] font-medium text-amber-300/80">
-                جواز سفر
-              </p>
             </div>
           </div>
 

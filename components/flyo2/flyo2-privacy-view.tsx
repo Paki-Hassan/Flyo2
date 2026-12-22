@@ -13,24 +13,24 @@ const privacyCopy = {
     backToHome: 'Back to Flyo2.com',
     eyebrow: 'Last Updated: December 20, 2026 - https://flyo2.com/privacy',
     title: 'Privacy Policy for GDS Pro (FlyO2.com)',
-    lead: 'GDS Pro processes all passport images, passenger details, and itinerary text 100% locally inside your browser.',
+    lead: 'GDS Pro processes all passport, GCC National ID, and Iqama ID images, passenger details, and itinerary text 100% locally inside your browser.',
     chromeBadge: 'Google Chrome Extension - Official Privacy Policy',
     tocLabel: 'On this page',
-    gdsProToc: '01. GDS Pro Privacy Policy',
-    permissionsToc: '02. Extension Permissions & Host Access',
-    nonAffiliationToc: '03. Scope & Non-Affiliation Notice',
-    contactToc: '12. Contact Us',
-    gdsProHeading: '01. Privacy Policy for GDS Pro (FlyO2.com)',
+    gdsProToc: 'GDS Pro Privacy Policy',
+    permissionsToc: 'Extension Permissions & Host Access',
+    nonAffiliationToc: 'Scope & Non-Affiliation Notice',
+    contactToc: 'Contact Us',
+    gdsProHeading: 'Privacy Policy for GDS Pro (FlyO2.com)',
     gdsProUpdated: 'Last Updated: December 20, 2026',
     gdsProPurpose:
-      'Single Purpose Statement: GDS Pro has a single purpose: helping travel agents convert passport images and flight segment text into formatted GDS booking entries and shareable visual itinerary cards.',
+      'Single Purpose Statement: GDS Pro has a single purpose: helping travel agents convert passport, GCC National ID, and Iqama ID images plus flight segment text into formatted GDS booking entries and shareable visual itinerary cards.',
     gdsProLocal:
-      'GDS Pro processes all passport images, passenger details, and itinerary text 100% locally inside your browser.',
+      'GDS Pro processes all passport, GCC National ID, and Iqama ID images, passenger details, and itinerary text 100% locally inside your browser.',
     gdsProCommitments: [
       {
         label: 'No External Data Transmission',
         detail:
-          'GDS Pro does not upload, transmit, or store passport photos, MRZ data, or PNR details on any external server.',
+          'GDS Pro does not upload, transmit, or store passport, GCC National ID, or Iqama ID photos, MRZ data, or PNR details on any external server.',
       },
       {
         label: 'Local Preferences Only',
@@ -48,7 +48,7 @@ const privacyCopy = {
       },
     ],
     gdsProQuestionPrefix: 'For questions, contact:',
-    permissionsHeading: '02. Chrome Extension Permissions & Host Access',
+    permissionsHeading: 'Chrome Extension Permissions & Host Access',
     permissionsIntro:
       'In accordance with Chrome Web Store Developer Program Policies, each permission requested by GDS Pro is strictly scoped to its single travel-desk productivity purpose:',
     permissionsList: [
@@ -70,7 +70,7 @@ const privacyCopy = {
       {
         name: 'offscreen',
         purpose:
-          'Used to run local optical character recognition (OCR) on uploaded passport images inside an isolated offscreen document without sending images to external servers.',
+          'Used to run local optical character recognition (OCR) on uploaded passport, GCC National ID, and Iqama ID images inside an isolated offscreen document without sending images to external servers.',
       },
       {
         name: 'sidePanel',
@@ -83,15 +83,16 @@ const privacyCopy = {
           'Required to detect the Amadeus and Sabre GDS terminal input fields and insert formatted passenger name, APIS (SR DOCS / 3DOCS), and contact (SR CTCM / SR CTCE / 3CTCM / 3CTCE) entries directly into the booking screen. GDS Pro does not read or monitor activity on unrelated websites.',
       },
     ],
-    nonAffiliationHeading: '03. Extension Features & Non-Affiliation Notice',
+    nonAffiliationHeading: 'Extension Features & Non-Affiliation Notice',
     nonAffiliationBody: [
-      'GDS Pro supports local Passport MRZ scanning with expired-passport and infant age warnings, Family & Group Queues (P1–P9) with automatic Adult (ADT), Child (CHD), and Infant (INF) formatting, 110+ airline contact presets, and a visual PNG itinerary card generator across Light, Dark, and Green themes in 5 languages (English, Arabic, Urdu, Malayalam, and Bengali).',
+      'GDS Pro supports local Passport, GCC National ID, and Iqama ID OCR/MRZ scanning with expired-document and infant age warnings, Family & Group Queues (P1–P9) with automatic Adult (ADT), Child (CHD), and Infant (INF) formatting, 110+ airline contact presets, and a visual PNG itinerary card generator across Light, Dark, and Green themes in 5 languages (English, Arabic, Urdu, Malayalam, and Bengali).',
+      'OCR Verification Disclaimer: OCR extracts data from passports, GCC National IDs, and Iqama IDs, but agents must verify all extracted fields before entering them into the GDS. Travel agents are solely responsible for any name mismatch or mistake; FlyO2.com is not liable to travel agents or airlines.',
       'Independent Tool Disclosure: GDS Pro is an independent productivity tool compatible with Amadeus and Sabre web terminals and is not affiliated with or endorsed by Amadeus IT Group or Sabre Corporation.',
     ],
     sections: [
       {
         id: 'overview',
-        title: '04. FlyO2.com Platform Overview',
+        title: 'FlyO2.com Platform Overview',
         body: [
           'Flyo2.com ("FlyO2", "we", "our", or "us") provides travel technology, custom OTA platform development, digital marketing, GDS workflow integration, and IATA EasyPay onboarding assistance. Beyond GDS Pro’s 100% local browser execution, this policy also explains how we handle consultation inquiries submitted directly on flyo2.com.',
           'We do not sell, rent, or trade your personal information to third-party advertisers or data brokers.',
@@ -99,7 +100,7 @@ const privacyCopy = {
       },
       {
         id: 'information-collected',
-        title: '05. Information We Collect on FlyO2.com',
+        title: 'Information We Collect on FlyO2.com',
         body: [
           'Information you provide directly: When you submit a consultation or discovery-call inquiry, we collect your full name, agency or company name, work email address, phone number, selected solution focus, and any project brief or monthly volume details you choose to share.',
           'Technical and usage data: Like most websites, standard server logs may record browser type, device type, referring page, approximate region, IP address, and request timestamps strictly for security, reliability, and diagnostics.',
@@ -107,7 +108,7 @@ const privacyCopy = {
       },
       {
         id: 'how-we-use',
-        title: '06. How We Use Information',
+        title: 'How We Use Information',
         body: [
           'Respond to consultation requests and prepare scoped commercial or technical proposals for your travel agency.',
           'Coordinate GDS integration assessments, OTA platform setup, digital marketing campaigns, and IATA EasyPay onboarding discussions.',
@@ -116,7 +117,7 @@ const privacyCopy = {
       },
       {
         id: 'third-party-services',
-        title: '07. Service Providers & External Links',
+        title: 'Service Providers & External Links',
         body: [
           'We may rely on trusted cloud hosting providers to operate our website securely under strict confidentiality and security controls.',
           'Any integration with external travel networks such as Amadeus, Sabre, Travelport, or IATA EasyPay is conducted strictly under separate agency agreements authorized by your business.',
@@ -125,7 +126,7 @@ const privacyCopy = {
       },
       {
         id: 'storage-security',
-        title: '08. Data Retention & Security',
+        title: 'Data Retention & Security',
         body: [
           'We apply reasonable administrative, technical, and transport-level safeguards (including HTTPS encryption and security headers) to protect submitted information from unauthorized access, alteration, or disclosure.',
           'Consultation inquiries are retained only as long as necessary to respond to your request, maintain active advisory records, or satisfy applicable legal, accounting, and audit requirements.',
@@ -133,7 +134,7 @@ const privacyCopy = {
       },
       {
         id: 'your-rights',
-        title: '09. Your Privacy Rights',
+        title: 'Your Privacy Rights',
         body: [
           'Depending on your jurisdiction—including under Saudi Arabia’s Personal Data Protection Law (PDPL) and comparable regional frameworks—you may have the right to request access to, correction of, or deletion of personal information you have submitted to us, or to object to certain forms of processing.',
           'To exercise any of these rights or request deletion of a consultation inquiry, email Support@flyO2.com or use the inquiry form on our Get Started page and reference your inquiry code (for example, FLY-XXXXX) if available.',
@@ -141,14 +142,14 @@ const privacyCopy = {
       },
       {
         id: 'cookies',
-        title: '10. Cookies & Browser Storage',
+        title: 'Cookies & Browser Storage',
         body: [
           'Flyo2.com keeps cookie usage minimal and does not run cross-site advertising trackers. Essential browser state may be used solely to support core site functionality.',
         ],
       },
       {
         id: 'changes',
-        title: '11. Policy Updates',
+        title: 'Policy Updates',
         body: [
           'We may revise this Privacy Policy from time to time to reflect updates to GDS Pro, our travel solutions platform, advisory services, or legal requirements. Any updates will be published on this page with a revised Last Updated date.',
         ],
@@ -164,24 +165,24 @@ const privacyCopy = {
     backToHome: 'العودة إلى Flyo2.com',
     eyebrow: 'آخر تحديث: 20 ديسمبر 2026 - https://flyo2.com/ar/privacy',
     title: 'سياسة الخصوصية لإضافة GDS Pro ومنصة FlyO2.com',
-    lead: 'تعالج إضافة GDS Pro جميع صور جوازات السفر وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
+    lead: 'تعالج إضافة GDS Pro جميع صور جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
     chromeBadge: 'إضافة Google Chrome - سياسة الخصوصية الرسمية',
     tocLabel: 'محتويات الصفحة',
-    gdsProToc: '01. سياسة خصوصية GDS Pro',
-    permissionsToc: '02. صلاحيات الإضافة ونطاق العمل',
-    nonAffiliationToc: '03. المزايا وإخلاء المسؤولية',
-    contactToc: '12. تواصل معنا',
-    gdsProHeading: '01. سياسة الخصوصية لإضافة GDS Pro (FlyO2.com)',
+    gdsProToc: 'سياسة خصوصية GDS Pro',
+    permissionsToc: 'صلاحيات الإضافة ونطاق العمل',
+    nonAffiliationToc: 'المزايا وإخلاء المسؤولية',
+    contactToc: 'تواصل معنا',
+    gdsProHeading: 'سياسة الخصوصية لإضافة GDS Pro (FlyO2.com)',
     gdsProUpdated: 'آخر تحديث: 20 ديسمبر 2026',
     gdsProPurpose:
-      'بيان الغرض الوحيد: تتمتع إضافة GDS Pro بغرض واحد محدد: مساعدة وكلاء السفر على تحويل صور جوازات السفر ونصوص مقاطع الطيران إلى أوامر حجز GDS منسقة وبطاقات خط سير مرئية قابلة للمشاركة.',
+      'بيان الغرض الوحيد: تتمتع إضافة GDS Pro بغرض واحد محدد: مساعدة وكلاء السفر على تحويل صور جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة ونصوص مقاطع الطيران إلى أوامر حجز GDS منسقة وبطاقات خط سير مرئية قابلة للمشاركة.',
     gdsProLocal:
-      'تعالج إضافة GDS Pro جميع صور جوازات السفر وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
+      'تعالج إضافة GDS Pro جميع صور جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
     gdsProCommitments: [
       {
         label: 'عدم إرسال أي بيانات لخوادم خارجية',
         detail:
-          'لا تقوم GDS Pro برفع أو إرسال أو تخزين صور جوازات السفر أو بيانات المنطقة المقروءة آلياً (MRZ) أو تفاصيل الحجز (PNR) على أي خادم خارجي.',
+          'لا تقوم GDS Pro برفع أو إرسال أو تخزين صور جوازات السفر أو الهوية الوطنية الخليجية أو الإقامة أو بيانات المنطقة المقروءة آلياً (MRZ) أو تفاصيل الحجز (PNR) على أي خادم خارجي.',
       },
       {
         label: 'التفضيلات المحلية فقط',
@@ -199,7 +200,7 @@ const privacyCopy = {
       },
     ],
     gdsProQuestionPrefix: 'للاستفسارات، تواصل عبر:',
-    permissionsHeading: '02. صلاحيات إضافة Chrome ونطاق الوصول للمواقع',
+    permissionsHeading: 'صلاحيات إضافة Chrome ونطاق الوصول للمواقع',
     permissionsIntro:
       'وفقاً لسياسات مطوري سوق Chrome الإلكتروني، تقتصر كل صلاحية تطلبها إضافة GDS Pro على وظيفتها الوحيدة في أتمتة مكتب السفر:',
     permissionsList: [
@@ -221,7 +222,7 @@ const privacyCopy = {
       {
         name: 'offscreen',
         purpose:
-          'تُستخدم لتشغيل التعرف البصري على الحروف (OCR) محلياً على صور الجوازات المرفوعة داخل مستند معزول دون إرسال الصور إلى خوادم خارجية.',
+          'تُستخدم لتشغيل التعرف البصري على الحروف (OCR) محلياً على صور جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة المرفوعة داخل مستند معزول دون إرسال الصور إلى خوادم خارجية.',
       },
       {
         name: 'sidePanel',
@@ -234,15 +235,16 @@ const privacyCopy = {
           'مطلوبة فقط لاكتشاف حقول الإدخال في شاشات أماديوس وسيبر وإدراج أسماء المسافرين وبيانات APIS (SR DOCS / 3DOCS) وبيانات التواصل (SR CTCM / SR CTCE / 3CTCM / 3CTCE) مباشرة في شاشة الحجز. لا تقرأ الإضافة أي بيانات من مواقع أخرى.',
       },
     ],
-    nonAffiliationHeading: '03. مزايا الإضافة وإشعار الاستقلالية',
+    nonAffiliationHeading: 'مزايا الإضافة وإشعار الاستقلالية',
     nonAffiliationBody: [
-      'تدعم GDS Pro مسح جواز السفر محلياً مع تنبيهات انتهاء الصلاحية وأعمار الرضع، وقوائم العائلات والمجموعات (P1–P9) بتنسيق البالغ (ADT) والطفل (CHD) والرضيع (INF)، وأكثر من 110 شركة طيران، وتوليد بطاقات خط سير PNG بألوان فاتح وداكن وأخضر عبر 5 لغات (العربية والإنجليزية والأردو والمالايالامية والبنغالية).',
+      'تدعم GDS Pro مسح جواز السفر والهوية الوطنية الخليجية وبطاقة الإقامة محلياً مع تنبيهات انتهاء الصلاحية وأعمار الرضع، وقوائم العائلات والمجموعات (P1–P9) بتنسيق البالغ (ADT) والطفل (CHD) والرضيع (INF)، وأكثر من 110 شركة طيران، وتوليد بطاقات خط سير PNG بألوان فاتح وداكن وأخضر عبر 5 لغات (العربية والإنجليزية والأردو والمالايالامية والبنغالية).',
+      'إخلاء مسؤولية استخراج OCR: تستخرج تقنية OCR البيانات من جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة، ولكن يجب على موظفي السفر التحقق من جميع البيانات قبل إدخالها في GDS. وتتحمل وكالة السفر وموظفوها وحدهم المسؤولية عن أي عدم تطابق في الاسم أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
       'إفصاح أداة مستقلة: إضافة GDS Pro هي أداة إنتاجية مستقلة متوافقة مع محطات أماديوس وسيبر عبر الويب وليست تابعة أو معتمدة من قبل Amadeus IT Group أو Sabre Corporation.',
     ],
     sections: [
       {
         id: 'overview',
-        title: '04. نظرة عامة على منصة FlyO2.com',
+        title: 'نظرة عامة على منصة FlyO2.com',
         body: [
           'تقدم Flyo2.com حلول تقنية السفر وتطوير مواقع الحجز الإلكترونية (OTA) والتسويق الرقمي وأتمتة مسار العمل والتأهيل لنظام IATA EasyPay. بالإضافة إلى المعالجة المحلية الكاملة في إضافة GDS Pro، توضح هذه السياسة كيفية تعاملنا مع طلبات الاستشارة المقدمة عبر flyo2.com.',
           'نحن لا نبيع أو نؤجر أو نتاجر بمعلوماتك الشخصية مع أي معلنين أو وسطاء بيانات.',
@@ -250,7 +252,7 @@ const privacyCopy = {
       },
       {
         id: 'information-collected',
-        title: '05. البيانات التي نجمعها عبر FlyO2.com',
+        title: 'البيانات التي نجمعها عبر FlyO2.com',
         body: [
           'البيانات التي تقدمها مباشرة: عند إرسال طلب استشارة أو حجز مكالمة، نجمع اسمك الكامل واسم الوكالة أو الشركة وبريد العمل ورقم الهاتف ونوع الحل المطلوب وأي تفاصيل مشروع تشاركها معنا.',
           'البيانات التقنية وسجلات الخادم: قد تسجل خوادم الاستضافة القياسية نوع المتصفح والجهاز والصفحة المُحيلة وعنوان IP وتوقيت الطلب لأغراض الأمان والموثوقية فقط.',
@@ -258,7 +260,7 @@ const privacyCopy = {
       },
       {
         id: 'how-we-use',
-        title: '06. كيفية استخدام البيانات',
+        title: 'كيفية استخدام البيانات',
         body: [
           'الرد على طلبات الاستشارة وإعداد العروض الفنية والتجارية المناسبة لوكالة السفر الخاصة بك.',
           'تنسيق دراسات التكامل مع أنظمة GDS وتجهيز مواقع OTA وحملات التسويق وإجراءات التقديم على IATA EasyPay.',
@@ -267,7 +269,7 @@ const privacyCopy = {
       },
       {
         id: 'third-party-services',
-        title: '07. مزودو الخدمة والروابط الخارجية',
+        title: 'مزودو الخدمة والروابط الخارجية',
         body: [
           'قد نعتمد على مزودي استضافة سحابية موثوقين لتشغيل الموقع بأمان ووفق ضوابط سرية صارمة.',
           'يتم أي ربط فعلي مع الشبكات الخارجية مثل أماديوس وسيبر وترافلبورت أو IATA EasyPay بموجب اتفاقيات وكالة مستقلة ومصرح بها من شركتك.',
@@ -276,7 +278,7 @@ const privacyCopy = {
       },
       {
         id: 'storage-security',
-        title: '08. حفظ البيانات والأمان',
+        title: 'حفظ البيانات والأمان',
         body: [
           'نطبق ضوابط إدارية وتقنية وتشفير نقل (HTTPS) لحماية طلبات الاستشارة من الوصول غير المصرح به أو التعديل أو الإفصاح.',
           'تُحفظ استفسارات الاستشارة فقط للمدة اللازمة للرد على طلبك أو استيفاء المتطلبات التعاقدية والقانونية.',
@@ -284,7 +286,7 @@ const privacyCopy = {
       },
       {
         id: 'your-rights',
-        title: '09. حقوق الخصوصية الخاصة بك',
+        title: 'حقوق الخصوصية الخاصة بك',
         body: [
           'وفقاً للأنظمة المعمول بها—بما في ذلك نظام حماية البيانات الشخصية في المملكة العربية السعودية (PDPL)—يحق لك طلب الوصول إلى بياناتك المقدمة لنا أو تصحيحها أو حذفها.',
           'لممارسة هذه الحقوق أو طلب حذف طلب استشارة، راسلنا على Support@flyO2.com مع ذكر الرقم المرجعي للطلب (مثل FLY-XXXXX) إن توفر.',
@@ -292,14 +294,14 @@ const privacyCopy = {
       },
       {
         id: 'cookies',
-        title: '10. ملفات الارتباط وتخزين المتصفح',
+        title: 'ملفات الارتباط وتخزين المتصفح',
         body: [
           'يقتصر استخدام ملفات المتصفح على الحد الأدنى الضروري لتشغيل الوظائف الأساسية للموقع دون أي أدوات تتبع إعلانية.',
         ],
       },
       {
         id: 'changes',
-        title: '11. تحديثات السياسة',
+        title: 'تحديثات السياسة',
         body: [
           'قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر لتعكس التطورات في إضافة GDS Pro أو خدمات Flyo2.com أو المتطلبات النظامية، مع تحديث تاريخ آخر مراجعة في أعلى الصفحة.',
         ],

@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { Flyo2SolutionView } from '@/components/flyo2/flyo2-solution-view'
 
 export const metadata: Metadata = {
-  title: 'التسويق الرقمي لوكالات السفر | FlyO2.com',
+  title: 'تسويق رقمي مصمم خصيصاً لوكالات السفر ومواقع الحجز (OTA) | FlyO2.com',
   description:
-    'ضاعف الحجوزات المباشرة وطلبات السفر عبر السعودية والإمارات والخليج من خلال حملات البحث والتواصل الاجتماعي وتحسين محركات البحث.',
+    'اجلب المسافرين ذوي نية الشراء العالية إلى محرك حجزك عبر حملات بحث عربية وإنجليزية ومنصات مقارنة الأسعار وحملات التواصل وتتبع عائد الحجوزات ROAS.',
 }
 
 export default function ArabicDigitalMarketingPage() {

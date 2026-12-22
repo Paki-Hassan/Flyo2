@@ -133,22 +133,15 @@ export function Flyo2OxygenFooter({
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-6 lg:gap-6">
             {/* Column 1: Brand Identity */}
-            <div className="col-span-2 flex flex-col justify-between gap-4 sm:col-span-3 lg:col-span-1">
-              <div className="space-y-3">
-                <Link
-                  href={isHome ? '#top' : basePath || '/'}
-                  aria-label="FlyO2.com Home"
-                  className="inline-flex w-fit items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]"
-                >
-                  <Flyo2Logo variant="dark" size="sm" />
-                </Link>
-                <p className="max-w-xs text-xs leading-relaxed text-slate-400">
-                  {isAr
-                    ? 'بنية أتمتة ذكية لحلول OTA وأتمتة GDS وتفعيل IATA EasyPay.'
-                    : 'Smart automation infrastructure for custom OTAs, GDS workflows, and IATA EasyPay.'}
-                </p>
-              </div>
-              <p className="text-[11px] text-slate-500">
+            <div className="col-span-2 flex flex-col items-start gap-2.5 sm:col-span-3 lg:col-span-1">
+              <Link
+                href={isHome ? '#top' : basePath || '/'}
+                aria-label="FlyO2.com Home"
+                className="inline-flex w-fit items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]"
+              >
+                <Flyo2Logo variant="dark" size="sm" />
+              </Link>
+              <p className="text-[11px] leading-relaxed text-slate-400">
                 {isAr
                   ? `© ${new Date().getFullYear()} FlyO2.com. جميع الحقوق محفوظة.`
                   : `© ${new Date().getFullYear()} FlyO2.com. All rights reserved.`}
@@ -312,7 +305,7 @@ export function Flyo2OxygenFooter({
                 ))}
                 <li className="flex min-h-[22px] items-center gap-2.5 text-slate-300">
                   <span className="flex w-5 shrink-0 items-center justify-center text-[#38BDF8]">
-                    <Globe className="size-[16px]" aria-hidden="true" />
+                    <Globe className="size-[20px]" strokeWidth={1.9} aria-hidden="true" />
                   </span>
                   <span className="leading-snug">{isAr ? 'حول العالم' : 'Worldwide'}</span>
                 </li>
