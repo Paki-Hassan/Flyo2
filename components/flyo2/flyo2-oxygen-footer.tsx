@@ -93,15 +93,10 @@ export function Flyo2OxygenFooter({
           </div>
 
           {/* Column 3: Direct Consultation Action */}
-          <div className="flex items-center justify-between gap-4 border-t border-white/[0.08] py-3 md:justify-center md:border-s md:border-t-0 md:py-3.5">
-            <div className="text-start">
-              <p className="text-[11px] font-medium text-slate-400">
-                {isAr ? 'ابدأ تفعيل وكالتك الآن:' : 'Launch with FlyO2:'}
-              </p>
-              <p className="text-xs font-medium text-slate-200">
-                {isAr ? 'استشارة وتأسيس فوري' : 'Consultation & onboarding'}
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] py-3 md:justify-center md:border-s md:border-t-0 md:px-5 md:py-3.5 lg:flex-nowrap lg:gap-4 lg:px-6">
+            <p className="whitespace-nowrap text-start font-display text-sm font-semibold text-white">
+              {isAr ? 'ابدأ مع FlyO2' : 'Launch with FlyO2'}
+            </p>
             <Link
               href={contactHref}
               className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-5 text-xs font-bold text-[#05070A] shadow-lg shadow-sky-500/20 transition-transform hover:scale-[1.02]"

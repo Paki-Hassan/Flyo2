@@ -319,15 +319,12 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
                   </Link>
 
                   <a
+                    dir="ltr"
                     href="mailto:Support@flyO2.com"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.04] px-5 py-2.5 text-center text-xs font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white sm:h-12 sm:w-auto sm:px-6 sm:text-sm"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-slate-900/70 px-5 text-sm font-medium text-slate-200 backdrop-blur-md transition-colors hover:border-[#38BDF8]/40 hover:text-white sm:h-12 sm:w-auto sm:px-6 sm:text-base"
                   >
                     <Mail className="size-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
-                    <span>
-                      {isAr
-                        ? 'تواصل مع دعم المؤسسات (Support@flyO2.com)'
-                        : 'Contact Enterprise Support (Support@flyO2.com)'}
-                    </span>
+                    <span>Support@flyO2.com</span>
                   </a>
                 </div>
               </motion.div>

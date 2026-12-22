@@ -1,13 +1,12 @@
 'use client'
 
+import Image from 'next/image'
 import {
   BellRing,
   CreditCard,
   Layers,
   Plane,
-  Play,
   Search,
-  Smartphone,
 } from 'lucide-react'
 
 export function Flyo2AppPromo({ isAr }: { isAr: boolean }) {
@@ -15,12 +14,14 @@ export function Flyo2AppPromo({ isAr }: { isAr: boolean }) {
     {
       name: 'App Store',
       sub: isAr ? 'قريباً على' : 'Coming soon on',
-      icon: Smartphone,
+      icon: '/assets/stores/app-store.jpg',
+      alt: 'Apple App Store logo',
     },
     {
       name: 'Google Play',
       sub: isAr ? 'قريباً على' : 'Coming soon on',
-      icon: Play,
+      icon: '/assets/stores/google-play.jpg',
+      alt: 'Google Play logo',
     },
   ]
 
@@ -55,28 +56,30 @@ export function Flyo2AppPromo({ isAr }: { isAr: boolean }) {
           </p>
 
           <div className="grid w-full max-w-xs grid-cols-1 gap-2.5 sm:max-w-md sm:grid-cols-2 lg:max-w-[210px] lg:grid-cols-1">
-            {stores.map((store) => {
-              const Icon = store.icon
-              return (
-                <div
-                  key={store.name}
-                  dir="ltr"
-                  className="flex select-none items-center gap-3 rounded-xl border border-white/[0.12] bg-[#0B1220]/90 px-3.5 py-2.5 text-left"
-                >
-                  <Icon
-                    className="size-5 shrink-0 text-[#38BDF8]"
-                    strokeWidth={1.8}
-                    aria-hidden="true"
+            {stores.map((store) => (
+              <div
+                key={store.name}
+                dir="ltr"
+                className="flex select-none items-center gap-3 rounded-xl border border-white/[0.12] bg-[#0B1220]/90 px-3.5 py-2.5 text-left"
+              >
+                <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden">
+                  <Image
+                    src={store.icon}
+                    alt={store.alt}
+                    width={32}
+                    height={32}
+                    referrerPolicy="no-referrer"
+                    className="size-8 object-contain mix-blend-lighten"
                   />
-                  <div className="min-w-0 leading-tight">
-                    <p className="text-[10px] font-medium text-slate-400">{store.sub}</p>
-                    <p className="font-display text-sm font-semibold text-white">
-                      {store.name}
-                    </p>
-                  </div>
+                </span>
+                <div className="min-w-0 leading-tight">
+                  <p className="text-[10px] font-medium text-slate-400">{store.sub}</p>
+                  <p className="font-display text-sm font-semibold text-white">
+                    {store.name}
+                  </p>
                 </div>
-              )
-            })}
+              </div>
+            ))}
           </div>
         </div>
 
