@@ -36,7 +36,7 @@ const pillars: Array<{
     description:
       'Branded flight booking engines with multi-currency checkout & automated ticketing.',
     descriptionAr:
-      'محركات حجز طيران بهوية وكالتك مع دفع بمدى والعملات المتعددة وإصدار تذاكر آلي.',
+      'محركات حجز طيران بهوية وكالتك مع دفع متعدد العملات وإصدار تذاكر آلي.',
   },
   {
     id: 'gds-workflow',
@@ -55,7 +55,7 @@ const pillars: Array<{
     title: 'Pre-Paid IATA (EasyPay) Setup',
     titleAr: 'تفعيل أياتا مسبق الدفع (EasyPay)',
     description: 'Streamlined IATA accreditation & settlement onboarding.',
-    descriptionAr: 'تأسيس واعتماد أياتا وتسوية مالية ميسّرة بدون ضمانات بنكية ثقيلة.',
+    descriptionAr: 'إجراءات ميسّرة لاعتماد أياتا وإعداد التسوية المالية.',
   },
   {
     id: 'digital-marketing',
@@ -66,7 +66,7 @@ const pillars: Array<{
     description:
       'Targeted search, social & conversion campaigns tailored for GCC travel agencies.',
     descriptionAr:
-      'حملات بحث وسوشيال ميديا موجهة ترفع حجوزات وكالتك في السعودية والخليج.',
+      'حملات بحث وتواصل وتحويل موجهة ومصممة لوكالات السفر في الخليج.',
   },
 ]
 

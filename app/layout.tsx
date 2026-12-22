@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
+import Script from 'next/script'
 import {
   IBM_Plex_Sans_Arabic,
   JetBrains_Mono,
   Outfit,
   Plus_Jakarta_Sans,
 } from 'next/font/google'
+import { buildAlternates, DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/seo'
 import './globals.css'
 
 const outfit = Outfit({
@@ -35,18 +38,34 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
   display: 'swap',
 })
 
+const GTM_ID = 'GTM-WQT755FZ'
+const DEFAULT_TITLE = 'FlyO2.com — Smart Automation Infrastructure for Modern Travel'
+const DEFAULT_DESCRIPTION =
+  'From GDS contracts to live OTAs—smart automation infrastructure built for modern travel solutions: custom OTAs, Amadeus & Sabre incentives, GDS Pro, and IATA EasyPay setup.'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'FlyO2.com — Smart Automation Infrastructure for Modern Travel',
+    default: DEFAULT_TITLE,
     template: '%s | FlyO2.com',
   },
-  description:
-    'From GDS contracts to live OTAs—smart automation infrastructure built for modern travel solutions: custom OTAs, Amadeus & Sabre incentives, GDS Pro, and IATA EasyPay setup.',
+  description: DEFAULT_DESCRIPTION,
+  alternates: buildAlternates('/', 'en'),
   openGraph: {
-    title: 'FlyO2.com — Smart Automation Infrastructure for Modern Travel',
-    description:
-      'From GDS contracts to live OTAs—smart automation infrastructure built for modern travel solutions.',
+    type: 'website',
+    url: '/',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     siteName: 'FlyO2.com',
+    locale: 'en_US',
+    alternateLocale: ['ar_SA'],
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
   },
   icons: {
     icon: [
@@ -62,18 +81,40 @@ export const viewport: Viewport = {
   themeColor: '#05070A',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const headerStore = await headers()
+  const isArabic = headerStore.get('x-flyo2-locale') === 'ar'
+
   return (
     <html
-      lang="en"
-      dir="ltr"
+      lang={isArabic ? 'ar' : 'en'}
+      dir={isArabic ? 'rtl' : 'ltr'}
       className={`${outfit.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${ibmPlexSansArabic.variable}`}
     >
       <body className="min-h-dvh bg-[#05070A] font-sans text-[#F8FAFC] antialiased">
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            className="hidden"
+            title="Google Tag Manager"
+          />
+        </noscript>
+        <Script
+          id="gtm-script"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-datalayer" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
         {children}
       </body>
     </html>

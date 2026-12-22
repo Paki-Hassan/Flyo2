@@ -33,6 +33,7 @@ export function Flyo2Contact({
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [message, setMessage] = useState(prefilledMessage)
+  const [website, setWebsite] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null)
@@ -78,10 +79,18 @@ export function Flyo2Contact({
           phone: phone.trim(),
           solution: selectedSolution,
           message: message.trim(),
+          website,
         }),
       })
       const data = await response.json()
       if (!response.ok) {
+        if (response.status === 429) {
+          throw new Error(
+            isAr
+              ? 'تم إرسال عدد كبير من الطلبات. يرجى الانتظار بضع دقائق والمحاولة مجدداً.'
+              : data.error || 'Too many requests. Please wait a few minutes and try again.',
+          )
+        }
         throw new Error(data.error || copy.errors.fallback)
       }
       setReceipt({
@@ -96,6 +105,7 @@ export function Flyo2Contact({
       setEmail('')
       setPhone('')
       setMessage('')
+      setWebsite('')
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : copy.errors.fallback)
     } finally {
@@ -195,6 +205,23 @@ export function Flyo2Contact({
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              {/* Honeypot field hidden from human users and screen readers */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none fixed -top-[100vh] left-0 h-px w-px overflow-hidden opacity-0"
+              >
+                <label htmlFor="flyo2-website">Website</label>
+                <input
+                  id="flyo2-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(event) => setWebsite(event.target.value)}
+                />
+              </div>
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="flyo2-name" className="mb-1.5 block text-xs font-medium text-slate-300">

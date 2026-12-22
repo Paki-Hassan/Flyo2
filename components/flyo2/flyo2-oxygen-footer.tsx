@@ -19,13 +19,11 @@ const footerSocials = [
     name: 'Facebook',
     nameAr: 'فيسبوك',
     icon: '/assets/social/facebook.png',
-    href: 'https://facebook.com',
   },
   {
     name: 'TikTok',
     nameAr: 'تيك توك',
     icon: '/assets/social/tiktok.png',
-    href: 'https://tiktok.com',
   },
 ] as const
 
@@ -255,25 +253,27 @@ export function Flyo2OxygenFooter({
               </h3>
               <ul className="m-0 mt-2.5 list-none space-y-1.5 p-0">
                 {footerSocials.map((social) => (
-                  <li key={social.name}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex min-h-[22px] items-center gap-2.5 text-sky-300/90 transition-colors hover:text-[#38BDF8]"
-                    >
-                      <span className="flex size-[18px] shrink-0 items-center justify-center">
-                        <Image
-                          src={social.icon}
-                          alt={`${social.name} icon`}
-                          width={18}
-                          height={18}
-                          referrerPolicy="no-referrer"
-                          className="size-[18px] object-contain"
-                        />
-                      </span>
-                      <span className="leading-none">{isAr ? social.nameAr : social.name}</span>
-                    </a>
+                  <li
+                    key={social.name}
+                    className="flex min-h-[22px] items-center gap-2.5 text-slate-400"
+                    aria-label={`${isAr ? social.nameAr : social.name} — ${isAr ? 'قريباً' : 'Coming soon'}`}
+                  >
+                    <span className="flex size-[18px] shrink-0 items-center justify-center opacity-75">
+                      <Image
+                        src={social.icon}
+                        alt={`${social.name} icon`}
+                        width={18}
+                        height={18}
+                        referrerPolicy="no-referrer"
+                        className="size-[18px] object-contain"
+                      />
+                    </span>
+                    <span className="leading-none text-slate-300">
+                      {isAr ? social.nameAr : social.name}
+                    </span>
+                    <span className="text-[11px] leading-none text-slate-500">
+                      {isAr ? '— قريباً' : '— Coming soon'}
+                    </span>
                   </li>
                 ))}
               </ul>

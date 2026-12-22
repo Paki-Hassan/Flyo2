@@ -97,8 +97,8 @@ export function Flyo2GdsProShowcase({ locale = 'en' }: { locale?: Flyo2Locale })
             </div>
             <p className="mt-0.5 text-xs text-slate-400">
               {isAr
-                ? 'أتمتة الجوازات والهوية الوطنية الخليجية والإقامة بنقرة واحدة'
-                : 'Passport, GCC National ID & Iqama ID Automation'}
+                ? 'أتمتة بيانات جوازات السفر'
+                : 'Passport Data Automation'}
             </p>
           </div>
         </div>

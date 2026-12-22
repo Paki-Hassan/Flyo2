@@ -1,16 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
-  serverExternalPackages: ['all-the-cities'],
   allowedDevOrigins: [
     '**.run.app',
     '**.aistudio.google.com',
     '**.googleusercontent.com',
     '127.0.0.1',
   ],
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     unoptimized: true,
   },
