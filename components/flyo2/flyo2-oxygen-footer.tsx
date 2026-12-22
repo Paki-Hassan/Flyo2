@@ -32,10 +32,7 @@ const footerSocials = [
 const footerMarkets = [
   { code: 'SA', name: 'Saudi Arabia', nameAr: 'المملكة العربية السعودية', flag: '/assets/flags/sa.png' },
   { code: 'AE', name: 'United Arab Emirates', nameAr: 'الإمارات العربية المتحدة', flag: '/assets/flags/ae.png' },
-  { code: 'KW', name: 'Kuwait', nameAr: 'الكويت', flag: '/assets/flags/kw.png' },
   { code: 'BH', name: 'Bahrain', nameAr: 'البحرين', flag: '/assets/flags/bh.png' },
-  { code: 'OM', name: 'Oman', nameAr: 'عُمان', flag: '/assets/flags/om.png' },
-  { code: 'QA', name: 'Qatar', nameAr: 'قطر', flag: '/assets/flags/qa.png' },
 ] as const
 
 export function Flyo2OxygenFooter({
@@ -56,9 +53,9 @@ export function Flyo2OxygenFooter({
     <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#05070A] text-xs text-slate-300">
       {/* Upper Support & Consultation Bar */}
       <div className="border-b border-[#38BDF8]/30 bg-gradient-to-r from-[#091322] via-[#0B1728] to-[#091322]">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 px-4 sm:px-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-[1680px] grid-cols-1 px-4 sm:px-6 md:grid-cols-3 lg:px-10 xl:px-12">
           {/* Column 1: 24/7 Email Support */}
-          <div className="flex items-center justify-start gap-3.5 py-5 md:justify-center md:py-6">
+          <div className="flex items-center justify-start gap-3 py-3 md:justify-center md:py-3.5">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#38BDF8]">
               <Headphones className="size-4.5" aria-hidden="true" />
             </div>
@@ -77,7 +74,7 @@ export function Flyo2OxygenFooter({
           </div>
 
           {/* Column 2: WhatsApp Support */}
-          <div className="flex items-center justify-start gap-3.5 border-t border-white/[0.08] py-5 md:justify-center md:border-s md:border-t-0 md:py-6">
+          <div className="flex items-center justify-start gap-3 border-t border-white/[0.08] py-3 md:justify-center md:border-s md:border-t-0 md:py-3.5">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-emerald-400/35 bg-emerald-400/10 text-emerald-400">
               <MessageCircle className="size-4.5" aria-hidden="true" />
             </div>
@@ -98,7 +95,7 @@ export function Flyo2OxygenFooter({
           </div>
 
           {/* Column 3: Direct Consultation Action */}
-          <div className="flex items-center justify-between gap-4 border-t border-white/[0.08] py-5 md:justify-center md:border-s md:border-t-0 md:py-6">
+          <div className="flex items-center justify-between gap-4 border-t border-white/[0.08] py-3 md:justify-center md:border-s md:border-t-0 md:py-3.5">
             <div className="text-start">
               <p className="text-[11px] font-medium text-slate-400">
                 {isAr ? 'ابدأ تفعيل وكالتك الآن:' : 'Launch with FlyO2:'}
@@ -122,7 +119,7 @@ export function Flyo2OxygenFooter({
       </div>
 
       {/* Multi-Column Directory Footer with Ascending Oxygen Bubbles */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#05070A] via-[#060C16] to-[#07182C] px-4 py-12 sm:px-6 sm:py-14">
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#05070A] via-[#060C16] to-[#07182C] px-4 py-6 sm:px-6 sm:py-7 lg:px-10 xl:px-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#7DD3FC]/75 to-transparent shadow-[0_0_12px_rgba(56,189,248,0.5)]"
@@ -130,8 +127,8 @@ export function Flyo2OxygenFooter({
 
         <Flyo2OxygenCanvas />
 
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 lg:grid-cols-6 lg:gap-6">
+        <div className="relative z-10 mx-auto max-w-[1680px]">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-6">
             {/* Column 1: Brand Identity */}
             <div className="col-span-2 flex flex-col items-start gap-2.5 sm:col-span-3 lg:col-span-1">
               <Link
@@ -153,7 +150,7 @@ export function Flyo2OxygenFooter({
               <h3 className="font-display text-sm font-semibold text-white">
                 {isAr ? 'الحلول' : 'Solutions'}
               </h3>
-              <ul className="m-0 mt-3.5 list-none space-y-2.5 p-0">
+              <ul className="m-0 mt-2.5 list-none space-y-1.5 p-0">
                 {footerSolutions.map((item) => (
                   <li key={item.href}>
                     <Link
@@ -172,7 +169,7 @@ export function Flyo2OxygenFooter({
               <h3 className="font-display text-sm font-semibold text-white">
                 {isAr ? 'القانونية' : 'Legal'}
               </h3>
-              <ul className="m-0 mt-3.5 list-none space-y-2.5 p-0">
+              <ul className="m-0 mt-2.5 list-none space-y-1.5 p-0">
                 <li>
                   <Link
                     href={isAr ? '/ar/terms' : '/terms'}
@@ -213,7 +210,7 @@ export function Flyo2OxygenFooter({
               <h3 className="font-display text-sm font-semibold text-white">
                 {isAr ? 'الدعم' : 'Support'}
               </h3>
-              <ul className="m-0 mt-3.5 list-none space-y-2.5 p-0">
+              <ul className="m-0 mt-2.5 list-none space-y-1.5 p-0">
                 <li>
                   <Link
                     href={isAr ? '/ar/faqs' : '/faqs'}
@@ -256,7 +253,7 @@ export function Flyo2OxygenFooter({
               <h3 className="font-display text-sm font-semibold text-white">
                 {isAr ? 'التواصل الاجتماعي' : 'Social Media'}
               </h3>
-              <ul className="m-0 mt-3.5 list-none space-y-2.5 p-0">
+              <ul className="m-0 mt-2.5 list-none space-y-1.5 p-0">
                 {footerSocials.map((social) => (
                   <li key={social.name}>
                     <a
@@ -287,7 +284,7 @@ export function Flyo2OxygenFooter({
               <h3 className="font-display text-sm font-semibold text-white">
                 {isAr ? 'الدول والأسواق' : 'Markets'}
               </h3>
-              <ul className="m-0 mt-3.5 list-none space-y-2.5 p-0">
+              <ul className="m-0 mt-2.5 list-none space-y-1.5 p-0">
                 {footerMarkets.map((market) => (
                   <li key={market.code} className="flex min-h-[22px] items-center gap-2.5 text-slate-300">
                     <span className="flex w-5 shrink-0 items-center justify-center">

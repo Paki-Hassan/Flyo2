@@ -21,9 +21,9 @@ export function Flyo2GetStartedView({
   const copy = getFlyo2Content(locale).contact
 
   useEffect(() => {
-    document.documentElement.lang = locale
+    document.documentElement.lang = isAr ? 'ar-SA' : 'en'
     document.documentElement.dir = isAr ? 'rtl' : 'ltr'
-  }, [locale, isAr])
+  }, [isAr])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -66,7 +66,7 @@ export function Flyo2GetStartedView({
   return (
     <div
       dir={isAr ? 'rtl' : 'ltr'}
-      lang={locale}
+      lang={isAr ? 'ar-SA' : 'en'}
       className="relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-[#05070A] text-[#F8FAFC] antialiased"
     >
       {/* Subtle Cyber-Grid Backdrop & Ambient Radial Highlights */}
@@ -86,7 +86,7 @@ export function Flyo2GetStartedView({
         inquirySolution={selectedSolution}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-12 lg:py-16">
+      <main className="mx-auto w-full max-w-[1680px] flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-12 xl:px-12">
         <Link
           href={basePath || '/'}
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-[#38BDF8]"

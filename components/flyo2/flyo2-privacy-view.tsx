@@ -321,9 +321,9 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
   const copy = privacyCopy[locale]
 
   useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
-  }, [locale])
+    document.documentElement.lang = isAr ? 'ar-SA' : 'en'
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr'
+  }, [isAr])
 
   function handleSwitchLocale(next: Flyo2Locale) {
     setLocale(next)
@@ -340,7 +340,7 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
   return (
     <div
       dir={isAr ? 'rtl' : 'ltr'}
-      lang={locale}
+      lang={isAr ? 'ar-SA' : 'en'}
       className="relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-[#05070A] text-[#F8FAFC] antialiased"
     >
       {/* Subtle Cyber-Grid Backdrop & Ambient Radial Highlights */}
@@ -358,7 +358,7 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
         onSwitchLocale={handleSwitchLocale}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:py-20">
+      <main className="mx-auto w-full max-w-[1680px] flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12 xl:px-12">
         <Link
           href={basePath || '/'}
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-sky-300"
@@ -430,7 +430,7 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
             </nav>
           </aside>
 
-          <div className="max-w-3xl divide-y divide-white/[0.08]">
+          <div className="min-w-0 divide-y divide-white/[0.08]">
             {/* 01. Dedicated GDS Pro (FlyO2.com) Local Processing Policy */}
             <section id="gds-pro" className="scroll-mt-24 pb-10">
               <div className="flex items-center gap-2.5">

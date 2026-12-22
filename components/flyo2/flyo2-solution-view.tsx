@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
 import {
@@ -24,10 +24,10 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react'
-import otaHeroImg from '@/src/assets/images/gcc_ota_hero_jeddah_cities.jpg'
+import otaHeroImg from '@/src/assets/images/ota_hero_karachi_clean.jpg'
 import otaPlatformImg from '@/src/assets/images/gcc_ota_platform_ruh_jed.jpg'
 import gdsHeroImg from '@/src/assets/images/gds_workflow_flyo2.jpg'
-import gdsDeskImg from '@/src/assets/images/gcc_gds_desk_amadeus_ext.jpg'
+import gdsDeskImg from '@/src/assets/images/gcc_gds_desk_flyo2_final.jpg'
 import gdsIncentiveImg from '@/src/assets/images/gcc_gds_incentives_1797839756864.jpg'
 import iataHeroImg from '@/src/assets/images/iata_easypay_obsidian_1797770258396.jpg'
 import iataDashboardImg from '@/src/assets/images/gcc_iata_easypay_1797839755676.jpg'
@@ -106,7 +106,7 @@ const solutionPageCopy: Record<
       backToHome: 'Back to Flyo2.com',
       eyebrow: 'FlyO2.com — Custom OTA Platforms',
       title: 'Custom OTA Websites & Booking Engines',
-      lead: 'Take your travel agency from walk-in counter operations to a 24/7 global online portal—unifying live flights, hotels, rides, and activities natively on your domain with multi-currency checkout and automated ticketing.',
+      lead: 'Launch a 24/7 branded booking portal on your domain—unifying live flights, hotels, rides, and activities with multi-currency checkout and automated ticketing.',
       heroVisual: {
         image: otaHeroImg,
         alt: 'FlyO2 custom OTA travel platform displaying global flight route connectivity',
@@ -115,9 +115,9 @@ const solutionPageCopy: Record<
       tocLabel: 'On this page',
       specs: [
         { label: 'Launch', value: '3–5 Weeks' },
-        { label: 'Inventory', value: 'Flights, Stays, Rides & Activities' },
-        { label: 'Currencies', value: 'SAR / USD / AED / EUR' },
-        { label: 'Languages', value: 'EN & AR (RTL)' },
+        { label: 'Inventory', value: 'Flights, Stays & Rides' },
+        { label: 'Currencies', value: 'SAR/AED/USD/EUR/GBP' },
+        { label: 'Languages', value: 'English & Arabic' },
       ],
       sections: [
         {
@@ -130,7 +130,7 @@ const solutionPageCopy: Record<
           bullets: [
             'Hosted natively on your agency domain with TLS 1.3 security',
             'Mobile-first booking flows for flights, stays, transfers, and experiences',
-            'Real-time currency switching across SAR, USD, AED, and EUR',
+            'Real-time currency switching across SAR, AED, USD, EUR, and GBP',
           ],
         },
         {
@@ -186,8 +186,8 @@ const solutionPageCopy: Record<
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
       eyebrow: 'FlyO2.com — منصات الحجز الإلكترونية',
-      title: 'تطوير مواقع الحجز الإلكترونية (OTA) ومحركات الطيران',
-      lead: 'انقل وكالة سفرك من عمليات المكتب التقليدية إلى بوابة حجز عالمية تعمل على مدار الساعة—تجمع الطيران والفنادق والمواصلات والأنشطة مباشرة على نطاقك مع دفع متعدد العملات وإصدار تذاكر آلي.',
+      title: 'تطوير مواقع الحجز (OTA) ومحركات الطيران',
+      lead: 'حوّل وكالتك لمنصة حجز تشتغل 24/7 باسمك ونطاقك—طيران وفنادق ومواصلات وأنشطة بدفع متعدد العملات وإصدار تذاكر آلي.',
       heroVisual: {
         image: otaHeroImg,
         alt: 'منصة OTA المخصصة من FlyO2 تعرض شبكة ربط الرحلات العالمية',
@@ -196,9 +196,9 @@ const solutionPageCopy: Record<
       tocLabel: 'محتويات الصفحة',
       specs: [
         { label: 'الإطلاق', value: '3–5 أسابيع' },
-        { label: 'المخزون', value: 'طيران وفنادق ومواصلات وأنشطة' },
-        { label: 'العملات', value: 'SAR / USD / AED / EUR' },
-        { label: 'اللغات', value: 'عربي و EN (RTL)' },
+        { label: 'المخزون', value: 'طيران وفنادق ومواصلات' },
+        { label: 'العملات', value: 'SAR/AED/USD/EUR/GBP' },
+        { label: 'اللغات', value: 'English & Arabic' },
       ],
       sections: [
         {
@@ -211,7 +211,7 @@ const solutionPageCopy: Record<
           bullets: [
             'استضافة كاملة على نطاق وكالتك مع تشفير TLS 1.3',
             'تجربة حجز متجاوبة للجوال للطيران والإقامة والمواصلات والأنشطة',
-            'تحويل فوري بين عملات SAR و USD و AED و EUR',
+            'تحويل فوري بين عملات SAR و AED و USD و EUR و GBP',
           ],
         },
         {
@@ -268,17 +268,13 @@ const solutionPageCopy: Record<
   'gds-pro': {
     en: {
       backToHome: 'Back to Flyo2.com',
-      eyebrow: 'FlyO2.com — Google Chrome Extension & Desk Automation',
-      title: 'GDS Pro — Passport, GCC National ID & Iqama Automation',
-      lead: 'Eliminate manual typing errors, name-correction fees, and missing SSR contact ADMs. Scan passports, GCC National IDs, and Iqama IDs into Amadeus (1A) and Sabre (1S) commands and generate multi-language itinerary cards—100% locally inside Chrome.',
+      eyebrow: 'FlyO2.com — Chrome Extension & Desk Automation',
+      title: 'GDS Pro — Passport, ID & Iqama Automation',
+      lead: 'Eliminate typing errors and SSR contact ADMs. Scan passports, GCC IDs, and Iqamas straight into Amadeus (1A) and Sabre (1S)—100% locally in Chrome.',
       heroPrimaryCta: {
         label: 'Add to Chrome — Free',
         href: '/get-started?solution=gds-workflow',
         hasChromeLogo: true,
-      },
-      heroSecondaryCta: {
-        label: 'Explore Features',
-        href: '#live-demo',
       },
       heroVisual: {
         image: gdsHeroImg,
@@ -288,13 +284,9 @@ const solutionPageCopy: Record<
       tocLabel: 'On This Page',
       specs: [
         { label: 'GDS', value: 'Amadeus (1A) / Sabre (1S)' },
-        { label: 'Documents', value: 'Passport, GCC ID & Iqama' },
-        { label: 'Privacy', value: '100% Local (Zero Server)' },
-        {
-          label: 'Queue',
-          value: 'P1–P9 / 5 Languages',
-          detail: 'English, Arabic, Urdu, Malayalam, Bengali',
-        },
+        { label: 'Documents', value: 'Passport, ID & Iqama' },
+        { label: 'Privacy', value: '100% Local (No Server)' },
+        { label: 'Queue', value: 'P1–P9 • 5 Languages' },
       ],
       sections: [
         {
@@ -424,17 +416,13 @@ const solutionPageCopy: Record<
     },
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
-      eyebrow: 'FlyO2.com — إضافة Google Chrome وأتمتة المكتب',
-      title: 'GDS Pro — أتمتة الجوازات والهوية الوطنية الخليجية والإقامة',
-      lead: 'تخلّص من أخطاء الإدخال اليدوي ورسوم تعديل الأسماء وغرامات ADM الناتجة عن نقص بيانات التواصل SSR. امسح جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة إلى أوامر أماديوس (1A) وسيبر (1S) وأنشئ بطاقات خط سير متعددة اللغات—محلياً 100% داخل Chrome.',
+      eyebrow: 'FlyO2.com — إضافة Chrome وأتمتة المكتب',
+      title: 'GDS Pro — أتمتة الجوازات والهوية والإقامة',
+      lead: 'تخلّص من أخطاء الإدخال وغرامات ADM. امسح الجوازات والهوية الوطنية والإقامة إلى أوامر أماديوس (1A) وسيبر (1S) محلياً 100% داخل Chrome.',
       heroPrimaryCta: {
         label: 'أضف إلى Chrome — مجاناً',
         href: '/ar/get-started?solution=gds-workflow',
         hasChromeLogo: true,
-      },
-      heroSecondaryCta: {
-        label: 'استكشف المميزات',
-        href: '#live-demo',
       },
       heroVisual: {
         image: gdsHeroImg,
@@ -446,11 +434,7 @@ const solutionPageCopy: Record<
         { label: 'الأنظمة', value: 'Amadeus (1A) / Sabre (1S)' },
         { label: 'الوثائق', value: 'الجواز والهوية والإقامة' },
         { label: 'الخصوصية', value: 'محلي 100% (دون خوادم)' },
-        {
-          label: 'الطابور',
-          value: 'P1–P9 / 5 لغات',
-          detail: 'الإنجليزية، العربية، الأردو، المالايالامية، البنغالية',
-        },
+        { label: 'الطابور', value: 'P1–P9 • 5 لغات' },
       ],
       sections: [
         {
@@ -582,9 +566,9 @@ const solutionPageCopy: Record<
   'iata-setup': {
     en: {
       backToHome: 'Back to Flyo2.com',
-      eyebrow: 'FlyO2.com — Accreditation, Licensing & BSP Settlement',
-      title: 'IATA Setup — GoLite, Go Standard & Non-IATA Pathways',
-      lead: 'End-to-end onboarding for KSA and GCC travel agencies covering Ministry of Commerce, Tourism License, and ZATCA setup—plus IATA GoLite (EasyPay), Go Standard, Non-IATA options, and direct introductions to reliable IATA accounting systems supporting AMEX and other payment gateways.',
+      eyebrow: 'FlyO2.com — Accreditation & BSP Settlement',
+      title: 'IATA Setup — GoLite, Standard & Non-IATA',
+      lead: 'Complete KSA & GCC onboarding covering MOCI, Tourism, and ZATCA—plus GoLite (EasyPay), Go Standard, Non-IATA, and AMEX-ready IATA accounting.',
       heroVisual: {
         image: iataHeroImg,
         alt: 'IATA accreditation and BSP settlement pathways on dark obsidian backdrop',
@@ -592,8 +576,8 @@ const solutionPageCopy: Record<
       },
       tocLabel: 'On This Page',
       specs: [
-        { label: 'Tracks', value: 'GoLite / Go Standard / Non-IATA' },
-        { label: 'Verification', value: '7–12 Weeks' },
+        { label: 'Tracks', value: 'GoLite / Standard / Non-IATA' },
+        { label: 'Timeline', value: '7–12 Weeks' },
         { label: 'Licensing', value: 'MOCI / Tourism / ZATCA' },
         { label: 'Gateways', value: 'AMEX & IATA Accounting' },
       ],
@@ -757,9 +741,9 @@ const solutionPageCopy: Record<
     },
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
-      eyebrow: 'FlyO2.com — اعتماد أياتا والتراخيص وتسوية BSP',
-      title: 'إعداد أياتا — مسارات GoLite و Go Standard و Non-IATA',
-      lead: 'مرافقة شاملة لوكالات السفر في السعودية والخليج تشمل وزارة التجارة ورخصة السياحة وزاتكا، بالإضافة إلى تفعيل IATA GoLite (EasyPay) و Go Standard و Non-IATA وربطكم بأنظمة محاسبة أياتا موثوقة تدعم AMEX وبوابات الدفع الأخرى.',
+      eyebrow: 'FlyO2.com — الاعتماد والتراخيص وتسوية BSP',
+      title: 'إعداد أياتا — GoLite و Standard و Non-IATA',
+      lead: 'تأسيس شامل للتجارة والسياحة وزاتكا، ومسارات GoLite (EasyPay) و Standard و Non-IATA، مع أنظمة محاسبة أياتا تدعم AMEX.',
       heroVisual: {
         image: iataHeroImg,
         alt: 'مسارات اعتماد أياتا وتسوية BSP على خلفية داكنة',
@@ -767,10 +751,10 @@ const solutionPageCopy: Record<
       },
       tocLabel: 'محتويات الصفحة',
       specs: [
-        { label: 'المسارات', value: 'GoLite / Go Standard / Non-IATA' },
-        { label: 'التوثيق', value: '7–12 أسبوعاً' },
+        { label: 'المسارات', value: 'GoLite / Standard / Non-IATA' },
+        { label: 'المدة', value: '7–12 أسبوعاً' },
         { label: 'التراخيص', value: 'التجارة / السياحة / زاتكا' },
-        { label: 'الدفع والمحاسبة', value: 'AMEX وأنظمة أياتا' },
+        { label: 'الدفع', value: 'AMEX ومحاسبة أياتا' },
       ],
       sections: [
         {
@@ -934,16 +918,12 @@ const solutionPageCopy: Record<
   'digital-marketing': {
     en: {
       backToHome: 'Back to Flyo2.com',
-      eyebrow: 'FlyO2.com — Travel Growth & Customer Acquisition',
-      title: 'Digital Marketing Built Exclusively for Travel Agencies & OTAs',
-      lead: 'Launching an OTA is only step one—we bring high-intent travelers to your booking engine through bilingual Arabic & English search campaigns, metasearch connectivity, social funnels, and high-converting seasonal travel promotions.',
+      eyebrow: 'FlyO2.com — Travel Growth & Acquisition',
+      title: 'Digital Marketing for Travel Agencies & OTAs',
+      lead: 'Drive high-intent travelers to your booking engine with bilingual search ads, metasearch feeds, social funnels, and seasonal promotions.',
       heroPrimaryCta: {
         label: 'Book a Growth Strategy Call',
         href: '/get-started?solution=digital-marketing',
-      },
-      heroSecondaryCta: {
-        label: 'Explore Marketing Pillars',
-        href: '#search-seo',
       },
       heroVisual: {
         image: marketingHeroImg,
@@ -953,9 +933,9 @@ const solutionPageCopy: Record<
       tocLabel: 'On This Page',
       specs: [
         { label: 'Focus', value: 'Flights, Hotels & Packages' },
-        { label: 'Languages', value: 'Arabic & English (GCC + Global)' },
-        { label: 'Channels', value: 'Search, Metasearch & Social' },
-        { label: 'Tracking', value: 'Booking & ROAS Attribution' },
+        { label: 'Languages', value: 'Arabic & English' },
+        { label: 'Channels', value: 'Search, Meta & Social' },
+        { label: 'Tracking', value: 'Bookings & ROAS' },
       ],
       sections: [
         {
@@ -1056,24 +1036,16 @@ const solutionPageCopy: Record<
       ctaLead:
         'Pair your FlyO2 booking engine with specialized travel marketing that turns searchers into repeat travelers.',
       ctaButton: 'Request a Custom Growth Plan',
-      secondaryCta: {
-        label: 'Need an OTA Website First? Explore Custom OTA Platforms',
-        href: '/ota-solutions',
-      },
       supportButton: 'Email Support@flyO2.com',
     },
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
       eyebrow: 'FlyO2.com — نمو السفر واستقطاب العملاء',
-      title: 'تسويق رقمي مصمم خصيصاً لوكالات السفر ومواقع الحجز (OTA)',
-      lead: 'إطلاق موقع الحجز الإلكتروني هو الخطوة الأولى فقط—نجلب المسافرين ذوي نية الشراء العالية إلى محرك حجزك عبر حملات بحث عربية وإنجليزية، وربط منصات مقارنة الأسعار، ومسارات التواصل الاجتماعي، والعروض الموسمية عالية التحويل.',
+      title: 'التسويق الرقمي لوكالات السفر ومواقع الحجز',
+      lead: 'اجذب المسافرين الجاهزين للحجز عبر إعلانات قوقل بالعربي والإنجليزي، ومنصات مقارنة الأسعار، وحملات السوشيال ميديا والعروض الموسمية.',
       heroPrimaryCta: {
         label: 'احجز مكالمة استراتيجية النمو',
         href: '/ar/get-started?solution=digital-marketing',
-      },
-      heroSecondaryCta: {
-        label: 'استكشف محاور التسويق',
-        href: '#search-seo',
       },
       heroVisual: {
         image: marketingHeroImg,
@@ -1083,7 +1055,7 @@ const solutionPageCopy: Record<
       tocLabel: 'محتويات الصفحة',
       specs: [
         { label: 'التركيز', value: 'طيران وفنادق وباقات' },
-        { label: 'اللغات', value: 'العربية والإنجليزية (الخليج + عالمياً)' },
+        { label: 'اللغات', value: 'العربية والإنجليزية' },
         { label: 'القنوات', value: 'بحث ومقارنة أسعار وتواصل' },
         { label: 'التتبع', value: 'الحجوزات والعائد ROAS' },
       ],
@@ -1186,10 +1158,6 @@ const solutionPageCopy: Record<
       ctaLead:
         'اجمع محرك الحجز من FlyO2 مع تسويق سياحي متخصص يحوّل الباحثين إلى عملاء دائمين.',
       ctaButton: 'اطلب خطة نمو مخصصة',
-      secondaryCta: {
-        label: 'تحتاج موقع حجز OTA أولاً؟ استكشف منصات OTA المخصصة',
-        href: '/ar/ota-solutions',
-      },
       supportButton: 'مراسلة Support@flyO2.com',
     },
   },
@@ -1213,11 +1181,70 @@ export function Flyo2SolutionView({
   const isAr = locale === 'ar'
   const copy = solutionPageCopy[slug][locale]
   const solutionId = slugToSolutionId[slug]
+  const heroRowRef = useRef<HTMLDivElement>(null)
+  const heroTopRef = useRef<HTMLDivElement>(null)
+  const heroSpecsRef = useRef<HTMLDivElement>(null)
+  const [heroImageWidth, setHeroImageWidth] = useState<number | null>(null)
 
   useEffect(() => {
-    document.documentElement.lang = locale
+    document.documentElement.lang = isAr ? 'ar-SA' : 'en'
     document.documentElement.dir = isAr ? 'rtl' : 'ltr'
-  }, [locale, isAr])
+  }, [isAr])
+
+  useEffect(() => {
+    const row = heroRowRef.current
+    const topEl = heroTopRef.current
+    const specsEl = heroSpecsRef.current
+    if (!row || !topEl || !specsEl) return
+
+    const HERO_IMAGE_RATIO = 1376 / 768
+    let rafId = 0
+
+    const syncHeroColumns = () => {
+      if (window.innerWidth < 1024) {
+        setHeroImageWidth((prev) => (prev === null ? prev : null))
+        return
+      }
+
+      const rowStyle = window.getComputedStyle(row)
+      const gap = Number.parseFloat(rowStyle.columnGap) || 32
+      const availableW = row.getBoundingClientRect().width - gap
+      if (availableW <= 0) return
+
+      const minGap = 16
+      const contentH =
+        topEl.getBoundingClientRect().height + minGap + specsEl.getBoundingClientRect().height
+
+      const exactRightW = (contentH - 2) * HERO_IMAGE_RATIO + 2
+      const minRightW = availableW * 0.45
+      const maxRightW = availableW * (window.innerWidth >= 1280 ? 0.58 : 0.56)
+      const clampedRightW = Math.round(Math.min(maxRightW, Math.max(minRightW, exactRightW)))
+
+      setHeroImageWidth((prev) => {
+        if (prev !== null && Math.abs(prev - clampedRightW) <= 1) return prev
+        return clampedRightW
+      })
+    }
+
+    const scheduleSync = () => {
+      cancelAnimationFrame(rafId)
+      rafId = requestAnimationFrame(syncHeroColumns)
+    }
+
+    scheduleSync()
+
+    const ro = new ResizeObserver(scheduleSync)
+    ro.observe(row)
+    ro.observe(topEl)
+    ro.observe(specsEl)
+    window.addEventListener('resize', scheduleSync)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      ro.disconnect()
+      window.removeEventListener('resize', scheduleSync)
+    }
+  }, [slug, locale])
 
   function handleSwitchLocale(next: Flyo2Locale) {
     setLocale(next)
@@ -1235,7 +1262,7 @@ export function Flyo2SolutionView({
   return (
     <div
       dir={isAr ? 'rtl' : 'ltr'}
-      lang={locale}
+      lang={isAr ? 'ar-SA' : 'en'}
       className="relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-[#05070A] text-[#F8FAFC] antialiased"
     >
       {/* Subtle Cyber-Grid Backdrop & Ambient Radial Highlights */}
@@ -1254,7 +1281,7 @@ export function Flyo2SolutionView({
         inquirySolution={solutionId}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
+      <main className="mx-auto w-full max-w-[1680px] flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-10 lg:py-6 xl:px-12">
         <Link
           href={basePath || '/'}
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-[#38BDF8]"
@@ -1263,54 +1290,67 @@ export function Flyo2SolutionView({
           <span>{copy.backToHome}</span>
         </Link>
 
-        <div className="mt-6 grid gap-8 border-b border-white/[0.08] pb-8 sm:mt-8 sm:pb-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#38BDF8] rtl:normal-case rtl:tracking-normal">
-              {copy.eyebrow}
-            </p>
-            <h1 className="mt-3 max-w-3xl text-balance text-[1.85rem] font-bold leading-tight tracking-tight text-white sm:mt-4 sm:text-4xl lg:text-5xl">
-              {copy.title}
-            </h1>
-            <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
-              {copy.lead}
-            </p>
+        <div
+          ref={heroRowRef}
+          style={
+            heroImageWidth
+              ? { gridTemplateColumns: `minmax(0, 1fr) ${heroImageWidth}px` }
+              : undefined
+          }
+          className="mt-3 grid gap-6 border-b border-white/[0.08] pb-6 sm:mt-4 sm:gap-8 sm:pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:items-stretch lg:gap-8 xl:gap-10"
+        >
+          <div className="flex min-w-0 flex-col justify-between gap-4">
+            <div ref={heroTopRef}>
+              <p className="text-xs font-semibold uppercase leading-none tracking-[0.14em] text-[#38BDF8] rtl:normal-case rtl:tracking-normal">
+                {copy.eyebrow}
+              </p>
+              <h1 className="mt-2 text-balance text-[1.6rem] font-bold leading-[1.12] tracking-tight text-white sm:text-3xl lg:text-[1.85rem] xl:text-[2.2rem] 2xl:text-[2.45rem]">
+                {copy.title}
+              </h1>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-[14.5px] xl:text-[15px]">
+                {copy.lead}
+              </p>
 
-            {(copy.heroPrimaryCta || copy.heroSecondaryCta) && (
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                {copy.heroPrimaryCta && (
-                  <Link
-                    href={copy.heroPrimaryCta.href}
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-6 text-sm font-bold text-[#05070A] shadow-lg shadow-sky-500/25 transition-transform hover:scale-[1.02] sm:w-auto"
-                  >
-                    {copy.heroPrimaryCta.hasChromeLogo && (
-                      <Image
-                        src="/assets/chrome-logo.png"
-                        alt="Google Chrome logo"
-                        width={18}
-                        height={18}
-                        referrerPolicy="no-referrer"
-                        className="shrink-0"
+              {(copy.heroPrimaryCta || copy.heroSecondaryCta) && (
+                <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+                  {copy.heroPrimaryCta && (
+                    <Link
+                      href={copy.heroPrimaryCta.href}
+                      className="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-5 text-sm font-bold text-[#05070A] shadow-lg shadow-sky-500/25 transition-transform hover:scale-[1.02] sm:w-auto"
+                    >
+                      {copy.heroPrimaryCta.hasChromeLogo && (
+                        <Image
+                          src="/assets/chrome-logo.png"
+                          alt="Google Chrome logo"
+                          width={18}
+                          height={18}
+                          referrerPolicy="no-referrer"
+                          className="shrink-0"
+                        />
+                      )}
+                      <span>{copy.heroPrimaryCta.label}</span>
+                    </Link>
+                  )}
+                  {copy.heroSecondaryCta && (
+                    <a
+                      href={copy.heroSecondaryCta.href}
+                      className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.04] px-6 text-sm font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white sm:w-auto"
+                    >
+                      <span>{copy.heroSecondaryCta.label}</span>
+                      <ArrowRight
+                        className={`size-4 ${isAr ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
                       />
-                    )}
-                    <span>{copy.heroPrimaryCta.label}</span>
-                  </Link>
-                )}
-                {copy.heroSecondaryCta && (
-                  <a
-                    href={copy.heroSecondaryCta.href}
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/[0.14] bg-white/[0.04] px-6 text-sm font-medium text-slate-200 transition-colors hover:border-[#38BDF8]/45 hover:text-white sm:w-auto"
-                  >
-                    <span>{copy.heroSecondaryCta.label}</span>
-                    <ArrowRight
-                      className={`size-4 ${isAr ? 'rotate-180' : ''}`}
-                      aria-hidden="true"
-                    />
-                  </a>
-                )}
-              </div>
-            )}
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
 
-            <div className="relative mt-7 overflow-hidden rounded-2xl border border-white/[0.1] bg-gradient-to-br from-[#0D1320]/90 via-[#080C14]/95 to-[#060910]/95 shadow-[0_14px_38px_rgba(0,0,0,0.45)] backdrop-blur-md">
+            <div
+              ref={heroSpecsRef}
+              className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-gradient-to-br from-[#0D1320]/90 via-[#080C14]/95 to-[#060910]/95 shadow-[0_14px_38px_rgba(0,0,0,0.45)] backdrop-blur-md"
+            >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38BDF8]/55 to-transparent"
@@ -1322,14 +1362,14 @@ export function Flyo2SolutionView({
                   return (
                     <div
                       key={spec.label}
-                      className={`group flex items-start gap-3.5 px-4 py-3.5 transition-colors hover:bg-white/[0.025] sm:px-5 sm:py-4 ${
+                      className={`group flex items-center gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-white/[0.025] sm:px-4 sm:py-3 xl:gap-3 xl:px-4 xl:py-3.5 ${
                         idx < copy.specs.length - 1 ? 'border-b border-white/[0.07]' : ''
                       } ${
                         idx === 2 ? 'sm:border-b-0' : ''
                       } ${idx % 2 === 0 ? 'sm:border-e sm:border-white/[0.07]' : ''}`}
                     >
                       <span
-                        className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border ${
+                        className={`flex size-8 shrink-0 items-center justify-center rounded-xl border xl:size-9 ${
                           isViolet
                             ? 'border-violet-400/25 bg-violet-500/10 text-violet-300'
                             : 'border-[#38BDF8]/25 bg-[#38BDF8]/10 text-[#38BDF8]'
@@ -1338,11 +1378,11 @@ export function Flyo2SolutionView({
                         <SpecIcon className="size-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1 text-start">
-                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400 rtl:normal-case rtl:tracking-normal">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400 rtl:normal-case rtl:tracking-normal">
                           {spec.label}
                         </p>
                         {spec.hasChromeLogo ? (
-                          <div className="mt-1 flex items-center gap-1.5 font-display text-sm font-semibold leading-snug tracking-tight text-white">
+                          <div className="mt-0.5 flex items-center gap-1.5 font-display text-[13px] font-semibold leading-snug tracking-tight text-white xl:text-[13.5px]">
                             <Image
                               src="/assets/chrome-logo.png"
                               alt="Google Chrome logo"
@@ -1354,12 +1394,12 @@ export function Flyo2SolutionView({
                             <span>{spec.value}</span>
                           </div>
                         ) : (
-                          <p className="mt-0.5 font-display text-sm font-semibold leading-snug tracking-tight text-white">
+                          <p className="mt-0.5 font-display text-[13px] font-semibold leading-snug tracking-tight text-white xl:text-[13.5px]">
                             {spec.value}
                           </p>
                         )}
                         {spec.detail && (
-                          <p className="mt-0.5 text-[11.5px] leading-snug text-slate-400">
+                          <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
                             {spec.detail}
                           </p>
                         )}
@@ -1371,49 +1411,48 @@ export function Flyo2SolutionView({
             </div>
           </div>
 
-          <figure className="overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0A0E14] shadow-2xl shadow-sky-950/30 lg:col-span-5">
-            <div className="relative aspect-video w-full overflow-hidden">
-              <Image
-                src={copy.heroVisual.image}
-                alt={copy.heroVisual.alt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                referrerPolicy="no-referrer"
-                className="object-cover"
-              />
+          <figure className="relative w-full self-start overflow-hidden rounded-2xl border border-white/[0.12] bg-[#060910] shadow-2xl shadow-sky-950/30">
+            <Image
+              src={copy.heroVisual.image}
+              alt={copy.heroVisual.alt}
+              width={1376}
+              height={768}
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              referrerPolicy="no-referrer"
+              className="block h-auto w-full"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060910]/45 via-transparent to-transparent"
+            />
+            {slug === 'gds-pro' && (
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0E14]/80 via-transparent to-transparent"
-              />
-              {slug === 'gds-pro' && (
-                <div
-                  dir="ltr"
-                  className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-xl border border-violet-400/35 bg-[#05070A]/80 px-3 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md"
-                >
-                  <Image
-                    src="/assets/gds-pro-logo.png"
-                    alt="GDS Pro logo"
-                    width={24}
-                    height={24}
-                    referrerPolicy="no-referrer"
-                    className="size-6 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(124,58,237,0.5)]"
-                  />
-                  <span className="font-display text-sm font-bold tracking-tight text-white">
-                    GDS Pro
-                  </span>
-                </div>
-              )}
-              <div className="pointer-events-none absolute bottom-3 end-3 z-10 rounded-xl border border-[#38BDF8]/30 bg-[#05070A]/80 px-3 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md">
-                <Flyo2Logo variant="dark" size="sm" />
+                dir="ltr"
+                className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-xl border border-violet-400/35 bg-[#05070A]/80 px-3 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md"
+              >
+                <Image
+                  src="/assets/gds-pro-logo.png"
+                  alt="GDS Pro logo"
+                  width={24}
+                  height={24}
+                  referrerPolicy="no-referrer"
+                  className="size-6 shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(124,58,237,0.5)]"
+                />
+                <span className="font-display text-sm font-bold tracking-tight text-white">
+                  GDS Pro
+                </span>
               </div>
+            )}
+            <div className="pointer-events-none absolute bottom-3 end-3 z-10 rounded-xl border border-[#38BDF8]/30 bg-[#05070A]/80 px-3 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md">
+              <Flyo2Logo variant="dark" size="sm" />
             </div>
           </figure>
         </div>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
+        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[240px_minmax(0,1fr)] xl:gap-12">
           <aside className="hidden lg:block">
-            <nav aria-label="Page sections" className="sticky top-28 space-y-2.5 text-sm">
+            <nav aria-label="Page sections" className="sticky top-24 space-y-2.5 text-sm">
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 rtl:normal-case rtl:tracking-normal">
                 {copy.tocLabel}
               </p>
@@ -1431,114 +1470,205 @@ export function Flyo2SolutionView({
             </nav>
           </aside>
 
-          <div className="max-w-3xl space-y-10">
-            {copy.sections.map((section) => (
-              <section
-                key={section.id}
-                id={section.id}
-                className="scroll-mt-28 border-b border-white/[0.08] pb-10 last:border-b-0"
-              >
-                <h2 className="text-xl font-semibold tracking-tight text-white">
-                  {section.title}
-                </h2>
-                <div className="mt-3.5 space-y-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
-                  {section.body.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
+          <div className="w-full min-w-0 space-y-10">
+            {copy.sections.map((section) => {
+              const isLiveDemo = section.id === 'live-demo' && slug === 'gds-pro'
+              const hasSideVisual = Boolean(section.visual) || isLiveDemo
+              const useTwoColBullets =
+                !hasSideVisual && Boolean(section.bullets && section.bullets.length >= 6)
 
-                {section.id === 'live-demo' && slug === 'gds-pro' && (
-                  <div className="mt-6">
-                    <Flyo2GdsProShowcase locale={locale} />
-                  </div>
-                )}
-
-                {section.cards && section.cards.length > 0 && (
-                  <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                    {section.cards.map((card) => (
+              return (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  className="scroll-mt-24 border-b border-white/[0.08] pb-10 last:border-b-0"
+                >
+                  {hasSideVisual ? (
+                    <div
+                      className={`grid gap-6 lg:gap-8 xl:gap-10 ${
+                        isLiveDemo
+                          ? 'lg:grid-cols-12 lg:items-center'
+                          : 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center'
+                      }`}
+                    >
                       <div
-                        key={card.title}
-                        className="flex flex-col rounded-xl border border-white/[0.1] bg-[#0A0E14]/90 p-4 transition-colors hover:border-[#38BDF8]/35"
+                        className={
+                          isLiveDemo
+                            ? 'min-w-0 lg:col-span-5'
+                            : 'flex min-w-0 flex-col justify-center'
+                        }
                       >
-                        {card.badge && (
-                          <span className="mb-2 inline-flex w-fit rounded-md border border-[#38BDF8]/25 bg-[#38BDF8]/10 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#38BDF8] rtl:normal-case rtl:tracking-normal">
-                            {card.badge}
-                          </span>
-                        )}
-                        <h3 className="font-display text-sm font-bold text-white">
-                          {card.title}
-                        </h3>
-                        <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                          {card.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                        <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                          {section.title}
+                        </h2>
+                        <div className="mt-3.5 space-y-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                          {section.body.map((paragraph) => (
+                            <p key={paragraph}>{paragraph}</p>
+                          ))}
+                        </div>
 
-                {section.visual && (
-                  <figure className="mt-6 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0A0E14]/90">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden">
-                      <Image
-                        src={section.visual.image}
-                        alt={section.visual.alt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 768px"
-                        referrerPolicy="no-referrer"
-                        className="object-cover"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0E14]/65 via-transparent to-transparent"
-                      />
-                      <div className="pointer-events-none absolute bottom-3 end-3 z-10 rounded-xl border border-[#38BDF8]/30 bg-[#05070A]/80 px-3 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-md">
-                        <Flyo2Logo variant="dark" size="sm" />
+                        {section.bullets && section.bullets.length > 0 && (
+                          <ul className="mt-4 space-y-2.5 rounded-lg border border-white/[0.08] bg-[#0A0E14]/85 px-4 py-3.5">
+                            {section.bullets.map((bullet) => {
+                              const key =
+                                typeof bullet === 'string'
+                                  ? bullet
+                                  : `${bullet.label}-${bullet.text}`
+                              return (
+                                <li
+                                  key={key}
+                                  className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200"
+                                >
+                                  <CheckCircle2
+                                    className="mt-0.5 size-4 shrink-0 text-[#38BDF8]"
+                                    aria-hidden="true"
+                                  />
+                                  {typeof bullet === 'string' ? (
+                                    <span>{bullet}</span>
+                                  ) : (
+                                    <span>
+                                      {bullet.label && (
+                                        <strong className="font-semibold text-white">
+                                          {bullet.label}:{' '}
+                                        </strong>
+                                      )}
+                                      {bullet.text}
+                                    </span>
+                                  )}
+                                </li>
+                              )
+                            })}
+                          </ul>
+                        )}
+
+                        {section.note && (
+                          <div className="mt-4 rounded-lg border border-[#38BDF8]/20 bg-[#0A1320]/70 px-4 py-3.5 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                            <strong className="font-semibold text-[#38BDF8]">
+                              {section.note.label}:{' '}
+                            </strong>
+                            {section.note.text}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className={isLiveDemo ? 'min-w-0 lg:col-span-7' : 'min-w-0'}>
+                        {isLiveDemo ? (
+                          <Flyo2GdsProShowcase locale={locale} />
+                        ) : (
+                          section.visual && (
+                            <figure className="relative w-full overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0A0E14] shadow-xl shadow-sky-950/20">
+                              <Image
+                                src={section.visual.image}
+                                alt={section.visual.alt}
+                                width={1376}
+                                height={768}
+                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                referrerPolicy="no-referrer"
+                                className="block h-auto w-full"
+                              />
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0E14]/35 via-transparent to-transparent"
+                              />
+                            </figure>
+                          )
+                        )}
                       </div>
                     </div>
-                  </figure>
-                )}
+                  ) : (
+                    <>
+                      <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                        {section.title}
+                      </h2>
+                      <div className="mt-3.5 space-y-3 text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+                        {section.body.map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                      </div>
 
-                {section.bullets && section.bullets.length > 0 && (
-                  <ul className="mt-4 space-y-2.5 rounded-lg border border-white/[0.08] bg-[#0A0E14]/85 px-4 py-3.5">
-                    {section.bullets.map((bullet) => {
-                      const key = typeof bullet === 'string' ? bullet : `${bullet.label}-${bullet.text}`
-                      return (
-                        <li key={key} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200">
-                          <CheckCircle2
-                            className="mt-0.5 size-4 shrink-0 text-[#38BDF8]"
-                            aria-hidden="true"
-                          />
-                          {typeof bullet === 'string' ? (
-                            <span>{bullet}</span>
-                          ) : (
-                            <span>
-                              {bullet.label && (
-                                <strong className="font-semibold text-white">{bullet.label}: </strong>
+                      {section.cards && section.cards.length > 0 && (
+                        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                          {section.cards.map((card) => (
+                            <div
+                              key={card.title}
+                              className="flex flex-col rounded-xl border border-white/[0.1] bg-[#0A0E14]/90 p-5 transition-colors hover:border-[#38BDF8]/35"
+                            >
+                              {card.badge && (
+                                <span className="mb-2 inline-flex w-fit rounded-md border border-[#38BDF8]/25 bg-[#38BDF8]/10 px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#38BDF8] rtl:normal-case rtl:tracking-normal">
+                                  {card.badge}
+                                </span>
                               )}
-                              {bullet.text}
-                            </span>
-                          )}
-                        </li>
-                      )
-                    })}
-                  </ul>
-                )}
+                              <h3 className="font-display text-sm font-bold text-white sm:text-[15px]">
+                                {card.title}
+                              </h3>
+                              <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                                {card.description}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
 
-                {section.note && (
-                  <div className="mt-4 rounded-lg border border-[#38BDF8]/20 bg-[#0A1320]/70 px-4 py-3.5 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
-                    <strong className="font-semibold text-[#38BDF8]">{section.note.label}: </strong>
-                    {section.note.text}
-                  </div>
-                )}
-              </section>
-            ))}
+                      {section.bullets && section.bullets.length > 0 && (
+                        <ul
+                          className={`mt-4 rounded-lg border border-white/[0.08] bg-[#0A0E14]/85 px-4 py-4 sm:px-5 ${
+                            useTwoColBullets
+                              ? 'grid gap-3 md:grid-cols-2 md:gap-x-8 md:gap-y-3'
+                              : 'space-y-2.5'
+                          }`}
+                        >
+                          {section.bullets.map((bullet) => {
+                            const key =
+                              typeof bullet === 'string'
+                                ? bullet
+                                : `${bullet.label}-${bullet.text}`
+                            return (
+                              <li
+                                key={key}
+                                className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200"
+                              >
+                                <CheckCircle2
+                                  className="mt-0.5 size-4 shrink-0 text-[#38BDF8]"
+                                  aria-hidden="true"
+                                />
+                                {typeof bullet === 'string' ? (
+                                  <span>{bullet}</span>
+                                ) : (
+                                  <span>
+                                    {bullet.label && (
+                                      <strong className="font-semibold text-white">
+                                        {bullet.label}:{' '}
+                                      </strong>
+                                    )}
+                                    {bullet.text}
+                                  </span>
+                                )}
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      )}
+
+                      {section.note && (
+                        <div className="mt-4 rounded-lg border border-[#38BDF8]/20 bg-[#0A1320]/70 px-4 py-3.5 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                          <strong className="font-semibold text-[#38BDF8]">
+                            {section.note.label}:{' '}
+                          </strong>
+                          {section.note.text}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </section>
+              )
+            })}
 
             {/* Conversion CTA */}
-            <div className="rounded-xl border border-white/[0.1] bg-gradient-to-br from-[#0F172A]/80 via-[#090D18]/90 to-[#060911]/95 px-6 py-8 text-center sm:px-8 sm:py-9">
-              <h2 className="mx-auto max-w-xl text-2xl font-bold tracking-tight text-white">
+            <div className="rounded-xl border border-white/[0.1] bg-gradient-to-br from-[#0F172A]/80 via-[#090D18]/90 to-[#060911]/95 px-6 py-8 text-center sm:px-8 sm:py-10">
+              <h2 className="mx-auto max-w-2xl text-2xl font-bold tracking-tight text-white">
                 {copy.ctaHeading}
               </h2>
-              <p className="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-slate-300">
+              <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-slate-300">
                 {copy.ctaLead}
               </p>
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">

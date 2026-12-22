@@ -161,7 +161,7 @@ export const flyo2BlueprintLayers: Flyo2BlueprintLayer[] = [
     protocolLines: [
       'DOMAIN     agency-portal.com - TLS 1.3',
       'INVENTORY  Amadeus / Sabre / Travelport / Direct APIs',
-      'CURRENCY   SAR / USD / AED / EUR real-time conversion',
+      'CURRENCY   SAR/AED/USD/EUR/GBP real-time conversion',
       'CHECKOUT   Mada / Visa / Mastercard / Apple Pay',
     ],
     metrics: [
@@ -250,7 +250,7 @@ export const flyo2Solutions: Flyo2Solution[] = [
     specs: [
       { label: 'Inventory', value: 'GDS / NDC / Supplier APIs' },
       { label: 'Payments', value: 'Mada / Visa / Apple Pay' },
-      { label: 'Currencies', value: 'SAR / USD / AED / EUR' },
+      { label: 'Currencies', value: 'SAR/AED/USD/EUR/GBP' },
     ],
     deliverables: [
       'Responsive booking storefront hosted on your own agency domain',
@@ -442,7 +442,7 @@ const enContent: Flyo2ContentBundle = {
     eyebrow: 'Consultation & onboarding',
     heading: 'Initiate a scoped briefing for your agency',
     lead: 'Share your GDS provider, target domain launch date, or EasyPay requirements. Our Riyadh advisory desk replies within one business day.',
-    regionNote: 'Offices: KSA & UAE - Global Travel Agencies',
+    regionNote: 'Offices: KSA & UAE',
     solutionLabels: flyo2SolutionLabels,
     labels: {
       name: 'Full name',
@@ -453,8 +453,8 @@ const enContent: Flyo2ContentBundle = {
       message: 'Project brief or monthly volume',
     },
     placeholders: {
-      name: 'Tariq Al-Mansoor',
-      company: 'Horizon Travel Group',
+      name: 'XXXX XXXX',
+      company: 'Travel Group',
       email: 'you@agency.com',
       phone: '+966 5X XXX XXXX',
       message:
@@ -467,7 +467,7 @@ const enContent: Flyo2ContentBundle = {
       phone: 'Please enter a valid phone number.',
       fallback: 'Could not submit your request. Please try again.',
     },
-    submitIdle: 'Request Discovery Call',
+    submitIdle: 'Schedule a Call',
     submitBusy: 'Submitting briefing…',
     receiptTitle: 'Briefing request received',
     receiptThanks: (name, company, solutionLabel) =>
@@ -564,17 +564,17 @@ const arContent: Flyo2ContentBundle = {
       category: 'منصة OTA',
       timeline: 'إطلاق خلال 3–5 أسابيع',
       title: 'تطوير مواقع الحجز الإلكترونية (OTA)',
-      summary: 'محرك حجز متكامل مصمم حول علامتك التجارية ونطاقك الخاص.',
+      summary: 'محرك حجز متكامل مصمم على هوية وكالتك ونطاقك الخاص.',
       description:
-        'إطلاق بوابة سفر فائقة السرعة بهوية وكالتك، تجمع مخزون الطيران والفنادق والنقل المباشر مع بوابات دفع متعددة العملات وإصدار تذاكر آلي.',
+        'إطلاق موقع سفر سريع بهوية وكالتك، يجمع الطيران والفنادق والنقل مع بوابات دفع بمدى والعملات المتعددة وإصدار تذاكر آلي.',
       specs: [
         { label: 'المخزون', value: 'GDS / NDC / Supplier APIs' },
         { label: 'المدفوعات', value: 'مدى / فيزا / Apple Pay' },
-        { label: 'العملات', value: 'SAR / USD / AED / EUR' },
+        { label: 'العملات', value: 'SAR/AED/USD/EUR/GBP' },
       ],
       deliverables: [
-        'متجر حجز متجاوب مستضاف بالكامل على نطاق وكالتك الرسمي',
-        'ربط حي مع أنظمة GDS ومزودي الفنادق والنقل البري',
+        'موقع حجز متجاوب على الجوال ومستضاف بالكامل على نطاق وكالتك الرسمي',
+        'ربط مباشر مع أنظمة GDS ومزودي الفنادق والنقل البري',
         'تجربة دفع بعملات متعددة وواجهات عربية (RTL) وإنجليزية متكاملة',
       ],
       cta: 'طلب عرض منصة OTA',
@@ -667,7 +667,7 @@ const arContent: Flyo2ContentBundle = {
         protocolLines: [
           'DOMAIN     agency-portal.com - TLS 1.3',
           'INVENTORY  Amadeus / Sabre / Travelport / Direct APIs',
-          'CURRENCY   SAR / USD / AED / EUR real-time conversion',
+          'CURRENCY   SAR/AED/USD/EUR/GBP real-time conversion',
           'CHECKOUT   Mada / Visa / Mastercard / Apple Pay',
         ],
         metrics: [
@@ -772,8 +772,8 @@ const arContent: Flyo2ContentBundle = {
   contact: {
     eyebrow: 'الاستشارات والتفعيل',
     heading: 'احجز جلسة تقنية وتجارية مخصصة لوكالتك',
-    lead: 'شاركنا مزود الـ GDS الحالي أو موعد الإطلاق المستهدف أو متطلبات EasyPay. يرد فريقنا الاستشاري في الرياض خلال يوم عمل واحد.',
-    regionNote: 'مكاتبنا: السعودية والإمارات - خدمة وكالات السفر العالمية',
+    lead: 'شاركنا مزود الـ GDS الحالي أو موعد الإطلاق أو متطلبات EasyPay. يرد عليك فريقنا في الرياض خلال يوم عمل واحد.',
+    regionNote: 'مكاتبنا: السعودية والإمارات',
     solutionLabels: {
       'custom-ota': 'تطوير موقع حجز مخصص (OTA)',
       'digital-marketing': 'التسويق الرقمي لوكالات السفر',
@@ -791,8 +791,8 @@ const arContent: Flyo2ContentBundle = {
       message: 'نبذة عن المشروع أو حجم المبيعات الشهري',
     },
     placeholders: {
-      name: 'طارق المنصور',
-      company: 'مجموعة أفق للسفر والسياحة',
+      name: 'XXXX XXXX',
+      company: 'Travel Group',
       email: 'you@agency.com',
       phone: '+966 5X XXX XXXX',
       message:
@@ -805,7 +805,7 @@ const arContent: Flyo2ContentBundle = {
       phone: 'يرجى إدخال رقم هاتف صحيح.',
       fallback: 'تعذر إرسال طلبك. يرجى المحاولة مرة أخرى.',
     },
-    submitIdle: 'طلب مكالمة استشارية',
+    submitIdle: 'احجز مكالمة',
     submitBusy: 'جارٍ إرسال الطلب…',
     receiptTitle: 'تم استلام طلب الاستشارة',
     receiptThanks: (name, company, solutionLabel) =>

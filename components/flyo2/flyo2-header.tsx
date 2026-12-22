@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import type { Flyo2Locale, Flyo2SolutionId } from './flyo2-data'
@@ -62,7 +63,7 @@ export function Flyo2Header({
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[1.5px] bg-gradient-to-r from-transparent via-[#7DD3FC]/75 to-transparent shadow-[0_0_12px_rgba(56,189,248,0.55)]"
         />
         <Flyo2OxygenCanvas compact />
-        <div className="relative z-10 mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-8 sm:px-6">
+        <div className="relative z-10 mx-auto flex h-16 max-w-[1680px] items-center justify-between gap-2 px-3 sm:gap-8 sm:px-6 lg:px-10 xl:px-12">
           <Link
             href={basePath || '/'}
             aria-label="FlyO2.com Home"
@@ -99,7 +100,7 @@ export function Flyo2Header({
                 type="button"
                 onClick={() => onSwitchLocale('en')}
                 aria-pressed={!isAr}
-                className={`h-8 whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3 ${
+                className={`h-8 whitespace-nowrap rounded-full px-2 transition-colors sm:px-3 ${
                   !isAr
                     ? 'bg-white text-[#05070A] shadow-sm'
                     : 'text-slate-300 hover:text-white'
@@ -111,13 +112,22 @@ export function Flyo2Header({
                 type="button"
                 onClick={() => onSwitchLocale('ar')}
                 aria-pressed={isAr}
-                className={`h-8 whitespace-nowrap rounded-full px-2.5 transition-colors sm:px-3 ${
+                aria-label="العربية (السعودية)"
+                className={`inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-2 transition-colors sm:px-3 ${
                   isAr
                     ? 'bg-white text-[#05070A] shadow-sm'
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                العربية
+                <Image
+                  src="/assets/flags/sa.png"
+                  alt="Saudi Arabia flag"
+                  width={16}
+                  height={11}
+                  referrerPolicy="no-referrer"
+                  className="hidden h-[11px] w-[16px] shrink-0 rounded-[2px] object-cover ring-1 ring-black/10 min-[390px]:block"
+                />
+                <span>العربية</span>
               </button>
             </div>
 

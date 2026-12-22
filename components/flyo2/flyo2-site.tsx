@@ -36,7 +36,26 @@ const pillars: Array<{
     description:
       'Branded flight booking engines with multi-currency checkout & automated ticketing.',
     descriptionAr:
-      'محركات حجز طيران بهويتك مع دفع متعدد العملات وإصدار تذاكر آلي.',
+      'محركات حجز طيران بهوية وكالتك مع دفع بمدى والعملات المتعددة وإصدار تذاكر آلي.',
+  },
+  {
+    id: 'gds-workflow',
+    href: '/gds-pro',
+    icon: Layers,
+    title: 'GDS & Agency Workflow Integration',
+    titleAr: 'تكامل GDS وأتمتة شغل الوكالة',
+    description: 'Seamless API, GDS & mid/back-office connectivity.',
+    descriptionAr: 'ربط مباشر بين واجهات API وأنظمة GDS ومكتب الحجز والمحاسبة.',
+  },
+  {
+    id: 'iata-easypay',
+    href: '/iata-setup',
+    anchorId: 'iata',
+    icon: ShieldCheck,
+    title: 'Pre-Paid IATA (EasyPay) Setup',
+    titleAr: 'تفعيل أياتا مسبق الدفع (EasyPay)',
+    description: 'Streamlined IATA accreditation & settlement onboarding.',
+    descriptionAr: 'تأسيس واعتماد أياتا وتسوية مالية ميسّرة بدون ضمانات بنكية ثقيلة.',
   },
   {
     id: 'digital-marketing',
@@ -47,26 +66,7 @@ const pillars: Array<{
     description:
       'Targeted search, social & conversion campaigns tailored for GCC travel agencies.',
     descriptionAr:
-      'حملات إعلانية موجهة عبر محركات البحث والمنصات الاجتماعية لوكالات السفر.',
-  },
-  {
-    id: 'gds-workflow',
-    href: '/gds-pro',
-    icon: Layers,
-    title: 'GDS & Agency Workflow Integration',
-    titleAr: 'تكامل GDS وأتمتة مسار العمل',
-    description: 'Seamless API, GDS & mid/back-office connectivity.',
-    descriptionAr: 'ربط سلس عبر واجهات API وأنظمة GDS والمكاتب.',
-  },
-  {
-    id: 'iata-easypay',
-    href: '/iata-setup',
-    anchorId: 'iata',
-    icon: ShieldCheck,
-    title: 'Pre-Paid IATA (EasyPay) Setup',
-    titleAr: 'تفعيل أياتا مسبق الدفع (EasyPay)',
-    description: 'Streamlined IATA accreditation & settlement onboarding.',
-    descriptionAr: 'تسجيل وإعداد ميسر لاعتماد أياتا وآليات التسوية المالية.',
+      'حملات بحث وسوشيال ميديا موجهة ترفع حجوزات وكالتك في السعودية والخليج.',
   },
 ]
 
@@ -74,7 +74,7 @@ const statsStrip = [
   {
     value: '50+',
     label: 'Connected Travel Agencies',
-    labelAr: 'وكالة سفر مرتبطة',
+    labelAr: 'وكالة سفر متصلة',
   },
   {
     value: '93%',
@@ -101,9 +101,9 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
   const getStartedHref = `${basePath}/get-started`
 
   useEffect(() => {
-    document.documentElement.lang = locale
+    document.documentElement.lang = isAr ? 'ar-SA' : 'en'
     document.documentElement.dir = isAr ? 'rtl' : 'ltr'
-  }, [locale, isAr])
+  }, [isAr])
 
   function handleSwitchLocale(next: Flyo2Locale) {
     setLocale(next)
@@ -119,7 +119,7 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
     <MotionConfig reducedMotion="user">
       <div
         dir={isAr ? 'rtl' : 'ltr'}
-        lang={locale}
+        lang={isAr ? 'ar-SA' : 'en'}
         className="relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-[#05070A] text-[#F8FAFC] antialiased"
       >
         {/* Subtle Cyber-Grid Backdrop & Ambient Radial Highlights */}
@@ -141,7 +141,7 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
 
         <main id="top" className="flex-1">
           {/* 2. Hero Section: Balanced Split Hero + Full-Width 4-Pillar Row */}
-          <section className="mx-auto max-w-7xl px-4 pb-8 pt-5 sm:px-6 lg:pb-10 lg:pt-8">
+          <section className="mx-auto max-w-[1680px] px-4 pb-8 pt-5 sm:px-6 lg:px-10 lg:pb-10 lg:pt-8 xl:px-12">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
               {/* Left Column: Eyebrow, Headline & Primary CTAs */}
               <div className="space-y-5 lg:col-span-7 lg:space-y-6">
@@ -260,7 +260,7 @@ export function Flyo2Site({ initialLocale = 'en' }: { initialLocale?: Flyo2Local
           </section>
 
           {/* 3A. Lower Stats Deck (2x2 on mobile/tablet, 4-column deck on desktop) */}
-          <section aria-label="Platform metrics" className="mx-auto max-w-7xl px-4 pb-2 sm:px-6 sm:pb-4">
+          <section aria-label="Platform metrics" className="mx-auto max-w-[1680px] px-4 pb-2 sm:px-6 sm:pb-4 lg:px-10 xl:px-12">
             <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-b from-[#0C121E]/90 to-[#070A11]/95 shadow-[0_16px_44px_rgba(0,0,0,0.4)] backdrop-blur-md lg:grid-cols-4">
               {statsStrip.map((stat, idx) => (
                 <div

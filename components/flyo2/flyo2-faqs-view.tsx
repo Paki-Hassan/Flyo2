@@ -84,7 +84,7 @@ const faqCopy: Record<
         category: 'ota',
         question: 'How long does it take to launch a custom OTA website on our domain?',
         answer:
-          'A branded OTA storefront with live flight and hotel search, multi-currency checkout (SAR, USD, AED, EUR), bilingual EN/AR (RTL) support, and automated ticketing typically launches in 3 to 5 weeks once supplier credentials are ready.',
+          'A branded OTA storefront with live flight and hotel search, multi-currency checkout (SAR, AED, USD, EUR, GBP), English & Arabic (RTL) support, and automated ticketing typically launches in 3 to 5 weeks once supplier credentials are ready.',
       },
       {
         id: 'ota-suppliers',
@@ -174,7 +174,7 @@ const faqCopy: Record<
         category: 'ota',
         question: 'كم يستغرق إطلاق موقع OTA مخصص على نطاق وكالتنا؟',
         answer:
-          'عادةً ما يتم إطلاق بوابة الحجز بهوية وكالتك مع البحث الحي للطيران والفنادق، والدفع متعدد العملات (SAR, USD, AED, EUR)، ودعم اللغتين العربية (RTL) والإنجليزية، والإصدار الآلي خلال 3 إلى 5 أسابيع بعد جاهزية بيانات الربط.',
+          'عادةً ما يتم إطلاق بوابة الحجز بهوية وكالتك مع البحث الحي للطيران والفنادق، والدفع متعدد العملات (SAR, AED, USD, EUR, GBP)، ودعم اللغتين English & Arabic (RTL)، والإصدار الآلي خلال 3 إلى 5 أسابيع بعد جاهزية بيانات الربط.',
       },
       {
         id: 'ota-suppliers',
@@ -223,9 +223,9 @@ export function Flyo2FaqsView({ initialLocale = 'en' }: { initialLocale?: Flyo2L
   const basePath = isAr ? '/ar' : ''
 
   useEffect(() => {
-    document.documentElement.lang = locale
+    document.documentElement.lang = isAr ? 'ar-SA' : 'en'
     document.documentElement.dir = isAr ? 'rtl' : 'ltr'
-  }, [locale, isAr])
+  }, [isAr])
 
   function handleSwitchLocale(next: Flyo2Locale) {
     setLocale(next)
@@ -245,7 +245,7 @@ export function Flyo2FaqsView({ initialLocale = 'en' }: { initialLocale?: Flyo2L
   return (
     <div
       dir={isAr ? 'rtl' : 'ltr'}
-      lang={locale}
+      lang={isAr ? 'ar-SA' : 'en'}
       className="relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-[#05070A] text-[#F8FAFC] antialiased"
     >
       {/* Subtle Cyber-Grid Backdrop & Ambient Radial Highlights */}
@@ -264,7 +264,7 @@ export function Flyo2FaqsView({ initialLocale = 'en' }: { initialLocale?: Flyo2L
         onSwitchLocale={handleSwitchLocale}
       />
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
+      <main className="mx-auto w-full max-w-[1680px] flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12 xl:px-12">
         <Link
           href={basePath || '/'}
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-[#38BDF8]"
