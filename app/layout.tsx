@@ -38,7 +38,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
   display: 'swap',
 })
 
-const GA_MEASUREMENT_ID = 'G-7VV8MTHS8N'
+const GA_MEASUREMENT_ID = 'G-VLS3MQ71G0'
 const DEFAULT_TITLE = 'FlyO2.com — Smart Automation Infrastructure for Modern Travel'
 const DEFAULT_DESCRIPTION =
   'From GDS contracts to live OTAs—smart automation infrastructure built for modern travel solutions: custom OTAs, Amadeus & Sabre incentives, GDS Pro, and IATA EasyPay setup.'
