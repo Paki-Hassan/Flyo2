@@ -54,7 +54,7 @@ const sitePrivacyCopy = {
         id: 'analytics-cookies',
         title: '4. Cookies, Tag Management & Analytics',
         body: [
-          'FlyO2.com uses Google Tag Manager (GTM) to manage site measurement tags and understand aggregate website usage patterns (such as page views, navigation paths, and referral sources). Depending on active tag configuration, cookies or similar browser technologies may collect pseudonymous technical identifiers.',
+          'FlyO2.com uses Google Analytics 4 (GA4) to measure aggregate website usage patterns (such as page views, scroll depth, outbound clicks, navigation paths, and referral sources). Cookies or similar browser technologies may collect pseudonymous technical identifiers to support this measurement.',
           'Essential browser storage may also be used to remember interface preferences such as language selection (English or Arabic) and ensure reliable page rendering.',
           'You can restrict or clear cookies at any time through your browser settings. Disabling certain cookies will not prevent you from browsing core informational pages on FlyO2.com.',
         ],
@@ -161,7 +161,7 @@ const sitePrivacyCopy = {
         id: 'analytics-cookies',
         title: '4. ملفات الارتباط وإدارة الوسوم والتحليلات',
         body: [
-          'يستخدم موقع FlyO2.com أداة Google Tag Manager (GTM) لإدارة وسوم القياس وفهم أنماط الاستخدام الإجمالية للموقع (مثل مشاهدات الصفحات ومسارات التنقل ومصادر الإحالة). وقد تستخدم الوسوم المفعّلة ملفات ارتباط أو معرّفات تقنية مستعارة لقياس الأداء.',
+          'يستخدم موقع FlyO2.com أداة Google Analytics 4 (GA4) لقياس أنماط الاستخدام الإجمالية للموقع (مثل مشاهدات الصفحات، وعمق التمرير، والنقرات الخارجية، ومسارات التنقل، ومصادر الإحالة). وقد تستخدم ملفات الارتباط أو معرّفات تقنية مستعارة لدعم هذا القياس.',
           'قد يُستخدم التخزين الأساسي في المتصفح لحفظ تفضيلات الواجهة مثل اللغة المختارة (العربية أو الإنجليزية) وضمان عرض الصفحات بشكل سليم.',
           'يمكنك تقييد ملفات الارتباط أو حذفها في أي وقت من خلال إعدادات متصفحك دون أن يؤثر ذلك على تصفحك للمحتوى الأساسي في الموقع.',
         ],

@@ -38,7 +38,7 @@ const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
   display: 'swap',
 })
 
-const GTM_ID = 'GTM-WQT755FZ'
+const GA_MEASUREMENT_ID = 'G-7VV8MTHS8N'
 const DEFAULT_TITLE = 'FlyO2.com — Smart Automation Infrastructure for Modern Travel'
 const DEFAULT_DESCRIPTION =
   'From GDS contracts to live OTAs—smart automation infrastructure built for modern travel solutions: custom OTAs, Amadeus & Sabre incentives, GDS Pro, and IATA EasyPay setup.'
@@ -97,25 +97,17 @@ export default async function RootLayout({
       className={`${outfit.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${ibmPlexSansArabic.variable}`}
     >
       <body className="min-h-dvh bg-[#05070A] font-sans text-[#F8FAFC] antialiased">
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            className="hidden"
-            title="Google Tag Manager"
-          />
-        </noscript>
         <Script
-          id="gtm-script"
+          id="ga4-script"
           nonce={nonce}
-          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
         />
-        <Script id="gtm-datalayer" nonce={nonce} strategy="afterInteractive">
+        <Script id="ga4-init" nonce={nonce} strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
         </Script>
         {children}
       </body>
