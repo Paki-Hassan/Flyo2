@@ -269,8 +269,8 @@ const solutionPageCopy: Record<
     en: {
       backToHome: 'Back to Flyo2.com',
       eyebrow: 'FlyO2.com — Chrome Extension & Desk Automation',
-      title: 'GDS Pro — Passport, ID & Iqama Automation',
-      lead: 'Eliminate typing errors and SSR contact ADMs. Scan passports, GCC IDs, and Iqamas straight into Amadeus (1A) and Sabre (1S)—100% locally in Chrome.',
+      title: 'GDS Pro — Passport Data Automation',
+      lead: 'Eliminate typing errors and SSR contact ADMs. Scan passports straight into Amadeus (1A) and Sabre (1S)—100% locally in Chrome.',
       heroPrimaryCta: {
         label: 'Add to Chrome — Free',
         href: '/get-started?solution=gds-workflow',
@@ -278,13 +278,13 @@ const solutionPageCopy: Record<
       },
       heroVisual: {
         image: gdsHeroImg,
-        alt: 'GDS Pro document scanner reading a Saudi passport, GCC National ID, or Iqama ID into Amadeus and Sabre terminals',
-        caption: 'Instant passport, GCC National ID & Iqama ID OCR straight into Amadeus & Sabre',
+        alt: 'GDS Pro document scanner reading a Saudi passport into Amadeus and Sabre terminals',
+        caption: 'Instant passport OCR straight into Amadeus & Sabre',
       },
       tocLabel: 'On This Page',
       specs: [
         { label: 'GDS', value: 'Amadeus (1A) / Sabre (1S)' },
-        { label: 'Documents', value: 'Passport, ID & Iqama' },
+        { label: 'Documents', value: 'Passports' },
         { label: 'Privacy', value: '100% Local (No Server)' },
         { label: 'Queue', value: 'P1–P9 • 5 Languages' },
       ],
@@ -293,13 +293,13 @@ const solutionPageCopy: Record<
           id: 'live-demo',
           title: 'Interactive Document Scanner & Family Queue (P1–P9)',
           body: [
-            "Drag, drop, paste (Ctrl+V), or upload passport, GCC National ID, or Iqama ID photos directly inside Chrome's native side panel or floating overlay to extract passenger names, document numbers, nationality, date of birth, and expiry dates in seconds.",
+            "Drag, drop, paste (Ctrl+V), or upload passport photos directly inside Chrome's native side panel or floating overlay to extract passenger names, document numbers, nationality, date of birth, and expiry dates in seconds.",
             'Manage families and group bookings of up to 9 passengers (P1–P9) in a single session with automatic Adult (ADT), Child (CHD), and Infant (INF) passenger-type formatting.',
           ],
           bullets: [
             {
               label: 'Instant OCR & MRZ Recognition',
-              text: 'Reads passport MRZ zones, GCC National IDs, and Iqama IDs locally with clear field-by-field preview (Surname / Given Name, Document No, Nationality ISO, DOB, Expiry).',
+              text: 'Reads passport MRZ zones locally with clear field-by-field preview (Surname / Given Name, Document No, Nationality ISO, DOB, Expiry).',
             },
             {
               label: 'Smart Validation Alerts',
@@ -315,13 +315,13 @@ const solutionPageCopy: Record<
           id: 'adm-prevention',
           title: 'Reduce Airline ADMs & Name-Correction Penalties',
           body: [
-            'Manual typing under counter pressure is one of the leading causes of misspelled passenger names, invalid passport or ID numbers, missing CTCM/CTCE contact lines, and infant age mismatches—triggering costly airline Agency Debit Memos (ADMs) and ticket reissue penalties.',
-            'GDS Pro standardizes and highlights critical passenger data extracted from passports, GCC National IDs, and Iqama IDs before entry into your terminal:',
+            'Manual typing under counter pressure is one of the leading causes of misspelled passenger names, invalid passport numbers, missing CTCM/CTCE contact lines, and infant age mismatches—triggering costly airline Agency Debit Memos (ADMs) and ticket reissue penalties.',
+            'GDS Pro standardizes and highlights critical passenger data extracted from passports before entry into your terminal:',
           ],
           bullets: [
             {
               label: 'Structured Name & Document Parsing',
-              text: 'Captures spelling and document numbers from passports, GCC National IDs, and Iqama IDs to help reduce manual typing errors and denied-boarding discrepancies.',
+              text: 'Captures spelling and document numbers from passports to help reduce manual typing errors and denied-boarding discrepancies.',
             },
             {
               label: 'IATA Resolution 830d Contact Compliance',
@@ -329,7 +329,7 @@ const solutionPageCopy: Record<
             },
             {
               label: 'Pre-Insertion Command Preview',
-              text: 'Lets agents visually verify the exact NM1 / SR DOCS / 3DOCS syntax side-by-side with the scanned passport, GCC National ID, or Iqama ID data before clicking insert.',
+              text: 'Lets agents visually verify the exact NM1 / SR DOCS / 3DOCS syntax side-by-side with the scanned passport data before clicking insert.',
             },
           ],
         },
@@ -342,8 +342,8 @@ const solutionPageCopy: Record<
           ],
           visual: {
             image: gdsDeskImg,
-            alt: 'Travel desk agent scanning a passport, GCC National ID, or Iqama ID into Amadeus Selling Platform Connect with GDS Pro',
-            caption: 'Desk-ready passport, GCC National ID & Iqama ID reader with one-click insertion',
+            alt: 'Travel desk agent scanning a passport into Amadeus Selling Platform Connect with GDS Pro',
+            caption: 'Desk-ready passport reader with one-click insertion',
           },
           bullets: [
             {
@@ -386,12 +386,12 @@ const solutionPageCopy: Record<
           id: 'local-privacy',
           title: '100% Local Browser Privacy & Non-Affiliation',
           body: [
-            "Built specifically for travel agency data security: all passport, GCC National ID, and Iqama ID images, MRZ fields, and flight segments are processed 100% locally inside your Google Chrome browser using Chrome's side panel and isolated offscreen OCR.",
+            "Built specifically for travel agency data security: all passport images, MRZ fields, and flight segments are processed 100% locally inside your Google Chrome browser using Chrome's side panel and isolated offscreen OCR.",
           ],
           bullets: [
             {
               label: 'Zero External Server Transmission',
-              text: 'No passport, GCC National ID, or Iqama ID photos, MRZ strings, PNRs, or passenger contact details are ever uploaded, transmitted, logged, or stored on external servers.',
+              text: 'No passport photos, MRZ strings, PNRs, or passenger contact details are ever uploaded, transmitted, logged, or stored on external servers.',
             },
             {
               label: 'Local Preferences Only',
@@ -417,8 +417,8 @@ const solutionPageCopy: Record<
     ar: {
       backToHome: 'العودة إلى Flyo2.com',
       eyebrow: 'FlyO2.com — إضافة Chrome وأتمتة المكتب',
-      title: 'GDS Pro — أتمتة الجوازات والهوية والإقامة',
-      lead: 'تخلّص من أخطاء الإدخال وغرامات ADM. امسح الجوازات والهوية الوطنية والإقامة إلى أوامر أماديوس (1A) وسيبر (1S) محلياً 100% داخل Chrome.',
+      title: 'GDS Pro — أتمتة بيانات جوازات السفر',
+      lead: 'تخلّص من أخطاء الإدخال وغرامات ADM. امسح جوازات السفر إلى أوامر أماديوس (1A) وسيبر (1S) محلياً 100% داخل Chrome.',
       heroPrimaryCta: {
         label: 'أضف إلى Chrome — مجاناً',
         href: '/ar/get-started?solution=gds-workflow',
@@ -426,13 +426,13 @@ const solutionPageCopy: Record<
       },
       heroVisual: {
         image: gdsHeroImg,
-        alt: 'ماسح الوثائق في GDS Pro يقرأ جواز السفر السعودي أو الهوية الوطنية الخليجية أو الإقامة ويرسلها إلى أماديوس وسيبر',
-        caption: 'مسح فوري للجوازات والهوية الوطنية الخليجية والإقامة وإدراج مباشر في أماديوس وسيبر',
+        alt: 'ماسح الوثائق في GDS Pro يقرأ جواز السفر السعودي ويرسله إلى أماديوس وسيبر',
+        caption: 'مسح فوري لجوازات السفر وإدراج مباشر في أماديوس وسيبر',
       },
       tocLabel: 'محتويات الصفحة',
       specs: [
         { label: 'الأنظمة', value: 'Amadeus (1A) / Sabre (1S)' },
-        { label: 'الوثائق', value: 'الجواز والهوية والإقامة' },
+        { label: 'الوثائق', value: 'جوازات السفر' },
         { label: 'الخصوصية', value: 'محلي 100% (دون خوادم)' },
         { label: 'الطابور', value: 'P1–P9 • 5 لغات' },
       ],
@@ -441,13 +441,13 @@ const solutionPageCopy: Record<
           id: 'live-demo',
           title: 'ماسح الوثائق التفاعلي وقائمة العائلة (P1–P9)',
           body: [
-            'اسحب أو أفلت أو الصق (Ctrl+V) أو ارفع صور جوازات السفر أو الهوية الوطنية الخليجية أو بطاقة الإقامة مباشرة داخل اللوحة الجانبية الأصلية لمتصفح Chrome أو النافذة العائمة لاستخراج أسماء المسافرين وأرقام الوثائق والجنسية وتاريخ الميلاد والانتهاء خلال ثوانٍ.',
+            'اسحب أو أفلت أو الصق (Ctrl+V) أو ارفع صور جوازات السفر مباشرة داخل اللوحة الجانبية الأصلية لمتصفح Chrome أو النافذة العائمة لاستخراج أسماء المسافرين وأرقام الوثائق والجنسية وتاريخ الميلاد والانتهاء خلال ثوانٍ.',
             'أدر حجوزات العائلات والمجموعات حتى 9 مسافرين (P1–P9) في جلسة واحدة مع تنسيق تلقائي لنوع المسافر: بالغ (ADT)، طفل (CHD)، رضيع (INF).',
           ],
           bullets: [
             {
               label: 'قراءة فورية عبر OCR و MRZ',
-              text: 'يقرأ المنطقة المقروءة آلياً للجوازات وبطاقات الهوية الوطنية الخليجية والإقامة محلياً مع معاينة واضحة لكل حقل (اللقب / الاسم الأول، رقم الوثيقة، رمز الجنسية ISO، تاريخ الميلاد، الانتهاء).',
+              text: 'يقرأ المنطقة المقروءة آلياً لجوازات السفر محلياً مع معاينة واضحة لكل حقل (اللقب / الاسم الأول، رقم الوثيقة، رمز الجنسية ISO، تاريخ الميلاد، الانتهاء).',
             },
             {
               label: 'تنبيهات تحقق ذكية',
@@ -463,13 +463,13 @@ const solutionPageCopy: Record<
           id: 'adm-prevention',
           title: 'تقليل غرامات ADM ورسوم تعديل الأسماء',
           body: [
-            'يُعد الإدخال اليدوي تحت ضغط العمل من أبرز أسباب الأخطاء الإملائية في الأسماء وأرقام الجوازات والهويات والإقامة ونقص أسطر التواصل CTCM/CTCE وتعارض أعمار الرضع—ما يؤدي إلى غرامات ADM مكلفة ورسوم إعادة إصدار التذاكر.',
-            'يوحّد GDS Pro بيانات المسافرين المستخرجة من جوازات السفر والهوية الوطنية الخليجية والإقامة قبل إدراجها في المحطة:',
+            'يُعد الإدخال اليدوي تحت ضغط العمل من أبرز أسباب الأخطاء الإملائية في الأسماء وأرقام الجوازات ونقص أسطر التواصل CTCM/CTCE وتعارض أعمار الرضع—ما يؤدي إلى غرامات ADM مكلفة ورسوم إعادة إصدار التذاكر.',
+            'يوحّد GDS Pro بيانات المسافرين المستخرجة من جوازات السفر قبل إدراجها في المحطة:',
           ],
           bullets: [
             {
               label: 'استخراج منظم للاسم ورقم الوثيقة',
-              text: 'يلتقط التهجئة وأرقام الوثائق من الجوازات والهوية الوطنية الخليجية والإقامة للمساعدة في تقليل أخطاء النسخ ومشكلات رفض الصعود.',
+              text: 'يلتقط التهجئة وأرقام الوثائق من جوازات السفر للمساعدة في تقليل أخطاء النسخ ومشكلات رفض الصعود.',
             },
             {
               label: 'الامتثال لقرار IATA رقم 830d لبيانات التواصل',
@@ -477,7 +477,7 @@ const solutionPageCopy: Record<
             },
             {
               label: 'معاينة الأوامر قبل الإدراج',
-              text: 'يتيح للموظف التحقق بصرياً من صيغة NM1 / SR DOCS / 3DOCS الدقيقة بجانب بيانات الجواز أو الهوية الوطنية الخليجية أو الإقامة الممسوحة قبل النقر على إدراج.',
+              text: 'يتيح للموظف التحقق بصرياً من صيغة NM1 / SR DOCS / 3DOCS الدقيقة بجانب بيانات الجواز الممسوحة قبل النقر على إدراج.',
             },
           ],
         },
@@ -490,8 +490,8 @@ const solutionPageCopy: Record<
           ],
           visual: {
             image: gdsDeskImg,
-            alt: 'موظف حجز يستخدم نظام أماديوس مع إضافة GDS Pro وقارئ الجوازات والهوية الوطنية الخليجية والإقامة',
-            caption: 'سير عمل فوري لقراءة الجوازات والهوية الخليجية والإقامة وإدراجها في أماديوس',
+            alt: 'موظف حجز يستخدم نظام أماديوس مع إضافة GDS Pro وقارئ جوازات السفر',
+            caption: 'سير عمل فوري لقراءة جوازات السفر وإدراجها في أماديوس',
           },
           bullets: [
             {
@@ -534,12 +534,12 @@ const solutionPageCopy: Record<
           id: 'local-privacy',
           title: 'خصوصية ومعالجة محلية 100% وعدم الارتباط الرسمي',
           body: [
-            'مصمم خصيصاً لأمن بيانات وكالات السفر: تُعالج جميع صور الجوازات والهوية الوطنية الخليجية والإقامة وحقول MRZ ومقاطع الرحلة محلياً 100% داخل متصفح Google Chrome باستخدام اللوحة الجانبية ومعالجة OCR المعزولة.',
+            'مصمم خصيصاً لأمن بيانات وكالات السفر: تُعالج جميع صور جوازات السفر وحقول MRZ ومقاطع الرحلة محلياً 100% داخل متصفح Google Chrome باستخدام اللوحة الجانبية ومعالجة OCR المعزولة.',
           ],
           bullets: [
             {
               label: 'عدم إرسال أي بيانات لخوادم خارجية',
-              text: 'لا يتم رفع أو إرسال أو تسجيل أو تخزين أي صور جوازات أو هوية وطنية خليجية أو إقامة أو نصوص MRZ أو رموز PNR أو أرقام تواصل على خوادم خارجية مطلقاً.',
+              text: 'لا يتم رفع أو إرسال أو تسجيل أو تخزين أي صور جوازات أو نصوص MRZ أو رموز PNR أو أرقام تواصل على خوادم خارجية مطلقاً.',
             },
             {
               label: 'تفضيلات محلية فقط',
@@ -1358,7 +1358,6 @@ export function Flyo2SolutionView({
               <div className="grid grid-cols-1 sm:grid-cols-2">
                 {copy.specs.map((spec, idx) => {
                   const SpecIcon = solutionSpecIcons[slug][idx] ?? Layers
-                  const isViolet = idx % 2 === 1
                   return (
                     <div
                       key={spec.label}
@@ -1368,13 +1367,7 @@ export function Flyo2SolutionView({
                         idx === 2 ? 'sm:border-b-0' : ''
                       } ${idx % 2 === 0 ? 'sm:border-e sm:border-white/[0.07]' : ''}`}
                     >
-                      <span
-                        className={`flex size-8 shrink-0 items-center justify-center rounded-xl border xl:size-9 ${
-                          isViolet
-                            ? 'border-violet-400/25 bg-violet-500/10 text-violet-300'
-                            : 'border-[#38BDF8]/25 bg-[#38BDF8]/10 text-[#38BDF8]'
-                        }`}
-                      >
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-[#38BDF8]/25 bg-[#38BDF8]/10 text-[#38BDF8] xl:size-9">
                         <SpecIcon className="size-4" aria-hidden="true" />
                       </span>
                       <div className="min-w-0 flex-1 text-start">

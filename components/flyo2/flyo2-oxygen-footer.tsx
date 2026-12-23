@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Globe, Headphones, Mail, MessageCircle } from 'lucide-react'
+import { Globe, Headphones, Mail, MessageCircle } from 'lucide-react'
 import type { Flyo2SolutionId } from './flyo2-data'
 import { Flyo2Logo } from './flyo2-logo'
 import { Flyo2OxygenCanvas } from './flyo2-oxygen-canvas'
@@ -51,9 +51,9 @@ export function Flyo2OxygenFooter({
     <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#05070A] text-xs text-slate-300">
       {/* Upper Support & Consultation Bar */}
       <div className="border-b border-[#38BDF8]/30 bg-gradient-to-r from-[#091322] via-[#0B1728] to-[#091322]">
-        <div className="mx-auto grid max-w-[1680px] grid-cols-1 px-4 sm:px-6 md:grid-cols-3 lg:px-10 xl:px-12">
+        <div className="mx-auto grid max-w-[1680px] grid-cols-1 px-4 sm:px-6 md:grid-cols-2 lg:px-10 xl:px-12">
           {/* Column 1: 24/7 Email Support */}
-          <div className="flex items-center justify-start gap-3 py-3 md:justify-center md:py-3.5">
+          <div className="flex items-center justify-start gap-3 py-3 md:justify-center md:px-6 md:py-3.5">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#38BDF8]">
               <Headphones className="size-4.5" aria-hidden="true" />
             </div>
@@ -72,8 +72,8 @@ export function Flyo2OxygenFooter({
           </div>
 
           {/* Column 2: WhatsApp Support */}
-          <div className="flex items-center justify-start gap-3 border-t border-white/[0.08] py-3 md:justify-center md:border-s md:border-t-0 md:py-3.5">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-emerald-400/35 bg-emerald-400/10 text-emerald-400">
+          <div className="flex items-center justify-start gap-3 border-t border-white/[0.08] py-3 md:justify-center md:border-s md:border-t-0 md:px-6 md:py-3.5">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#38BDF8]">
               <MessageCircle className="size-4.5" aria-hidden="true" />
             </div>
             <div>
@@ -85,28 +85,11 @@ export function Flyo2OxygenFooter({
                 href="https://wa.me/966599107939"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-display text-base font-semibold text-white transition-colors hover:text-emerald-300 tabular-nums"
+                className="font-display text-base font-semibold text-white transition-colors hover:text-sky-300 tabular-nums"
               >
                 +966599107939
               </a>
             </div>
-          </div>
-
-          {/* Column 3: Direct Consultation Action */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] py-3 md:justify-center md:border-s md:border-t-0 md:px-5 md:py-3.5 lg:flex-nowrap lg:gap-4 lg:px-6">
-            <p className="whitespace-nowrap text-start font-display text-sm font-semibold text-white">
-              {isAr ? 'ابدأ مع FlyO2' : 'Launch with FlyO2'}
-            </p>
-            <Link
-              href={contactHref}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#38BDF8] to-blue-500 px-5 text-xs font-bold text-[#05070A] shadow-lg shadow-sky-500/20 transition-transform hover:scale-[1.02]"
-            >
-              <span>{isAr ? 'ابدأ الآن' : 'Get Started'}</span>
-              <ArrowRight
-                className={`size-3.5 ${isAr ? 'rotate-180' : ''}`}
-                aria-hidden="true"
-              />
-            </Link>
           </div>
         </div>
       </div>

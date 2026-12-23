@@ -80,11 +80,11 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
         bullets: [
           {
             label: '100% Local Browser Processing',
-            text: 'Passport, GCC National ID, and Iqama ID OCR scanning, MRZ parsing, passenger queue formatting, and itinerary card generation execute exclusively inside your local Chrome browser (using isolated offscreen documents and local memory).',
+            text: 'Passport OCR scanning, MRZ parsing, passenger queue formatting, and itinerary card generation execute exclusively inside your local Chrome browser (using isolated offscreen documents and local memory).',
           },
           {
             label: 'No External Transmission',
-            text: 'FlyO2 does not collect, upload, store, or view passport, GCC National ID, or Iqama ID photos, MRZ strings, PNRs, or passenger contact numbers processed inside GDS Pro.',
+            text: 'FlyO2 does not collect, upload, store, or view passport photos, MRZ strings, PNRs, or passenger contact numbers processed inside GDS Pro.',
           },
           {
             label: 'Local Preferences Only',
@@ -127,7 +127,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
           },
           {
             label: 'OCR Verification & Liability Disclaimer',
-            text: 'OCR extracts data automatically from passports, GCC National IDs, and Iqama IDs, but travel agents must verify all extracted fields before entering them into the GDS or issuing tickets. Travel agents and agencies remain solely responsible in case of any name mismatch or booking mistake; FlyO2.com is not liable to any travel agent or airline.',
+            text: 'OCR extracts data automatically from passports, but travel agents must verify all extracted fields before entering them into the GDS or issuing tickets. Travel agents and agencies remain solely responsible in case of any name mismatch or booking mistake; FlyO2.com is not liable to any travel agent or airline.',
           },
         ],
       },
@@ -137,7 +137,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
         bullets: [
           {
             label: 'GDS Pro',
-            text: 'Session passport, GCC National ID, and Iqama ID data is ephemeral in browser memory and clears when the session resets; local settings remain on your device until cleared or uninstalled.',
+            text: 'Session passport data is ephemeral in browser memory and clears when the session resets; local settings remain on your device until cleared or uninstalled.',
           },
           {
             label: 'Enterprise Services',
@@ -198,11 +198,11 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
         bullets: [
           {
             label: 'معالجة محلية 100% داخل المتصفح',
-            text: 'تتم عمليات مسح OCR لجوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة وتحليل MRZ وتنسيق قوائم المسافرين وإنشاء بطاقات خط السير حصرياً داخل متصفح Chrome المحلي (باستخدام مستندات معزولة offscreen وذاكرة محلية).',
+            text: 'تتم عمليات مسح OCR لجوازات السفر وتحليل MRZ وتنسيق قوائم المسافرين وإنشاء بطاقات خط السير حصرياً داخل متصفح Chrome المحلي (باستخدام مستندات معزولة offscreen وذاكرة محلية).',
           },
           {
             label: 'لا يوجد إرسال خارجي',
-            text: 'لا تجمع FlyO2 ولا ترفع ولا تخزن ولا تطلع على صور جوازات السفر أو الهوية الوطنية الخليجية أو الإقامة أو نصوص MRZ أو أرقام الحجز PNR أو أرقام تواصل المسافرين المعالجة داخل GDS Pro.',
+            text: 'لا تجمع FlyO2 ولا ترفع ولا تخزن ولا تطلع على صور جوازات السفر أو نصوص MRZ أو أرقام الحجز PNR أو أرقام تواصل المسافرين المعالجة داخل GDS Pro.',
           },
           {
             label: 'التفضيلات المحلية فقط',
@@ -245,7 +245,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
           },
           {
             label: 'التحقق من بيانات OCR وإخلاء المسؤولية',
-            text: 'تستخرج تقنية OCR البيانات تلقائياً من جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة، ويجب على موظفي السفر التحقق من جميع الحقول المستخرجة قبل إدخالها في نظام GDS أو إصدار التذاكر. تتحمل وكالة السفر وموظفوها وحدهم المسؤولية الكاملة في حال أي عدم تطابق في الاسم أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
+            text: 'تستخرج تقنية OCR البيانات تلقائياً من جوازات السفر، ويجب على موظفي السفر التحقق من جميع الحقول المستخرجة قبل إدخالها في نظام GDS أو إصدار التذاكر. تتحمل وكالة السفر وموظفوها وحدهم المسؤولية الكاملة في حال أي عدم تطابق في الاسم أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
           },
         ],
       },
@@ -255,7 +255,7 @@ const dptCopy: Record<Flyo2Locale, DptBundle> = {
         bullets: [
           {
             label: 'إضافة GDS Pro',
-            text: 'بيانات الجوازات والهوية الوطنية الخليجية والإقامة أثناء الجلسة مؤقتة في ذاكرة المتصفح وتُمسح عند إعادة تعيين الجلسة، بينما تبقى الإعدادات المحلية على جهازك حتى مسحها أو إزالة الإضافة.',
+            text: 'بيانات الجوازات أثناء الجلسة مؤقتة في ذاكرة المتصفح وتُمسح عند إعادة تعيين الجلسة، بينما تبقى الإعدادات المحلية على جهازك حتى مسحها أو إزالة الإضافة.',
           },
           {
             label: 'خدمات المؤسسات',

@@ -47,16 +47,16 @@ const faqCopy: Record<
       {
         id: 'gds-privacy',
         category: 'gds-pro',
-        question: 'Does GDS Pro upload passport, GCC National ID, or Iqama ID photos to external servers?',
+        question: 'Does GDS Pro upload passport photos to external servers?',
         answer:
-          'No. GDS Pro processes all passport, GCC National ID, and Iqama ID OCR scans, passenger details, and itinerary text 100% locally inside your Google Chrome browser using isolated offscreen documents. Only non-sensitive preferences (theme, default agency AP contact line, and uploaded agency logo) are saved locally via chrome.storage.local.',
+          'No. GDS Pro processes all passport OCR scans, passenger details, and itinerary text 100% locally inside your Google Chrome browser using isolated offscreen documents. Only non-sensitive preferences (theme, default agency AP contact line, and uploaded agency logo) are saved locally via chrome.storage.local.',
       },
       {
         id: 'gds-ocr-verification',
         category: 'gds-pro',
         question: 'Who is responsible for verifying OCR-extracted data before entering it into the GDS?',
         answer:
-          'OCR extracts data automatically from passports, GCC National IDs, and Iqama IDs, but travel agents must review and verify every field (names, document numbers, dates of birth, and expiry dates) before inserting it into the GDS or issuing tickets. Travel agents are solely responsible in case of any name mismatch or mistake; FlyO2.com is not liable to travel agents or airlines.',
+          'OCR extracts data automatically from passports, but travel agents must review and verify every field (names, document numbers, dates of birth, and expiry dates) before inserting it into the GDS or issuing tickets. Travel agents are solely responsible in case of any name mismatch or mistake; FlyO2.com is not liable to travel agents or airlines.',
       },
       {
         id: 'gds-terminals',
@@ -137,16 +137,16 @@ const faqCopy: Record<
       {
         id: 'gds-privacy',
         category: 'gds-pro',
-        question: 'هل تقوم إضافة GDS Pro برفع صور الجوازات أو الهوية الخليجية أو الإقامة إلى خوادم خارجية؟',
+        question: 'هل تقوم إضافة GDS Pro برفع صور الجوازات إلى خوادم خارجية؟',
         answer:
-          'لا. تعالج إضافة GDS Pro جميع عمليات مسح OCR لجوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة وبيانات المسافرين ونصوص الرحلات محلياً بنسبة 100% داخل متصفح Google Chrome عبر مستندات معزولة (offscreen). تُحفظ فقط التفضيلات غير الحساسة (المظهر، سطر AP الافتراضي للوكالة، والشعار المرفوع) محلياً عبر chrome.storage.local.',
+          'لا. تعالج إضافة GDS Pro جميع عمليات مسح OCR لجوازات السفر وبيانات المسافرين ونصوص الرحلات محلياً بنسبة 100% داخل متصفح Google Chrome عبر مستندات معزولة (offscreen). تُحفظ فقط التفضيلات غير الحساسة (المظهر، سطر AP الافتراضي للوكالة، والشعار المرفوع) محلياً عبر chrome.storage.local.',
       },
       {
         id: 'gds-ocr-verification',
         category: 'gds-pro',
         question: 'من يتحمل مسؤولية التحقق من البيانات المستخرجة عبر OCR قبل إدخالها في GDS؟',
         answer:
-          'تستخرج تقنية OCR البيانات تلقائياً من جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة، ويجب على موظفي السفر مراجعة والتحقق من جميع الحقول (الأسماء، أرقام الوثائق، تواريخ الميلاد، وتواريخ الانتهاء) قبل إدراجها في نظام GDS أو إصدار التذاكر. تتحمل وكالة السفر وموظفوها وحدهم المسؤولية في حال وجود أي اختلاف في الاسم أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
+          'تستخرج تقنية OCR البيانات تلقائياً من جوازات السفر، ويجب على موظفي السفر مراجعة والتحقق من جميع الحقول (الأسماء، أرقام الوثائق، تواريخ الميلاد، وتواريخ الانتهاء) قبل إدراجها في نظام GDS أو إصدار التذاكر. تتحمل وكالة السفر وموظفوها وحدهم المسؤولية في حال وجود أي اختلاف في الاسم أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
       },
       {
         id: 'gds-terminals',
@@ -376,9 +376,9 @@ export function Flyo2FaqsView({ initialLocale = 'en' }: { initialLocale?: Flyo2L
               target="_blank"
               rel="noopener noreferrer"
               dir="ltr"
-              className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-emerald-400/35 bg-emerald-400/10 px-5 text-sm font-medium text-emerald-300 transition-colors hover:border-emerald-400/60 hover:text-emerald-200 sm:w-auto"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#38BDF8]/35 bg-[#38BDF8]/10 px-5 text-sm font-medium text-[#38BDF8] transition-colors hover:border-[#38BDF8]/60 hover:text-sky-200 sm:w-auto"
             >
-              <MessageCircle className="size-4 shrink-0" aria-hidden="true" />
+              <MessageCircle className="size-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
               <span>{copy.whatsappLabel}</span>
             </a>
             <a

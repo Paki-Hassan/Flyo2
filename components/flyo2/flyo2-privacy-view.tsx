@@ -13,7 +13,7 @@ const privacyCopy = {
     backToHome: 'Back to Flyo2.com',
     eyebrow: 'Last Updated: December 20, 2026 - https://flyo2.com/privacy',
     title: 'Privacy Policy for GDS Pro (FlyO2.com)',
-    lead: 'GDS Pro processes all passport, GCC National ID, and Iqama ID images, passenger details, and itinerary text 100% locally inside your browser.',
+    lead: 'GDS Pro processes all passport images, passenger details, and itinerary text 100% locally inside your browser.',
     chromeBadge: 'Google Chrome Extension - Official Privacy Policy',
     tocLabel: 'On this page',
     gdsProToc: 'GDS Pro Privacy Policy',
@@ -23,14 +23,14 @@ const privacyCopy = {
     gdsProHeading: 'Privacy Policy for GDS Pro (FlyO2.com)',
     gdsProUpdated: 'Last Updated: December 20, 2026',
     gdsProPurpose:
-      'Single Purpose Statement: GDS Pro has a single purpose: helping travel agents convert passport, GCC National ID, and Iqama ID images plus flight segment text into formatted GDS booking entries and shareable visual itinerary cards.',
+      'Single Purpose Statement: GDS Pro has a single purpose: helping travel agents convert passport images plus flight segment text into formatted GDS booking entries and shareable visual itinerary cards.',
     gdsProLocal:
-      'GDS Pro processes all passport, GCC National ID, and Iqama ID images, passenger details, and itinerary text 100% locally inside your browser.',
+      'GDS Pro processes all passport images, passenger details, and itinerary text 100% locally inside your browser.',
     gdsProCommitments: [
       {
         label: 'No External Data Transmission',
         detail:
-          'GDS Pro does not upload, transmit, or store passport, GCC National ID, or Iqama ID photos, MRZ data, or PNR details on any external server.',
+          'GDS Pro does not upload, transmit, or store passport photos, MRZ data, or PNR details on any external server.',
       },
       {
         label: 'Local Preferences Only',
@@ -70,7 +70,7 @@ const privacyCopy = {
       {
         name: 'offscreen',
         purpose:
-          'Used to run local optical character recognition (OCR) on uploaded passport, GCC National ID, and Iqama ID images inside an isolated offscreen document without sending images to external servers.',
+          'Used to run local optical character recognition (OCR) on uploaded passport images inside an isolated offscreen document without sending images to external servers.',
       },
       {
         name: 'sidePanel',
@@ -85,8 +85,8 @@ const privacyCopy = {
     ],
     nonAffiliationHeading: 'Extension Features & Non-Affiliation Notice',
     nonAffiliationBody: [
-      'GDS Pro supports local Passport, GCC National ID, and Iqama ID OCR/MRZ scanning with expired-document and infant age warnings, Family & Group Queues (P1–P9) with automatic Adult (ADT), Child (CHD), and Infant (INF) formatting, 110+ airline contact presets, and a visual PNG itinerary card generator across Light, Dark, and Green themes in 5 languages (English, Arabic, Urdu, Malayalam, and Bengali).',
-      'OCR Verification Disclaimer: OCR extracts data from passports, GCC National IDs, and Iqama IDs, but agents must verify all extracted fields before entering them into the GDS. Travel agents are solely responsible for any name mismatch or mistake; FlyO2.com is not liable to travel agents or airlines.',
+      'GDS Pro supports local Passport OCR/MRZ scanning with expired-document and infant age warnings, Family & Group Queues (P1–P9) with automatic Adult (ADT), Child (CHD), and Infant (INF) formatting, 110+ airline contact presets, and a visual PNG itinerary card generator across Light, Dark, and Green themes in 5 languages (English, Arabic, Urdu, Malayalam, and Bengali).',
+      'OCR Verification Disclaimer: OCR extracts data from passports, but agents must verify all extracted fields before entering them into the GDS. Travel agents are solely responsible for any name mismatch or mistake; FlyO2.com is not liable to travel agents or airlines.',
       'Independent Tool Disclosure: GDS Pro is an independent productivity tool compatible with Amadeus and Sabre web terminals and is not affiliated with or endorsed by Amadeus IT Group or Sabre Corporation.',
     ],
     sections: [
@@ -165,7 +165,7 @@ const privacyCopy = {
     backToHome: 'العودة إلى Flyo2.com',
     eyebrow: 'آخر تحديث: 20 ديسمبر 2026 - https://flyo2.com/ar/privacy',
     title: 'سياسة الخصوصية لإضافة GDS Pro ومنصة FlyO2.com',
-    lead: 'تعالج إضافة GDS Pro جميع صور جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
+    lead: 'تعالج إضافة GDS Pro جميع صور جوازات السفر وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
     chromeBadge: 'إضافة Google Chrome - سياسة الخصوصية الرسمية',
     tocLabel: 'محتويات الصفحة',
     gdsProToc: 'سياسة خصوصية GDS Pro',
@@ -175,14 +175,14 @@ const privacyCopy = {
     gdsProHeading: 'سياسة الخصوصية لإضافة GDS Pro (FlyO2.com)',
     gdsProUpdated: 'آخر تحديث: 20 ديسمبر 2026',
     gdsProPurpose:
-      'بيان الغرض الوحيد: تتمتع إضافة GDS Pro بغرض واحد محدد: مساعدة وكلاء السفر على تحويل صور جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة ونصوص مقاطع الطيران إلى أوامر حجز GDS منسقة وبطاقات خط سير مرئية قابلة للمشاركة.',
+      'بيان الغرض الوحيد: تتمتع إضافة GDS Pro بغرض واحد محدد: مساعدة وكلاء السفر على تحويل صور جوازات السفر ونصوص مقاطع الطيران إلى أوامر حجز GDS منسقة وبطاقات خط سير مرئية قابلة للمشاركة.',
     gdsProLocal:
-      'تعالج إضافة GDS Pro جميع صور جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
+      'تعالج إضافة GDS Pro جميع صور جوازات السفر وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
     gdsProCommitments: [
       {
         label: 'عدم إرسال أي بيانات لخوادم خارجية',
         detail:
-          'لا تقوم GDS Pro برفع أو إرسال أو تخزين صور جوازات السفر أو الهوية الوطنية الخليجية أو الإقامة أو بيانات المنطقة المقروءة آلياً (MRZ) أو تفاصيل الحجز (PNR) على أي خادم خارجي.',
+          'لا تقوم GDS Pro برفع أو إرسال أو تخزين صور جوازات السفر أو بيانات المنطقة المقروءة آلياً (MRZ) أو تفاصيل الحجز (PNR) على أي خادم خارجي.',
       },
       {
         label: 'التفضيلات المحلية فقط',
@@ -222,7 +222,7 @@ const privacyCopy = {
       {
         name: 'offscreen',
         purpose:
-          'تُستخدم لتشغيل التعرف البصري على الحروف (OCR) محلياً على صور جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة المرفوعة داخل مستند معزول دون إرسال الصور إلى خوادم خارجية.',
+          'تُستخدم لتشغيل التعرف البصري على الحروف (OCR) محلياً على صور جوازات السفر المرفوعة داخل مستند معزول دون إرسال الصور إلى خوادم خارجية.',
       },
       {
         name: 'sidePanel',
@@ -237,8 +237,8 @@ const privacyCopy = {
     ],
     nonAffiliationHeading: 'مزايا الإضافة وإشعار الاستقلالية',
     nonAffiliationBody: [
-      'تدعم GDS Pro مسح جواز السفر والهوية الوطنية الخليجية وبطاقة الإقامة محلياً مع تنبيهات انتهاء الصلاحية وأعمار الرضع، وقوائم العائلات والمجموعات (P1–P9) بتنسيق البالغ (ADT) والطفل (CHD) والرضيع (INF)، وأكثر من 110 شركة طيران، وتوليد بطاقات خط سير PNG بألوان فاتح وداكن وأخضر عبر 5 لغات (العربية والإنجليزية والأردو والمالايالامية والبنغالية).',
-      'إخلاء مسؤولية استخراج OCR: تستخرج تقنية OCR البيانات من جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة، ولكن يجب على موظفي السفر التحقق من جميع البيانات قبل إدخالها في GDS. وتتحمل وكالة السفر وموظفوها وحدهم المسؤولية عن أي عدم تطابق في الاسم أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
+      'تدعم GDS Pro مسح جواز السفر محلياً مع تنبيهات انتهاء الصلاحية وأعمار الرضع، وقوائم العائلات والمجموعات (P1–P9) بتنسيق البالغ (ADT) والطفل (CHD) والرضيع (INF)، وأكثر من 110 شركة طيران، وتوليد بطاقات خط سير PNG بألوان فاتح وداكن وأخضر عبر 5 لغات (العربية والإنجليزية والأردو والمالايالامية والبنغالية).',
+      'إخلاء مسؤولية استخراج OCR: تستخرج تقنية OCR البيانات من جوازات السفر، ولكن يجب على موظفي السفر التحقق من جميع البيانات قبل إدخالها في GDS. وتتحمل وكالة السفر وموظفوها وحدهم المسؤولية عن أي عدم تطابق في الاسم أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
       'إفصاح أداة مستقلة: إضافة GDS Pro هي أداة إنتاجية مستقلة متوافقة مع محطات أماديوس وسيبر عبر الويب وليست تابعة أو معتمدة من قبل Amadeus IT Group أو Sabre Corporation.',
     ],
     sections: [

@@ -5,9 +5,9 @@ import { buildLocalizedMetadata } from '@/lib/seo'
 export const metadata: Metadata = buildLocalizedMetadata({
   routePath: '/gds-pro',
   locale: 'ar',
-  title: 'GDS Pro — أتمتة الجوازات والهوية الوطنية الخليجية والإقامة | FlyO2.com',
+  title: 'GDS Pro — أتمتة بيانات جوازات السفر | FlyO2.com',
   description:
-    'تخلّص من أخطاء الإدخال اليدوي ورسوم تعديل الأسماء وغرامات ADM لنقص بيانات التواصل SSR. امسح جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة إلى أوامر أماديوس (1A) وسيبر (1S) محلياً 100% داخل Chrome.',
+    'تخلّص من أخطاء الإدخال اليدوي ورسوم تعديل الأسماء وغرامات ADM لنقص بيانات التواصل SSR. امسح جوازات السفر إلى أوامر أماديوس (1A) وسيبر (1S) محلياً 100% داخل Chrome.',
 })
 
 export default function ArabicGdsProPage() {

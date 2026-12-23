@@ -54,7 +54,7 @@ const termsCopy: Record<Flyo2Locale, TermsBundle> = {
           },
           {
             label: 'GDS Pro Browser Extension',
-            text: 'A client-side productivity extension designed to assist travel agents with local passport, GCC National ID, and Iqama ID OCR/MRZ scanning, passenger queue formatting (P1–P9), GDS command insertion, airline contact presets, and visual itinerary card generation.',
+            text: 'A client-side productivity extension designed to assist travel agents with local passport OCR/MRZ scanning, passenger queue formatting (P1–P9), GDS command insertion, airline contact presets, and visual itinerary card generation.',
           },
         ],
       },
@@ -75,11 +75,11 @@ const termsCopy: Record<Flyo2Locale, TermsBundle> = {
           },
           {
             label: 'Mandatory Human Verification (GDS Pro & Automation)',
-            text: 'Optical character recognition (OCR) extracts data from passports, GCC National IDs, and Iqama IDs automatically but can misread low-resolution, glared, or damaged document images. Travel agents must verify all extracted details—including passenger names, document numbers, dates of birth, expiration dates, APIS entries, fare rules, and GDS commands—before entering them into the GDS or issuing tickets. Agents and agencies are solely responsible in case of any name mismatch or mistake; FlyO2.com is not responsible or liable to any travel agent or airline.',
+            text: 'Optical character recognition (OCR) extracts data from passports automatically but can misread low-resolution, glared, or damaged document images. Travel agents must verify all extracted details—including passenger names, document numbers, dates of birth, expiration dates, APIS entries, fare rules, and GDS commands—before entering them into the GDS or issuing tickets. Agents and agencies are solely responsible in case of any name mismatch or mistake; FlyO2.com is not responsible or liable to any travel agent or airline.',
           },
           {
             label: 'Lawful Data Authorization',
-            text: 'You represent that you have obtained all necessary passenger consents and legal authority to process traveler records, payment details, passports, GCC National IDs, and Iqama IDs across your systems and terminals.',
+            text: 'You represent that you have obtained all necessary passenger consents and legal authority to process traveler records, payment details, and passports across your systems and terminals.',
           },
         ],
       },
@@ -162,7 +162,7 @@ const termsCopy: Record<Flyo2Locale, TermsBundle> = {
           },
           {
             label: 'إضافة متصفح GDS Pro',
-            text: 'إضافة إنتاجية تعمل محلياً على جهاز العميل لمساعدة وكلاء السفر في مسح جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة عبر OCR/MRZ، وتنسيق قوائم المسافرين (P1–P9)، وإدراج أوامر GDS، وقوالب التواصل مع شركات الطيران، وإنشاء بطاقات خط السير المرئية.',
+            text: 'إضافة إنتاجية تعمل محلياً على جهاز العميل لمساعدة وكلاء السفر في مسح جوازات السفر عبر OCR/MRZ، وتنسيق قوائم المسافرين (P1–P9)، وإدراج أوامر GDS، وقوالب التواصل مع شركات الطيران، وإنشاء بطاقات خط السير المرئية.',
           },
         ],
       },
@@ -183,11 +183,11 @@ const termsCopy: Record<Flyo2Locale, TermsBundle> = {
           },
           {
             label: 'المراجعة البشرية الإلزامية (GDS Pro والأتمتة)',
-            text: 'تقوم تقنية التعرف البصري على الحروف (OCR) باستخراج البيانات تلقائياً من جوازات السفر والهوية الوطنية الخليجية وبطاقة الإقامة، ولكنها قد تخطئ في قراءة الصور منخفضة الدقة أو التالفة. يجب على موظفي السفر التحقق من جميع البيانات المستخرجة—بما في ذلك أسماء المسافرين وأرقام الوثائق وتواريخ الميلاد والانتهاء وإدخالات APIS وقواعد الأسعار وأوامر GDS—قبل إدخالها في نظام GDS أو إصدار التذاكر. تتحمل وكالة السفر وموظفوها وحدهم المسؤولية الكاملة في حال أي عدم تطابق في الأسماء أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
+            text: 'تقوم تقنية التعرف البصري على الحروف (OCR) باستخراج البيانات تلقائياً من جوازات السفر، ولكنها قد تخطئ في قراءة الصور منخفضة الدقة أو التالفة. يجب على موظفي السفر التحقق من جميع البيانات المستخرجة—بما في ذلك أسماء المسافرين وأرقام الوثائق وتواريخ الميلاد والانتهاء وإدخالات APIS وقواعد الأسعار وأوامر GDS—قبل إدخالها في نظام GDS أو إصدار التذاكر. تتحمل وكالة السفر وموظفوها وحدهم المسؤولية الكاملة في حال أي عدم تطابق في الأسماء أو خطأ، ولا تتحمل FlyO2.com أي مسؤولية تجاه وكالات السفر أو شركات الطيران.',
           },
           {
             label: 'التفويض القانوني لمعالجة البيانات',
-            text: 'تقر بأنك حصلت على كافة موافقات المسافرين اللازمة والصلاحية القانونية لمعالجة سجلات المسافرين وبيانات الدفع وجوازات السفر والهوية الوطنية الخليجية وبطاقات الإقامة عبر أنظمتك ومحطاتك.',
+            text: 'تقر بأنك حصلت على كافة موافقات المسافرين اللازمة والصلاحية القانونية لمعالجة سجلات المسافرين وبيانات الدفع وجوازات السفر عبر أنظمتك ومحطاتك.',
           },
         ],
       },
