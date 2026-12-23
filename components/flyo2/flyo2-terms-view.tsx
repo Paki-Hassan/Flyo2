@@ -137,7 +137,7 @@ const termsCopy: Record<Flyo2Locale, TermsBundle> = {
         ],
       },
     ],
-    privacyLinkLabel: 'View Privacy Policy',
+    privacyLinkLabel: 'Privacy Policy (GDS Pro)',
     inquiryLinkLabel: 'Submit an inquiry form',
   },
   ar: {
@@ -245,7 +245,7 @@ const termsCopy: Record<Flyo2Locale, TermsBundle> = {
         ],
       },
     ],
-    privacyLinkLabel: 'عرض سياسة الخصوصية',
+    privacyLinkLabel: 'سياسة الخصوصية (GDS Pro)',
     inquiryLinkLabel: 'تعبئة نموذج الاستشارة',
   },
 }
@@ -380,10 +380,16 @@ export function Flyo2TermsView({ initialLocale = 'en' }: { initialLocale?: Flyo2
                 </span>
               </a>
               <Link
-                href={isAr ? '/ar/privacy' : '/privacy'}
+                href={isAr ? '/ar/privacy-policy-GDS-Pro' : '/privacy-policy-GDS-Pro'}
                 className="text-sm font-semibold text-sky-400 hover:underline hover:underline-offset-4"
               >
                 {copy.privacyLinkLabel}
+              </Link>
+              <Link
+                href={isAr ? '/ar/privacy-policy' : '/privacy-policy'}
+                className="text-sm font-semibold text-sky-400 hover:underline hover:underline-offset-4"
+              >
+                {isAr ? 'سياسة الخصوصية (FlyO2.com)' : 'Privacy Policy (FlyO2.com)'}
               </Link>
               <Link
                 href={isAr ? '/ar/dpt' : '/dpt'}

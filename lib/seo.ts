@@ -28,7 +28,8 @@ export const BILINGUAL_ROUTES: readonly Flyo2RouteConfig[] = [
   { path: '/digital-marketing', changeFrequency: 'weekly', priority: 0.85 },
   { path: '/get-started', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/faqs', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
+  { path: '/privacy-policy-GDS-Pro', changeFrequency: 'yearly', priority: 0.3 },
+  { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/dpt', changeFrequency: 'yearly', priority: 0.3 },
 ] as const

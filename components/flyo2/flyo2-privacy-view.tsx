@@ -11,8 +11,8 @@ import { Flyo2OxygenFooter } from './flyo2-oxygen-footer'
 const privacyCopy = {
   en: {
     backToHome: 'Back to Flyo2.com',
-    eyebrow: 'Last Updated: December 20, 2026 - https://flyo2.com/privacy',
-    title: 'Privacy Policy for GDS Pro (FlyO2.com)',
+    eyebrow: 'Last Updated: December 20, 2026 - https://flyo2.com/privacy-policy-GDS-Pro',
+    title: 'Privacy Policy (GDS Pro)',
     lead: 'GDS Pro processes all passport images, passenger details, and itinerary text 100% locally inside your browser.',
     chromeBadge: 'Google Chrome Extension - Official Privacy Policy',
     tocLabel: 'On this page',
@@ -163,8 +163,8 @@ const privacyCopy = {
   },
   ar: {
     backToHome: 'العودة إلى Flyo2.com',
-    eyebrow: 'آخر تحديث: 20 ديسمبر 2026 - https://flyo2.com/ar/privacy',
-    title: 'سياسة الخصوصية لإضافة GDS Pro ومنصة FlyO2.com',
+    eyebrow: 'آخر تحديث: 20 ديسمبر 2026 - https://flyo2.com/ar/privacy-policy-GDS-Pro',
+    title: 'سياسة الخصوصية (GDS Pro)',
     lead: 'تعالج إضافة GDS Pro جميع صور جوازات السفر وبيانات المسافرين ونصوص خط السير بنسبة 100% محلياً داخل متصفحك.',
     chromeBadge: 'إضافة Google Chrome - سياسة الخصوصية الرسمية',
     tocLabel: 'محتويات الصفحة',
@@ -328,7 +328,7 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
   function handleSwitchLocale(next: Flyo2Locale) {
     setLocale(next)
     if (typeof window !== 'undefined') {
-      const targetUrl = next === 'ar' ? '/ar/privacy' : '/privacy'
+      const targetUrl = next === 'ar' ? '/ar/privacy-policy-GDS-Pro' : '/privacy-policy-GDS-Pro'
       if (window.location.pathname !== targetUrl) {
         window.history.replaceState(null, '', targetUrl)
       }
@@ -386,6 +386,22 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
           <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
             {copy.lead}
           </p>
+          <div className="mt-6 max-w-2xl rounded-xl border border-[#38BDF8]/25 bg-[#0A0E14]/90 p-4 sm:p-5">
+            <p className="text-sm font-semibold text-white">
+              {isAr ? 'هل تبحث عن سياسة خصوصية موقع FlyO2.com؟' : 'Looking for the FlyO2.com website Privacy Policy?'}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-300">
+              {isAr
+                ? 'تغطي سياسة الخصوصية (FlyO2.com) زيارات الموقع ونماذج طلب الاستشارة والتحليلات وخدمات تقنية السفر.'
+                : 'Our dedicated Privacy Policy (FlyO2.com) covers website visits, consultation inquiries, analytics, and travel technology services.'}
+            </p>
+            <Link
+              href={isAr ? '/ar/privacy-policy' : '/privacy-policy'}
+              className="mt-2.5 inline-block text-sm font-semibold text-[#38BDF8] hover:underline hover:underline-offset-4"
+            >
+              {isAr ? 'عرض سياسة الخصوصية (FlyO2.com)' : 'View Privacy Policy (FlyO2.com)'}
+            </Link>
+          </div>
         </div>
 
         <div className="mt-10 grid gap-10 sm:mt-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
@@ -541,6 +557,12 @@ export function Flyo2PrivacyView({ initialLocale = 'en' }: { initialLocale?: Fly
                     Support@flyO2.com
                   </span>
                 </a>
+                <Link
+                  href={isAr ? '/ar/privacy-policy' : '/privacy-policy'}
+                  className="text-sm font-semibold text-sky-400 hover:underline hover:underline-offset-4"
+                >
+                  {isAr ? 'سياسة الخصوصية (FlyO2.com)' : 'Privacy Policy (FlyO2.com)'}
+                </Link>
                 <Link
                   href={isAr ? '/ar/terms' : '/terms'}
                   className="text-sm font-semibold text-sky-400 hover:underline hover:underline-offset-4"

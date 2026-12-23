@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Globe, Headphones, Mail, MessageCircle } from 'lucide-react'
+import { Bot, Globe, Headphones, Mail, MessageCircle } from 'lucide-react'
 import type { Flyo2SolutionId } from './flyo2-data'
 import { Flyo2Logo } from './flyo2-logo'
 import { Flyo2OxygenCanvas } from './flyo2-oxygen-canvas'
@@ -51,7 +51,7 @@ export function Flyo2OxygenFooter({
     <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#05070A] text-xs text-slate-300">
       {/* Upper Support & Consultation Bar */}
       <div className="border-b border-[#38BDF8]/30 bg-gradient-to-r from-[#091322] via-[#0B1728] to-[#091322]">
-        <div className="mx-auto grid max-w-[1680px] grid-cols-1 px-4 sm:px-6 md:grid-cols-2 lg:px-10 xl:px-12">
+        <div className="mx-auto grid max-w-[1680px] grid-cols-1 px-4 sm:px-6 md:grid-cols-3 lg:px-10 xl:px-12">
           {/* Column 1: 24/7 Email Support */}
           <div className="flex items-center justify-start gap-3 py-3 md:justify-center md:px-6 md:py-3.5">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#38BDF8]">
@@ -89,6 +89,21 @@ export function Flyo2OxygenFooter({
               >
                 +966599107939
               </a>
+            </div>
+          </div>
+
+          {/* Column 3: AI Chatbot & Assistance (Coming Soon) */}
+          <div className="flex items-center justify-start gap-3 border-t border-white/[0.08] py-3 md:justify-center md:border-s md:border-t-0 md:px-6 md:py-3.5">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#38BDF8]">
+              <Bot className="size-4.5" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-[11px] font-medium text-slate-400">
+                {isAr ? 'المساعد الذكي والدردشة:' : 'AI Chatbot & Assistance:'}
+              </p>
+              <p className="font-display text-base font-semibold text-white/90">
+                {isAr ? 'قريباً' : 'Coming Soon'}
+              </p>
             </div>
           </div>
         </div>
@@ -156,10 +171,18 @@ export function Flyo2OxygenFooter({
                 </li>
                 <li>
                   <Link
-                    href={isAr ? '/ar/privacy' : '/privacy'}
+                    href={isAr ? '/ar/privacy-policy-GDS-Pro' : '/privacy-policy-GDS-Pro'}
                     className="inline-flex min-h-[22px] items-center text-sky-300/90 transition-colors hover:text-[#38BDF8]"
                   >
-                    {isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}
+                    {isAr ? 'سياسة الخصوصية (GDS Pro)' : 'Privacy Policy (GDS Pro)'}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={isAr ? '/ar/privacy-policy' : '/privacy-policy'}
+                    className="inline-flex min-h-[22px] items-center text-sky-300/90 transition-colors hover:text-[#38BDF8]"
+                  >
+                    {isAr ? 'سياسة الخصوصية (FlyO2.com)' : 'Privacy Policy (FlyO2.com)'}
                   </Link>
                 </li>
                 <li>

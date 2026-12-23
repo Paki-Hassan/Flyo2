@@ -921,10 +921,6 @@ const solutionPageCopy: Record<
       eyebrow: 'FlyO2.com — Travel Growth & Acquisition',
       title: 'Digital Marketing for Travel Agencies & OTAs',
       lead: 'Drive high-intent travelers to your booking engine with bilingual search ads, metasearch feeds, social funnels, and seasonal promotions.',
-      heroPrimaryCta: {
-        label: 'Book a Growth Strategy Call',
-        href: '/get-started?solution=digital-marketing',
-      },
       heroVisual: {
         image: marketingHeroImg,
         alt: 'GCC travel digital marketing strategist reviewing search and booking analytics in Riyadh',
@@ -1043,10 +1039,6 @@ const solutionPageCopy: Record<
       eyebrow: 'FlyO2.com — نمو السفر واستقطاب العملاء',
       title: 'التسويق الرقمي لوكالات السفر ومواقع الحجز',
       lead: 'اجذب المسافرين الجاهزين للحجز عبر إعلانات قوقل بالعربي والإنجليزي، ومنصات مقارنة الأسعار، وحملات السوشيال ميديا والعروض الموسمية.',
-      heroPrimaryCta: {
-        label: 'احجز مكالمة استراتيجية النمو',
-        href: '/ar/get-started?solution=digital-marketing',
-      },
       heroVisual: {
         image: marketingHeroImg,
         alt: 'خبير تسويق رقمي خليجي يراجع تحليلات حملات الطيران والسفر في الرياض',

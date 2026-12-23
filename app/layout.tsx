@@ -88,6 +88,7 @@ export default async function RootLayout({
 }>) {
   const headerStore = await headers()
   const isArabic = headerStore.get('x-flyo2-locale') === 'ar'
+  const nonce = headerStore.get('x-nonce') ?? undefined
 
   return (
     <html
@@ -107,10 +108,11 @@ export default async function RootLayout({
         </noscript>
         <Script
           id="gtm-script"
+          nonce={nonce}
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
           strategy="afterInteractive"
         />
-        <Script id="gtm-datalayer" strategy="afterInteractive">
+        <Script id="gtm-datalayer" nonce={nonce} strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`}

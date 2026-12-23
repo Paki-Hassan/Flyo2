@@ -16,6 +16,7 @@ export type Flyo2PageKey =
   | 'digital-marketing'
   | 'get-started'
   | 'privacy'
+  | 'privacy-flyo2'
   | 'terms'
   | 'dpt'
   | 'faqs'
